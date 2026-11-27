@@ -96,30 +96,29 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 h-[72px] flex items-center transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 h-20 flex items-center transition-all duration-300 ${
           showOpaqueNavbar
-            ? 'bg-[#080808]/96 backdrop-blur-xl border-b border-white/[0.07] shadow-[0_1px_40px_rgba(0,0,0,0.6)]'
+            ? 'bg-[#080808]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl'
             : 'bg-transparent border-b border-transparent'
         }`}
       >
-        <div className="w-full max-w-screen-xl mx-auto px-6 lg:px-10 xl:px-14 flex items-center justify-between">
-
-          {/* ── Brand ── */}
-          <Link to="/" className="group flex items-center gap-3 shrink-0">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden ring-2 ring-[#FF5A1F] ring-offset-2 ring-offset-[#080808] shadow-[0_0_14px_rgba(255,90,31,0.4)] shrink-0">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 w-full flex items-center justify-between gap-4 xl:gap-8">
+          {/* Brand Logo with Official Roar Emblem */}
+          <Link to="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0 mr-2 xl:mr-6">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden ring-2 ring-[#FF5A1F] ring-offset-2 ring-offset-[#080808] shadow-[0_0_12px_rgba(255,90,31,0.35)] shrink-0">
               <img
                 src={roarLogoImg}
-                alt="Roar Extreme Logo"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                alt="Roar Extreme Official Logo"
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
               />
             </div>
-            <span className="text-[1.35rem] font-black font-['Anton',sans-serif] tracking-widest leading-none text-white select-none">
-              ROAR&nbsp;<span className="text-[#FF5A1F]">EXTREME</span>
+            <span className="text-xl sm:text-2xl font-black font-['Anton',sans-serif] tracking-wider text-white">
+              ROAR <span className="text-[#FF5A1F] transition-colors group-hover:text-white">EXTREME</span>
             </span>
           </Link>
 
-          {/* ── Desktop Nav (only visible ≥ xl, keeps lg clean) ── */}
-          <nav className="hidden xl:flex items-center gap-7" aria-label="Primary navigation">
+          {/* Desktop Nav Links (D8: lg:flex prevents overlap on 768-1024 tablet) */}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => {
               const isActive = activeSection === link.name;
               return (
@@ -127,80 +126,48 @@ export const Navbar: React.FC = () => {
                   key={link.name}
                   to={link.path}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative text-[11px] uppercase font-bold tracking-[0.14em] py-1.5 transition-colors duration-200
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] rounded-sm
-                    ${isActive ? 'text-white' : 'text-[#A0A0A0] hover:text-white'}`}
+                  className={`relative text-xs uppercase font-semibold tracking-widest transition-colors py-2 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] rounded-sm ${
+                    isActive ? 'text-[#FF5A1F]' : 'text-[#A0A0A0] hover:text-white'
+                  }`}
                 >
                   {link.name}
                   {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute -bottom-px left-0 right-0 h-[2px] bg-[#FF5A1F] rounded-full"
-                    />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF5A1F]" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* ── Right cluster ── */}
-          <div className="flex items-center gap-3">
-            {/* Custom Plan pill — xl+ only */}
+          {/* Right CTA — Refined, athletic luxury pill styling with generous spacing */}
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setIsPlanModalOpen(true)}
-              title="AI Workout & Diet Plan"
-              className="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full
-                bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#FF5A1F]/50
-                text-[11px] font-bold uppercase tracking-widest text-neutral-300 hover:text-white
-                transition-all duration-300 cursor-pointer
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
+              title="Personalized Workout & Diet Plan Generator"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#141414] hover:bg-white/10 text-neutral-300 hover:text-white border border-white/15 hover:border-[#FF5A1F]/60 transition-all duration-300 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
             >
-              <Sparkles className="w-3 h-3 text-[#FF5A1F] shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-[#FF5A1F]" />
               <span>Custom Plan</span>
             </button>
-
-            {/* Sparkles icon-only on lg (saves width) */}
-            <button
-              type="button"
-              onClick={() => setIsPlanModalOpen(true)}
-              title="AI Workout & Diet Plan"
-              className="hidden lg:inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-full
-                bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#FF5A1F]/50
-                text-neutral-300 hover:text-white transition-all duration-300 cursor-pointer
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
-            >
-              <Sparkles className="w-4 h-4 text-[#FF5A1F]" />
-            </button>
-
-            {/* CTA — always visible on lg+ */}
             <Link
               to="/register"
-              className="hidden lg:inline-flex group items-center gap-1.5 px-5 py-2.5 rounded-full
-                bg-[#FF5A1F] hover:bg-[#FF7545] text-white font-black text-[11px] uppercase tracking-widest
-                transition-all duration-300
-                shadow-[0_0_18px_rgba(255,90,31,0.30)] hover:shadow-[0_0_28px_rgba(255,90,31,0.55)]
-                hover:scale-[1.03] active:scale-[0.97] select-none shrink-0
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
+              className="group relative inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#FF5A1F] hover:bg-[#FF7545] text-white font-bold tracking-wider text-xs uppercase transition-all duration-300 shadow-[0_0_20px_rgba(255,90,31,0.35)] hover:shadow-[0_0_25px_rgba(255,90,31,0.55)] hover:scale-[1.02] active:scale-[0.98] select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
             >
-              <span className="hidden xl:inline">CLAIM FREE SESSION</span>
-              <span className="inline xl:hidden">FREE SESSION</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+              <span>CLAIM FREE SESSION</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
-
-            {/* Hamburger — below lg */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center
-                text-white hover:text-[#FF5A1F] transition-colors
-                focus:outline-none focus:ring-2 focus:ring-[#FF5A1F] rounded-lg cursor-pointer"
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-[#FF5A1F]" /> : <Menu className="w-6 h-6" />}
-            </button>
           </div>
 
+          {/* Mobile Menu Toggle (D8: Switches to drawer below lg) */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden text-white p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#FF5A1F] rounded-lg cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-7 h-7 text-[#FF5A1F]" /> : <Menu className="w-7 h-7" />}
+          </button>
         </div>
       </header>
 
