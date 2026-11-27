@@ -177,7 +177,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/register"
               className="hidden lg:inline-flex group items-center gap-1.5 px-5 py-2.5 rounded-full
-                bg-[#FF5A1F] hover:bg-[#FF6B35] text-white font-black text-[11px] uppercase tracking-widest
+                bg-[#FF5A1F] hover:bg-[#FF7545] text-white font-black text-[11px] uppercase tracking-widest
                 transition-all duration-300
                 shadow-[0_0_18px_rgba(255,90,31,0.30)] hover:shadow-[0_0_28px_rgba(255,90,31,0.55)]
                 hover:scale-[1.03] active:scale-[0.97] select-none shrink-0
