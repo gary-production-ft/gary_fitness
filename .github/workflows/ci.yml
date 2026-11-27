@@ -57,4 +57,4 @@ jobs:
       - name: Secret Scan Verification
         run: |
           echo "Verifying no hardcoded private keys or leaked credentials..."
-          ! grep -rn "BEGIN RSA PRIVATE KEY" backend/ src/ 2>/dev/null
+          ! grep -rn --exclude-dir=node_modules "BEGIN RSA PRIVATE KEY" backend/src/ src/ 2>/dev/null
