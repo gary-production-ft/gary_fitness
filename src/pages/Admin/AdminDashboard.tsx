@@ -58,7 +58,7 @@ interface DashboardData {
   recentLeads: RecentLead[];
 }
 
-const COLORS = ['#FF5A1F', '#FF8552', '#FFAE85', '#38BDF8', '#818CF8', '#A78BFA'];
+const COLORS = ['#C6FF00', '#FF8552', '#FFAE85', '#38BDF8', '#818CF8', '#A78BFA'];
 
 export const AdminDashboard: React.FC = () => {
   const { token } = useAuth();
@@ -123,7 +123,7 @@ export const AdminDashboard: React.FC = () => {
   if (isLoading) {
     return (
       <div className="h-96 flex flex-col items-center justify-center text-white/50 space-y-3 font-sans">
-        <RefreshCw className="w-8 h-8 animate-spin text-[#FF5A1F]" />
+        <RefreshCw className="w-8 h-8 animate-spin text-[#C6FF00]" />
         <span className="text-xs uppercase font-mono tracking-wider">Loading Studio Metrics...</span>
       </div>
     );
@@ -152,7 +152,7 @@ export const AdminDashboard: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-heading font-black text-2xl tracking-wider text-white uppercase">
-            ROAR EXTREME ANALYTICS
+            GARY FITNESS ANALYTICS
           </h1>
           <p className="text-xs text-white/50 font-mono mt-0.5">
             Real-time lead conversion and rooftop studio performance
@@ -170,7 +170,7 @@ export const AdminDashboard: React.FC = () => {
 
           <Link
             to="/admin/leads"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] text-black font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer shadow-lg shadow-[#FF5A1F]/20"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] text-black font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer shadow-lg shadow-[#C6FF00]/20"
           >
             <span>Manage Leads</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export const AdminDashboard: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           to="/admin/members"
-          className="p-5 rounded-2xl bg-[#111111] hover:bg-[#161616] border border-white/10 hover:border-[#FF5A1F]/40 transition-all relative overflow-hidden block group"
+          className="p-5 rounded-2xl bg-[#111111] hover:bg-[#161616] border border-white/10 hover:border-[#C6FF00]/40 transition-all relative overflow-hidden block group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-white/50 tracking-wider">Active Members</span>
@@ -214,17 +214,17 @@ export const AdminDashboard: React.FC = () => {
 
         <Link
           to="/admin/access-logs"
-          className="p-5 rounded-2xl bg-[#111111] hover:bg-[#161616] border border-white/10 hover:border-[#FF5A1F]/40 transition-all relative overflow-hidden block group"
+          className="p-5 rounded-2xl bg-[#111111] hover:bg-[#161616] border border-white/10 hover:border-[#C6FF00]/40 transition-all relative overflow-hidden block group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-white/50 tracking-wider">Today's Check-Ins</span>
-            <div className="p-2 rounded-xl bg-[#FF5A1F]/10 text-[#FF5A1F] group-hover:bg-[#FF5A1F] group-hover:text-black transition-colors">
+            <div className="p-2 rounded-xl bg-[#C6FF00]/10 text-[#C6FF00] group-hover:bg-[#C6FF00] group-hover:text-black transition-colors">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="font-heading font-black text-3xl text-white">{data.todayAttendance}</span>
-            <span className="text-xs text-[#FF5A1F]/80 font-mono">Turnstile / Manual</span>
+            <span className="text-xs text-[#C6FF00]/80 font-mono">Turnstile / Manual</span>
           </div>
         </Link>
 
@@ -232,11 +232,11 @@ export const AdminDashboard: React.FC = () => {
           href="/kiosk"
           target="_blank"
           rel="noopener noreferrer"
-          className="p-5 rounded-2xl bg-gradient-to-br from-[#FF5A1F]/20 to-black border border-[#FF5A1F]/40 hover:border-[#FF5A1F] transition-all relative overflow-hidden block group"
+          className="p-5 rounded-2xl bg-gradient-to-br from-[#C6FF00]/20 to-black border border-[#C6FF00]/40 hover:border-[#C6FF00] transition-all relative overflow-hidden block group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-[#FF5A1F] font-bold tracking-wider">Turnstile Kiosk</span>
-            <div className="p-2 rounded-xl bg-[#FF5A1F] text-black">
+            <span className="text-xs font-mono uppercase text-[#C6FF00] font-bold tracking-wider">Turnstile Kiosk</span>
+            <div className="p-2 rounded-xl bg-[#C6FF00] text-black">
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
@@ -252,7 +252,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="p-5 rounded-2xl bg-[#111111] border border-white/10 relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-white/50 tracking-wider">Total Leads</span>
-            <div className="p-2 rounded-xl bg-[#FF5A1F]/10 text-[#FF5A1F]">
+            <div className="p-2 rounded-xl bg-[#C6FF00]/10 text-[#C6FF00]">
               <Users className="w-4 h-4" />
             </div>
           </div>
@@ -322,8 +322,8 @@ export const AdminDashboard: React.FC = () => {
                 <AreaChart data={data.leadsByDay} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorLeads" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#FF5A1F" stopOpacity={0.6} />
-                      <stop offset="95%" stopColor="#FF5A1F" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#C6FF00" stopOpacity={0.6} />
+                      <stop offset="95%" stopColor="#C6FF00" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <XAxis
@@ -344,7 +344,7 @@ export const AdminDashboard: React.FC = () => {
                   <Area
                     type="monotone"
                     dataKey="leads"
-                    stroke="#FF5A1F"
+                    stroke="#C6FF00"
                     strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#colorLeads)"
@@ -410,7 +410,7 @@ export const AdminDashboard: React.FC = () => {
       <div className="p-6 rounded-2xl bg-[#111111] border border-white/10">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#FF5A1F]" />
+            <Clock className="w-4 h-4 text-[#C6FF00]" />
             <h2 className="font-heading font-bold text-base text-white tracking-wide">
               PREFERRED TRAINING TIME DISTRIBUTION
             </h2>
@@ -435,7 +435,7 @@ export const AdminDashboard: React.FC = () => {
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="value" fill="#FF5A1F" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="value" fill="#C6FF00" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -451,7 +451,7 @@ export const AdminDashboard: React.FC = () => {
             </h2>
             <Link
               to="/admin/leads"
-              className="text-xs font-bold text-[#FF5A1F] hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-[#C6FF00] hover:underline flex items-center gap-1"
             >
               <span>View All Applications</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -474,13 +474,13 @@ export const AdminDashboard: React.FC = () => {
                   <tr key={lead._id} className="hover:bg-white/[0.02]">
                     <td className="py-3 font-semibold text-white">
                       {lead.fullName}
-                      <span className="block font-mono text-[10px] text-[#FF5A1F]">
+                      <span className="block font-mono text-[10px] text-[#C6FF00]">
                         {lead.bookingReference}
                       </span>
                     </td>
                     <td className="py-3 font-mono text-white/80">
                       <a href={`tel:${lead.phone}`} className="hover:underline flex items-center gap-1">
-                        <Phone className="w-3 h-3 text-[#FF5A1F]" />
+                        <Phone className="w-3 h-3 text-[#C6FF00]" />
                         {lead.phone}
                       </a>
                     </td>
@@ -490,7 +490,7 @@ export const AdminDashboard: React.FC = () => {
                     <td className="py-3 capitalize text-white/70">{lead.preferredTime}</td>
                     <td className="py-3">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase bg-white/5 text-white/80 border border-white/10">
-                        <CheckCircle2 className="w-2.5 h-2.5 text-[#FF5A1F]" />
+                        <CheckCircle2 className="w-2.5 h-2.5 text-[#C6FF00]" />
                         {lead.status}
                       </span>
                     </td>

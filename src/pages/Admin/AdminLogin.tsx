@@ -61,15 +61,15 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] flex items-center justify-center p-4 font-sans text-white relative overflow-hidden cursor-default select-auto">
+    <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center p-4 font-sans text-white relative overflow-hidden cursor-default select-auto">
       {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF5A1F]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#C6FF00]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative w-full max-w-md bg-[#111111] border border-white/10 rounded-2xl p-8 shadow-2xl backdrop-blur-xl">
         {/* Brand */}
         <div className="text-center mb-8">
           <span className="font-heading font-black text-3xl tracking-widest text-white">
-            ROAR <span className="text-[#FF5A1F]">EXTREME</span>
+            GARY <span className="text-[#C6FF00]">EXTREME</span>
           </span>
           <h1 className="text-xs uppercase font-mono tracking-widest text-white/50 mt-1">
             Studio Management Portal
@@ -98,9 +98,9 @@ export const AdminLogin: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@roarextreme.com"
+                placeholder="admin@garyfitness.com"
                 autoComplete="username"
-                className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors"
+                className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#C6FF00] transition-colors"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export const AdminLogin: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
                 autoComplete="current-password"
-                className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors"
+                className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#C6FF00] transition-colors"
               />
             </div>
           </div>
@@ -126,7 +126,7 @@ export const AdminLogin: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full mt-2 py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-lg shadow-[#FF5A1F]/20"
+            className="w-full mt-2 py-3 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-lg shadow-[#C6FF00]/20"
           >
             {isLoading ? (
               <span>Authenticating...</span>
@@ -143,10 +143,10 @@ export const AdminLogin: React.FC = () => {
         <div className="mt-8 pt-6 border-t border-white/10 text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-[#FF5A1F] transition-colors font-mono uppercase tracking-wider"
+            className="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-[#C6FF00] transition-colors font-mono uppercase tracking-wider"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Roar Extreme</span>
+            <span>Return to Gary Fitness</span>
           </Link>
         </div>
       </div>

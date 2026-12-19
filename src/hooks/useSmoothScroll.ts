@@ -3,17 +3,18 @@ import Lenis from 'lenis';
 
 export function useSmoothScroll(): void {
   useEffect(() => {
-    // Disable smooth-wheel scroll-jacking on mobile/touch screens to preserve native momentum scroll
-    const isTouchOrMobile =
-      typeof window !== 'undefined' &&
-      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+    if (typeof window === 'undefined') return;
 
-    if (isTouchOrMobile) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOrMobile =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+
+    if (prefersReducedMotion || isTouchOrMobile) {
       return;
     }
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: true,

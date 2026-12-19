@@ -16,10 +16,10 @@ const QUICK_PROMPTS: QuickPromptItem[] = [
   { label: '🎙️ Live Voice Coach', action: 'open_voice_coach' },
   { label: '🥗 Custom Diet & Workout Plan', action: 'open_plan_generator' },
   { label: '🔥 Claim Free Pass', prompt: 'I want to claim a free single session pass. How does it work?' },
-  { label: '📍 Rooftop Location', prompt: 'Where is Roar Extreme located in Nashik and what are the gym hours?' },
-  { label: '🏋️ Workout Disciplines', prompt: 'What training programs and fitness disciplines do you offer at Roar Extreme?' },
+  { label: '📍 Rooftop Location', prompt: 'Where is Gary Fitness located at Gary Fitness and what are the gym hours?' },
+  { label: '🏋️ Workout Disciplines', prompt: 'What training programs and fitness disciplines do you offer at Gary Fitness?' },
   { label: '💳 Membership Pricing', prompt: 'What are your membership options and rates?' },
-  { label: '🥊 Kickboxing & CrossFit', prompt: 'Tell me about Kickboxing and CrossFit training at Roar Extreme.' },
+  { label: '🥊 Kickboxing & CrossFit', prompt: 'Tell me about Kickboxing and CrossFit training at Gary Fitness.' },
   { label: '💪 Intense Chest Day', prompt: 'Give me an intense chest workout routine for today.' },
 ];
 
@@ -47,10 +47,10 @@ export const ChatbotQuickActions: React.FC<QuickActionsProps> = ({ onSelect, onA
             onClick={() => handleClick(item)}
             className={`text-[10.5px] font-sans font-bold tracking-wider uppercase px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0 shadow-sm snap-start ${
               item.action === 'open_voice_coach'
-                ? 'bg-[#FF5A1F] text-black hover:bg-[#FF7545] border border-[#FF5A1F]'
+                ? 'bg-[#C6FF00] text-black hover:bg-[#D4FF33] border border-[#C6FF00]'
                 : item.action === 'open_plan_generator'
-                ? 'bg-[#1c1c1c] text-[#FF5A1F] border border-[#FF5A1F]/40 hover:bg-[#FF5A1F] hover:text-black'
-                : 'bg-[#1c1c1c] hover:bg-[#FF5A1F] text-white/80 hover:text-black border border-white/10 hover:border-[#FF5A1F]'
+                ? 'bg-[#1c1c1c] text-[#C6FF00] border border-[#C6FF00]/40 hover:bg-[#C6FF00] hover:text-black'
+                : 'bg-[#1c1c1c] hover:bg-[#C6FF00] text-[#0A0A0A]/80 hover:text-black border border-white/10 hover:border-[#C6FF00]'
             }`}
           >
             {item.label}

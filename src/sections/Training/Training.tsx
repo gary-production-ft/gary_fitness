@@ -1,93 +1,87 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Info } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { siteConfig } from '../../data/site';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
-import { roarServices } from '../../config/services';
 
 export const Training: React.FC = () => {
   return (
-    <section id="training" className="scroll-mt-20 py-20 md:py-28 bg-[#111111] relative overflow-hidden border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+    <section id="programs" className="py-24 md:py-32 bg-[#0A0A0A]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <SectionHeading
-            subtitle="OFFICIAL DIRECTORY TRAINING PILLARS"
-            title="FIND YOUR"
-            highlight="TRAINING STYLE."
+            sectionNumber="02"
+            subtitle="TRAINING DISCIPLINES"
+            title="8 PROGRAMS."
+            highlight="ZERO FILLER."
             className="mb-0"
           />
-          <div className="mt-4 md:mt-0 max-w-md">
-            <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed">
-              Six verified training and fitness disciplines offered at Roar Extreme Nashik, equipped with authentic machinery and dedicated zones.
-            </p>
-          </div>
+          <Link
+            to="/training"
+            className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#C6FF00] hover:underline shrink-0"
+          >
+            <span>VIEW FULL PROGRAM BREAKDOWN</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        {/* Schedule note disclaimer */}
-        <div className="mb-10 p-3.5 bg-black/60 border border-white/10 flex items-center gap-2.5 text-xs text-white/60">
-          <Info className="w-4 h-4 text-[#FF5A1F] shrink-0" />
-          <span>
-            Training categories verified from official business directories. Specific batch schedules for group classes (Zumba, CrossFit) confirmed upon gym enrollment.
-          </span>
-        </div>
-
-        {/* 6 Category Balanced Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {roarServices.map((item, index) => (
-            <motion.div
-              key={item.id}
+        {/* Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {siteConfig.programs.map((program, idx) => (
+            <motion.article
+              key={program.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '50px' }}
-              transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative bg-[#171717] border border-white/10 overflow-hidden flex flex-col justify-end min-h-[380px] hover:border-[#FF5A1F]/50 transition-colors"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: (idx % 4) * 0.06 }}
+              className="group bg-[#111113] border border-white/[0.08] hover:border-[#C6FF00]/50 transition-all duration-300 flex flex-col overflow-hidden"
             >
-              {/* Background Authentic Image with Zoom */}
-              <div className="absolute inset-0 overflow-hidden">
+              <div className="relative aspect-[3/2] overflow-hidden bg-[#151518]">
                 <img
-                  src={item.image}
-                  alt={item.title}
+                  src={program.image}
+                  alt={program.alt}
                   loading="lazy"
-                  width={item.width || 800}
-                  height={item.height || 600}
-                  className="w-full h-full object-cover object-center filter brightness-[0.4] group-hover:brightness-[0.55] group-hover:scale-105 transition-all duration-700 ease-out"
+                  width={program.width}
+                  height={program.height}
+                  className="w-full h-full object-cover gary-photo group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/75 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111113] via-[#111113]/30 to-transparent" />
+                <span className="absolute top-3 left-3 font-mono-tech text-[10px] uppercase tracking-widest px-2.5 py-1 bg-[#0A0A0A]/85 border border-white/10 text-[#C6FF00]">
+                  {program.number}
+                </span>
+                <span className="absolute top-3 right-3 font-mono-tech text-[10px] uppercase tracking-wider px-2 py-1 bg-[#0A0A0A]/85 text-[#F5F5F0]/80">
+                  {program.intensity}
+                </span>
               </div>
 
-              {/* Number Badge — aria-hidden: decorative index numeral, carries no info */}
-              <div
-                aria-hidden="true"
-                className="absolute top-5 left-5 font-['Anton',sans-serif] text-4xl text-white/20 group-hover:text-[#FF5A1F] transition-colors duration-300"
-              >
-                {item.number}
-              </div>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#C6FF00] mb-1.5">
+                    {program.category}
+                  </p>
+                  <h3 className="font-display text-2xl sm:text-3xl tracking-wide text-[#F5F5F0] mb-2.5 group-hover:text-[#C6FF00] transition-colors">
+                    {program.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#9A9AA0] leading-relaxed mb-4">
+                    {program.description}
+                  </p>
+                </div>
 
-              {/* Action Link */}
-              <div className="absolute top-5 right-5">
-                <Link
-                  to="/register"
-                  className="w-9 h-9 rounded-full border border-white/20 bg-black/60 backdrop-blur-sm flex items-center justify-center text-white group-hover:border-[#FF5A1F] group-hover:bg-[#FF5A1F] transition-all duration-300"
-                  aria-label={`Claim pass for ${item.title}`}
-                >
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[10px] text-[#9A9AA0]">
+                    {program.scheduleNotice}
+                  </span>
+                  <Link
+                    to="/register"
+                    aria-label={`Try ${program.title}`}
+                    className="text-[#C6FF00] hover:translate-x-0.5 transition-transform shrink-0"
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
-
-              {/* Content Panel */}
-              <div className="relative z-10 p-5 sm:p-6">
-                <p className="text-[10px] uppercase font-mono tracking-widest text-[#FF5A1F] mb-1 font-bold">
-                  {item.category}
-                </p>
-                <h3 className="text-xl sm:text-2xl font-['Anton',sans-serif] uppercase text-white mb-2 leading-tight">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-[#A0A0A0] leading-relaxed mb-3 line-clamp-3">
-                  {item.description}
-                </p>
-                <div className="h-[2px] w-0 bg-[#FF5A1F] group-hover:w-full transition-all duration-500 ease-out" />
-              </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

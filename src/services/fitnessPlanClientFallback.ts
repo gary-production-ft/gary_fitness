@@ -96,7 +96,7 @@ export function generateClientFitnessPlan(intake: IntakeData) {
 
   return {
     planId,
-    generationMethod: 'ROAR Deterministic Clinical Engine',
+    generationMethod: 'GARY Deterministic Clinical Engine',
     targets: {
       dailyCalories,
       targetCalories: dailyCalories,

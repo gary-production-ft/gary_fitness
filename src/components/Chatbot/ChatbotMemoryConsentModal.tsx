@@ -56,7 +56,7 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#FF5A1F]" />
+            <ShieldCheck className="w-5 h-5 text-[#C6FF00]" />
             <h3 className="font-heading font-black tracking-wider text-base text-white">
               AI MEMORY & PRIVACY PREFERENCES
             </h3>
@@ -72,20 +72,20 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
         {/* Content */}
         <div className="py-4 space-y-4 text-xs text-white/70">
           <p>
-            ROAR AI remembers your fitness goals, experience level, and training preferences across sessions to deliver personalized recommendations without asking repeated questions.
+            GARY AI remembers your fitness goals, experience level, and training preferences across sessions to deliver personalized recommendations without asking repeated questions.
           </p>
 
           {/* Toggle Consent */}
           <div className="flex items-center justify-between p-3 rounded-lg bg-[#181818] border border-white/5">
             <div>
               <p className="font-semibold text-white">Enable Personalized Context</p>
-              <p className="text-[11px] text-white/50">Allow ROAR AI to adapt guidance to your athletic goals.</p>
+              <p className="text-[11px] text-white/50">Allow GARY AI to adapt guidance to your athletic goals.</p>
             </div>
             <button
               type="button"
               onClick={handleToggleConsent}
               className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors duration-200 cursor-pointer ${
-                consent ? 'bg-[#FF5A1F]' : 'bg-white/20'
+                consent ? 'bg-[#C6FF00]' : 'bg-white/20'
               }`}
             >
               <div
@@ -127,7 +127,7 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
                     className="flex items-center justify-between px-3 py-1.5 rounded bg-[#181818] border border-white/5 text-[11px]"
                   >
                     <span className="font-mono text-white/50">{p.key}</span>
-                    <span className="font-semibold text-[#FF5A1F] uppercase">{p.value}</span>
+                    <span className="font-semibold text-[#C6FF00] uppercase">{p.value}</span>
                   </div>
                 ))}
               </div>
@@ -147,7 +147,7 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold tracking-wider uppercase rounded bg-[#FF5A1F] hover:bg-[#FF7545] text-black transition-colors"
+            className="px-4 py-2 text-xs font-bold tracking-wider uppercase rounded bg-[#C6FF00] hover:bg-[#D4FF33] text-black transition-colors"
           >
             Done
           </button>

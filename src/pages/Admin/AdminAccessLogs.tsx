@@ -190,7 +190,7 @@ export const AdminAccessLogs: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-heading font-black tracking-wider text-white">
-            ACCESS & <span className="text-[#FF5A1F]">ATTENDANCE</span>
+            ACCESS & <span className="text-[#C6FF00]">ATTENDANCE</span>
           </h1>
           <p className="text-xs text-white/50 font-mono mt-0.5">
             Turnstile Facial Biometric Logs & Daily Check-In Records
@@ -214,7 +214,7 @@ export const AdminAccessLogs: React.FC = () => {
 
           <button
             onClick={handleOpenManualCheckin}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF5A1F] hover:bg-[#FF5A1F]/90 text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#FF5A1F]/20 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#C6FF00]/90 text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#C6FF00]/20 cursor-pointer"
           >
             <UserCheck className="w-4 h-4" />
             <span>Manual Check-In</span>
@@ -228,7 +228,7 @@ export const AdminAccessLogs: React.FC = () => {
           onClick={() => setActiveTab('access')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
             activeTab === 'access'
-              ? 'bg-[#FF5A1F] text-black shadow-lg shadow-[#FF5A1F]/20'
+              ? 'bg-[#C6FF00] text-black shadow-lg shadow-[#C6FF00]/20'
               : 'bg-white/5 hover:bg-white/10 text-white/60 hover:text-white'
           }`}
         >
@@ -240,7 +240,7 @@ export const AdminAccessLogs: React.FC = () => {
           onClick={() => setActiveTab('attendance')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
             activeTab === 'attendance'
-              ? 'bg-[#FF5A1F] text-black shadow-lg shadow-[#FF5A1F]/20'
+              ? 'bg-[#C6FF00] text-black shadow-lg shadow-[#C6FF00]/20'
               : 'bg-white/5 hover:bg-white/10 text-white/60 hover:text-white'
           }`}
         >
@@ -261,7 +261,7 @@ export const AdminAccessLogs: React.FC = () => {
                   setDecisionFilter(e.target.value);
                   setAccessPage(1);
                 }}
-                className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#FF5A1F] cursor-pointer"
+                className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#C6FF00] cursor-pointer"
               >
                 <option value="">All Decisions</option>
                 <option value="granted">Granted Only</option>
@@ -274,7 +274,7 @@ export const AdminAccessLogs: React.FC = () => {
                   setReasonFilter(e.target.value);
                   setAccessPage(1);
                 }}
-                className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#FF5A1F] cursor-pointer"
+                className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#C6FF00] cursor-pointer"
               >
                 <option value="">All Reasons</option>
                 <option value="granted">Granted</option>
@@ -312,7 +312,7 @@ export const AdminAccessLogs: React.FC = () => {
                   {isLoading ? (
                     <tr>
                       <td colSpan={6} className="px-5 py-12 text-center text-white/40 font-mono">
-                        <div className="w-6 h-6 border-2 border-[#FF5A1F] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                        <div className="w-6 h-6 border-2 border-[#C6FF00] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                         Loading turnstile log events...
                       </td>
                     </tr>
@@ -348,7 +348,7 @@ export const AdminAccessLogs: React.FC = () => {
                           {log.memberId ? (
                             <div>
                               <div className="font-semibold text-white">{log.memberId.name}</div>
-                              <div className="text-[10px] font-mono text-[#FF5A1F]">{log.memberId.memberId}</div>
+                              <div className="text-[10px] font-mono text-[#C6FF00]">{log.memberId.memberId}</div>
                             </div>
                           ) : (
                             <span className="text-white/40 italic">Unknown / Unregistered</span>
@@ -410,7 +410,7 @@ export const AdminAccessLogs: React.FC = () => {
                   {isLoading ? (
                     <tr>
                       <td colSpan={5} className="px-5 py-12 text-center text-white/40 font-mono">
-                        <div className="w-6 h-6 border-2 border-[#FF5A1F] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                        <div className="w-6 h-6 border-2 border-[#C6FF00] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                         Loading verified attendance entries...
                       </td>
                     </tr>
@@ -429,7 +429,7 @@ export const AdminAccessLogs: React.FC = () => {
                         <td className="px-5 py-3.5 font-semibold text-white">
                           {item.memberId?.name || 'Unknown'}
                         </td>
-                        <td className="px-5 py-3.5 font-mono text-[#FF5A1F]">
+                        <td className="px-5 py-3.5 font-mono text-[#C6FF00]">
                           {item.memberId?.memberId || '—'}
                         </td>
                         <td className="px-5 py-3.5 font-mono text-white/60">
@@ -496,7 +496,7 @@ export const AdminAccessLogs: React.FC = () => {
                 <select
                   value={selectedMemberId}
                   onChange={(e) => setSelectedMemberId(e.target.value)}
-                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 >
                   {membersList.map((m) => (
                     <option key={m._id} value={m._id}>
@@ -513,7 +513,7 @@ export const AdminAccessLogs: React.FC = () => {
                   placeholder="e.g. Member forgot scan / optical calibration"
                   value={manualNote}
                   onChange={(e) => setManualNote(e.target.value)}
-                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 />
               </div>
 
@@ -528,7 +528,7 @@ export const AdminAccessLogs: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmittingManual}
-                  className="px-5 py-2 rounded-xl bg-[#FF5A1F] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#FF5A1F]/90 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#C6FF00] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#C6FF00]/90 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmittingManual ? 'Logging...' : 'Confirm Check-In'}
                 </button>

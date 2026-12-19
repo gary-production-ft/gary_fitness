@@ -8,7 +8,7 @@ import type { LeadFormData, LeadSubmissionResult } from '../types/lead.ts';
 import { apiUrl } from '../config/api';
 
 function generateBookingReference(): string {
-  const prefix = 'ROAR';
+  const prefix = 'GARY';
   const timestamp = Date.now().toString(36).toUpperCase();
   const random = Math.random().toString(36).substring(2, 6).toUpperCase();
   return `${prefix}-${timestamp}-${random}`;

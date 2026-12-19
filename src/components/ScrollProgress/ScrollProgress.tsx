@@ -4,16 +4,15 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 export const ScrollProgress: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
-      className="fixed top-20 left-0 right-0 h-[2.5px] bg-[#FF5A1F] z-20 origin-left pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#C6FF00] z-50 origin-left pointer-events-none shadow-[0_0_10px_rgba(198,255,0,0.6)]"
       style={{ scaleX }}
     />
   );
 };
-

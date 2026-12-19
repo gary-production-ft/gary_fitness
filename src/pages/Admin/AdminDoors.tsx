@@ -293,7 +293,7 @@ export const AdminDoors: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-heading font-black tracking-wider text-white">
-            DOOR & <span className="text-[#FF5A1F]">HARDWARE CONTROL</span>
+            DOOR & <span className="text-[#C6FF00]">HARDWARE CONTROL</span>
           </h1>
           <p className="text-xs text-white/50 font-mono mt-0.5">
             Phase 2 ESP32 Relay Actuation, Fail-Safe Maglocks & Telemetry
@@ -304,7 +304,7 @@ export const AdminDoors: React.FC = () => {
           <button
             onClick={handleSeedDemo}
             disabled={isSeeding}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FF5A1F]/20 hover:bg-[#FF5A1F]/30 text-[#FF5A1F] border border-[#FF5A1F]/40 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#C6FF00]/20 hover:bg-[#C6FF00]/30 text-[#C6FF00] border border-[#C6FF00]/40 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50"
             title="Populates realistic test members, check-ins, and hardware events"
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -346,7 +346,7 @@ export const AdminDoors: React.FC = () => {
           >
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase text-[#FF5A1F] tracking-widest font-bold">
+                <span className="text-[10px] font-mono uppercase text-[#C6FF00] tracking-widest font-bold">
                   {door.doorId}
                 </span>
                 <h2 className="text-xl font-heading font-black text-white tracking-wide mt-0.5">
@@ -431,7 +431,7 @@ export const AdminDoors: React.FC = () => {
       <div className="bg-[#121212] border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-[#FF5A1F]" />
+            <Cpu className="w-4 h-4 text-[#C6FF00]" />
             <span>Connected Access Devices & Controllers</span>
           </h3>
           <span className="text-xs font-mono text-white/40">Heartbeat timeout: 45s</span>
@@ -482,7 +482,7 @@ export const AdminDoors: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#FF5A1F]" />
+              <Activity className="w-4 h-4 text-[#C6FF00]" />
               <span>Hardware & Turnstile Events Feed ({eventsTotal})</span>
             </h3>
 
@@ -492,7 +492,7 @@ export const AdminDoors: React.FC = () => {
                 setEventTypeFilter(e.target.value);
                 setEventsPage(1);
               }}
-              className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white/80 focus:outline-none focus:border-[#FF5A1F]"
+              className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white/80 focus:outline-none focus:border-[#C6FF00]"
             >
               <option value="">All Event Types</option>
               <option value="unlock_command">Unlock Command</option>

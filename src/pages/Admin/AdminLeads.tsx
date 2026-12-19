@@ -350,7 +350,7 @@ export const AdminLeads: React.FC = () => {
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-mono uppercase bg-[#FF5A1F]/10 text-[#FF5A1F] border border-[#FF5A1F]/25">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-mono uppercase bg-[#C6FF00]/10 text-[#C6FF00] border border-[#C6FF00]/25">
             <Clock className="w-3 h-3" /> New
           </span>
         );
@@ -386,13 +386,13 @@ export const AdminLeads: React.FC = () => {
             onClick={() => setIsAddModalOpen(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 text-xs font-semibold transition-colors cursor-pointer"
           >
-            <UserPlus className="w-4 h-4 text-[#FF5A1F]" />
+            <UserPlus className="w-4 h-4 text-[#C6FF00]" />
             <span>Register Walk-In</span>
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] text-black font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer shadow-lg shadow-[#FF5A1F]/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] text-black font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer shadow-lg shadow-[#C6FF00]/20"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -408,8 +408,8 @@ export const AdminLeads: React.FC = () => {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by applicant name, phone, or ROAR reference..."
-            className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors"
+            placeholder="Search by applicant name, phone, or GARY reference..."
+            className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#C6FF00] transition-colors"
           />
         </form>
 
@@ -484,7 +484,7 @@ export const AdminLeads: React.FC = () => {
               {isLoading ? (
                 <tr>
                   <td colSpan={6} className="px-5 py-12 text-center text-white/40">
-                    <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[#FF5A1F]" />
+                    <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[#C6FF00]" />
                     <span>Loading applicant records...</span>
                   </td>
                 </tr>
@@ -503,11 +503,11 @@ export const AdminLeads: React.FC = () => {
                         {lead.coachNotes && (
                           <span
                             title={`Coach Note: ${lead.coachNotes}`}
-                            className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]"
+                            className="w-1.5 h-1.5 rounded-full bg-[#C6FF00]"
                           />
                         )}
                       </div>
-                      <div className="font-mono text-[10px] text-[#FF5A1F] mt-0.5">
+                      <div className="font-mono text-[10px] text-[#C6FF00] mt-0.5">
                         {lead.reference}
                       </div>
                       <div className="text-[10px] text-white/40">
@@ -522,7 +522,7 @@ export const AdminLeads: React.FC = () => {
 
                     <td className="px-5 py-3.5 space-y-1">
                       <div className="flex items-center gap-1.5 text-white/80">
-                        <Phone className="w-3 h-3 text-[#FF5A1F]" />
+                        <Phone className="w-3 h-3 text-[#C6FF00]" />
                         <a href={`tel:${lead.phone}`} className="hover:underline font-mono">
                           {lead.phone}
                         </a>
@@ -558,7 +558,7 @@ export const AdminLeads: React.FC = () => {
                         <a
                           href={`tel:${lead.phone}`}
                           title={`Call ${lead.fullName}`}
-                          className="p-1.5 rounded-lg bg-white/5 hover:bg-[#FF5A1F] text-white/70 hover:text-black transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-white/5 hover:bg-[#C6FF00] text-[#0A0A0A]/70 hover:text-black transition-colors cursor-pointer"
                         >
                           <PhoneCall className="w-3.5 h-3.5" />
                         </a>
@@ -573,7 +573,7 @@ export const AdminLeads: React.FC = () => {
                           title="View / Add Coach Notes"
                           className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                             lead.coachNotes
-                              ? 'bg-[#FF5A1F]/15 text-[#FF5A1F] hover:bg-[#FF5A1F] hover:text-black'
+                              ? 'bg-[#C6FF00]/15 text-[#C6FF00] hover:bg-[#C6FF00] hover:text-black'
                               : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10'
                           }`}
                         >
@@ -608,7 +608,7 @@ export const AdminLeads: React.FC = () => {
                             type="button"
                             onClick={() => handleOpenConvertModal(lead)}
                             title="Convert to Studio Member"
-                            className="p-1.5 rounded-lg bg-[#FF5A1F]/20 hover:bg-[#FF5A1F] text-[#FF5A1F] hover:text-black transition-all cursor-pointer shadow-sm"
+                            className="p-1.5 rounded-lg bg-[#C6FF00]/20 hover:bg-[#C6FF00] text-[#C6FF00] hover:text-black transition-all cursor-pointer shadow-sm"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                           </button>
@@ -619,7 +619,7 @@ export const AdminLeads: React.FC = () => {
                           value={normalizeStatusForSelect(lead.status)}
                           disabled={updatingId === lead._id}
                           onChange={(e) => handleStatusChange(lead._id, e.target.value)}
-                          className="bg-[#181818] border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none focus:border-[#FF5A1F] cursor-pointer disabled:opacity-50"
+                          className="bg-[#181818] border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none focus:border-[#C6FF00] cursor-pointer disabled:opacity-50"
                         >
                           <option value="New">New</option>
                           <option value="Contacted">Contacted</option>
@@ -680,7 +680,7 @@ export const AdminLeads: React.FC = () => {
           <div className="relative w-full max-w-md bg-[#121212] border border-white/15 rounded-2xl p-6 shadow-2xl text-white font-sans">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-[#FF5A1F]" />
+                <UserPlus className="w-5 h-5 text-[#C6FF00]" />
                 <h3 className="font-heading font-black text-base uppercase tracking-wider text-white">
                   Register Walk-In Applicant
                 </h3>
@@ -710,7 +710,7 @@ export const AdminLeads: React.FC = () => {
                   value={addForm.fullName}
                   onChange={(e) => setAddForm({ ...addForm, fullName: e.target.value })}
                   placeholder="Applicant Full Name"
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 />
               </div>
 
@@ -725,7 +725,7 @@ export const AdminLeads: React.FC = () => {
                   value={addForm.phone}
                   onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })}
                   placeholder="e.g. 9876543210"
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 />
               </div>
 
@@ -738,7 +738,7 @@ export const AdminLeads: React.FC = () => {
                   value={addForm.email}
                   onChange={(e) => setAddForm({ ...addForm, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 />
               </div>
 
@@ -750,7 +750,7 @@ export const AdminLeads: React.FC = () => {
                   <select
                     value={addForm.preferredTime}
                     onChange={(e) => setAddForm({ ...addForm, preferredTime: e.target.value })}
-                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F] cursor-pointer"
+                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00] cursor-pointer"
                   >
                     <option value="morning">Morning (6 - 10:30 AM)</option>
                     <option value="afternoon">Afternoon (11 - 4 PM)</option>
@@ -765,7 +765,7 @@ export const AdminLeads: React.FC = () => {
                   <select
                     value={addForm.fitnessGoal}
                     onChange={(e) => setAddForm({ ...addForm, fitnessGoal: e.target.value })}
-                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F] cursor-pointer"
+                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00] cursor-pointer"
                   >
                     <option value="strength">Raw Strength</option>
                     <option value="muscle-building">Muscle Building</option>
@@ -786,7 +786,7 @@ export const AdminLeads: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isAdding}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#FF5A1F]/20 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#C6FF00]/20 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isAdding ? 'Registering...' : 'Register Applicant'}</span>
@@ -803,7 +803,7 @@ export const AdminLeads: React.FC = () => {
           <div className="relative w-full max-w-md bg-[#121212] border border-white/15 rounded-2xl p-6 shadow-2xl text-white font-sans">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-[#FF5A1F]" />
+                <MessageSquare className="w-5 h-5 text-[#C6FF00]" />
                 <div>
                   <h3 className="font-heading font-black text-sm uppercase tracking-wider text-white">
                     Coach Notes: {activeNotesLead.fullName}
@@ -831,7 +831,7 @@ export const AdminLeads: React.FC = () => {
                   value={notesText}
                   onChange={(e) => setNotesText(e.target.value)}
                   placeholder="Record trial workout performance, coach consultation feedback, or membership interest..."
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#FF5A1F] leading-relaxed resize-none"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#C6FF00] leading-relaxed resize-none"
                 />
               </div>
 
@@ -847,7 +847,7 @@ export const AdminLeads: React.FC = () => {
                   type="button"
                   disabled={isSavingNotes}
                   onClick={handleSaveNotes}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#FF5A1F]/20 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#C6FF00]/20 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isSavingNotes ? 'Saving...' : 'Save Notes'}</span>
@@ -864,7 +864,7 @@ export const AdminLeads: React.FC = () => {
           <div className="relative w-full max-w-md bg-[#121212] border border-white/15 rounded-2xl p-6 shadow-2xl text-white font-sans">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#FF5A1F]" />
+                <Sparkles className="w-5 h-5 text-[#C6FF00]" />
                 <div>
                   <h3 className="font-heading font-black text-sm uppercase tracking-wider text-white">
                     Convert Lead to Member
@@ -903,7 +903,7 @@ export const AdminLeads: React.FC = () => {
                       amountPaid: plan ? plan.price : 0,
                     });
                   }}
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 >
                   {availablePlans.map((p) => (
                     <option key={p._id} value={p._id}>
@@ -922,7 +922,7 @@ export const AdminLeads: React.FC = () => {
                   required
                   value={convertForm.startDate}
                   onChange={(e) => setConvertForm({ ...convertForm, startDate: e.target.value })}
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 />
               </div>
 
@@ -936,7 +936,7 @@ export const AdminLeads: React.FC = () => {
                     min="0"
                     value={convertForm.amountPaid}
                     onChange={(e) => setConvertForm({ ...convertForm, amountPaid: Number(e.target.value) })}
-                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   />
                 </div>
                 <div>
@@ -946,7 +946,7 @@ export const AdminLeads: React.FC = () => {
                   <select
                     value={convertForm.paymentMethod}
                     onChange={(e) => setConvertForm({ ...convertForm, paymentMethod: e.target.value })}
-                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   >
                     <option value="cash">Cash</option>
                     <option value="UPI">UPI</option>
@@ -967,7 +967,7 @@ export const AdminLeads: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isConverting}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#FF5A1F]/20 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#C6FF00]/20 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{isConverting ? 'Converting...' : 'Convert to Member'}</span>

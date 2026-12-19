@@ -1,5 +1,5 @@
 /**
- * ROAR AI CHAT SERVICE
+ * GARY AI CHAT SERVICE
  *
  * Handles chat sessions, Server-Sent Events (SSE) streaming responses,
  * memory persistence, and consent preferences.

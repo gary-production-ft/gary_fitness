@@ -47,7 +47,7 @@ const mealSchema = z
 export const fitnessPlanResponseSchema = z
   .object({
     planId: z.string().default(() => 'PLAN-' + Math.random().toString(36).substring(2, 9).toUpperCase()),
-    generationMethod: z.string().default('ROAR Clinical Performance Engine'),
+    generationMethod: z.string().default('GARY Clinical Performance Engine'),
     bmi: z.any().optional(),
     targets: z
       .object({
@@ -106,7 +106,7 @@ export const fitnessPlanResponseSchema = z
       })),
     workoutPlan: z
       .object({
-        splitName: z.string().default('ROAR Targeted Strength Split'),
+        splitName: z.string().default('GARY Targeted Strength Split'),
         progressionRule: z.string().optional().default('Add 1 rep or 1-2 kg each session when top rep range is completed with clean form.'),
         warmup: z.string().optional().default('5-10 min dynamic mobility: leg swings, arm circles, band pull-aparts, light cardio warmup.'),
         weeklySchedule: z.any().transform((sched) => {
@@ -150,7 +150,7 @@ export const fitnessPlanResponseSchema = z
         }),
       })
       .default(() => ({
-        splitName: 'ROAR Targeted Strength Split',
+        splitName: 'GARY Targeted Strength Split',
         progressionRule: 'Progressive overload weekly',
         warmup: '5-10 minutes dynamic warmup',
         weeklySchedule: {},

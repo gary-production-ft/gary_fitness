@@ -460,7 +460,7 @@ export const AdminMembers: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-heading font-black tracking-wider text-white">
-            MEMBER <span className="text-[#FF5A1F]">MANAGEMENT</span>
+            MEMBER <span className="text-[#C6FF00]">MANAGEMENT</span>
           </h1>
           <p className="text-xs text-white/50 font-mono mt-0.5">
             Active Studio Members & Biometric Turnstile Access
@@ -480,7 +480,7 @@ export const AdminMembers: React.FC = () => {
 
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF5A1F] hover:bg-[#FF5A1F]/90 text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#FF5A1F]/20 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#C6FF00]/90 text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#C6FF00]/20 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Member</span>
@@ -489,8 +489,8 @@ export const AdminMembers: React.FC = () => {
       </div>
 
       {/* Statutory Legal Notice Alert */}
-      <div className="p-3.5 rounded-2xl bg-[#FF5A1F]/10 border border-[#FF5A1F]/30 flex items-start gap-3">
-        <Info className="w-4 h-4 text-[#FF5A1F] shrink-0 mt-0.5" />
+      <div className="p-3.5 rounded-2xl bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-start gap-3">
+        <Info className="w-4 h-4 text-[#C6FF00] shrink-0 mt-0.5" />
         <div className="text-[11px] text-white/80 leading-relaxed">
           <span className="font-semibold text-white">Statutory DPDP Act Advisory:</span> All biometric enrollment must be preceded by explicit digital consent. In compliance with India’s Digital Personal Data Protection Act, 2023, raw images are never recorded and 128-d descriptors are stored under AES-256-GCM encryption. Please ensure legal sign-off on studio notice wording before production deployment.
         </div>
@@ -510,7 +510,7 @@ export const AdminMembers: React.FC = () => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl pl-9 pr-3.5 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#FF5A1F]"
+              className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl pl-9 pr-3.5 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#C6FF00]"
             />
           </div>
 
@@ -538,7 +538,7 @@ export const AdminMembers: React.FC = () => {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#FF5A1F] cursor-pointer"
+            className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#C6FF00] cursor-pointer"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -555,7 +555,7 @@ export const AdminMembers: React.FC = () => {
               setPaymentFilter(e.target.value);
               setPage(1);
             }}
-            className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#FF5A1F] cursor-pointer"
+            className="bg-[#1A1A1A] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#C6FF00] cursor-pointer"
           >
             <option value="">All Payments</option>
             <option value="paid">Fully Paid</option>
@@ -587,7 +587,7 @@ export const AdminMembers: React.FC = () => {
               {isLoading ? (
                 <tr>
                   <td colSpan={6} className="px-5 py-12 text-center text-white/40 font-mono">
-                    <div className="w-6 h-6 border-2 border-[#FF5A1F] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                    <div className="w-6 h-6 border-2 border-[#C6FF00] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                     Loading members database...
                   </td>
                 </tr>
@@ -603,7 +603,7 @@ export const AdminMembers: React.FC = () => {
                     {/* Member Column */}
                     <td className="px-5 py-3.5">
                       <div className="font-semibold text-white text-sm">{member.name}</div>
-                      <div className="text-[11px] font-mono text-[#FF5A1F]">{member.memberId}</div>
+                      <div className="text-[11px] font-mono text-[#C6FF00]">{member.memberId}</div>
                       <div className="text-[11px] text-white/60 font-mono">{member.phone}</div>
                     </td>
 
@@ -676,7 +676,7 @@ export const AdminMembers: React.FC = () => {
                             setCapturedDescriptors([]);
                           }}
                           title="Enrol Face Biometrics"
-                          className="p-1.5 rounded-lg bg-[#FF5A1F]/15 hover:bg-[#FF5A1F] text-[#FF5A1F] hover:text-black transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-[#C6FF00]/15 hover:bg-[#C6FF00] text-[#C6FF00] hover:text-black transition-colors cursor-pointer"
                         >
                           <Camera className="w-3.5 h-3.5" />
                         </button>
@@ -812,7 +812,7 @@ export const AdminMembers: React.FC = () => {
                   value={addForm.name}
                   onChange={(e) => setAddForm({ ...addForm, name: e.target.value })}
                   placeholder="e.g. Vikram Malhotra"
-                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                 />
               </div>
 
@@ -826,7 +826,7 @@ export const AdminMembers: React.FC = () => {
                     value={addForm.phone}
                     onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })}
                     placeholder="9876543210"
-                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   />
                 </div>
                 <div>
@@ -836,7 +836,7 @@ export const AdminMembers: React.FC = () => {
                     value={addForm.email}
                     onChange={(e) => setAddForm({ ...addForm, email: e.target.value })}
                     placeholder="name@example.com"
-                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   />
                 </div>
               </div>
@@ -854,7 +854,7 @@ export const AdminMembers: React.FC = () => {
                         amountPaid: selected ? selected.price : 0,
                       });
                     }}
-                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   >
                     {plans.map((p) => (
                       <option key={p._id} value={p._id}>
@@ -869,7 +869,7 @@ export const AdminMembers: React.FC = () => {
                     type="date"
                     value={addForm.startDate}
                     onChange={(e) => setAddForm({ ...addForm, startDate: e.target.value })}
-                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   />
                 </div>
               </div>
@@ -882,7 +882,7 @@ export const AdminMembers: React.FC = () => {
                     min="0"
                     value={addForm.amountPaid}
                     onChange={(e) => setAddForm({ ...addForm, amountPaid: Number(e.target.value) })}
-                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   />
                 </div>
                 <div>
@@ -890,7 +890,7 @@ export const AdminMembers: React.FC = () => {
                   <select
                     value={addForm.paymentMethod}
                     onChange={(e) => setAddForm({ ...addForm, paymentMethod: e.target.value })}
-                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
                   >
                     <option value="cash">Cash</option>
                     <option value="UPI">UPI</option>
@@ -910,7 +910,7 @@ export const AdminMembers: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#FF5A1F] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#FF5A1F]/90"
+                  className="px-5 py-2 rounded-xl bg-[#C6FF00] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#C6FF00]/90"
                 >
                   Create Member
                 </button>
@@ -929,7 +929,7 @@ export const AdminMembers: React.FC = () => {
                 <h3 className="text-sm font-bold uppercase tracking-wider text-white">
                   Biometric Face Enrolment
                 </h3>
-                <p className="text-[11px] text-[#FF5A1F] font-mono">
+                <p className="text-[11px] text-[#C6FF00] font-mono">
                   {enrolMember.name} • {enrolMember.memberId}
                 </p>
               </div>
@@ -946,7 +946,7 @@ export const AdminMembers: React.FC = () => {
                     Statutory Biometric Consent Notice (DPDP Act, 2023)
                   </p>
                   <p>
-                    1. <strong>Purpose:</strong> ROAR EXTREME uses facial geometry descriptors solely for turnstile security and member attendance verification.
+                    1. <strong>Purpose:</strong> GARY FITNESS uses facial geometry descriptors solely for turnstile security and member attendance verification.
                   </p>
                   <p>
                     2. <strong>Encryption & Storage:</strong> Video streams and raw photos are never stored. Only mathematical 128-d floating vectors encrypted with AES-256-GCM are persisted.
@@ -964,11 +964,11 @@ export const AdminMembers: React.FC = () => {
                     type="checkbox"
                     checked={consentChecked}
                     onChange={(e) => setConsentChecked(e.target.checked)}
-                    className="mt-1 accent-[#FF5A1F] w-4 h-4 rounded cursor-pointer"
+                    className="mt-1 accent-[#C6FF00] w-4 h-4 rounded cursor-pointer"
                   />
                   <span className="text-xs text-white/90">
                     I confirm that explicit consent has been granted by the member under notice version{' '}
-                    <code className="text-[#FF5A1F]">1.0-DPDP-2023</code>.
+                    <code className="text-[#C6FF00]">1.0-DPDP-2023</code>.
                   </span>
                 </label>
 
@@ -987,7 +987,7 @@ export const AdminMembers: React.FC = () => {
                       setEnrolStep('capture');
                       startEnrolCamera();
                     }}
-                    className="px-5 py-2 rounded-xl bg-[#FF5A1F] text-black text-xs font-bold uppercase tracking-wider disabled:opacity-40 cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-[#C6FF00] text-black text-xs font-bold uppercase tracking-wider disabled:opacity-40 cursor-pointer"
                   >
                     Proceed to Camera
                   </button>
@@ -1007,7 +1007,7 @@ export const AdminMembers: React.FC = () => {
                     className="w-full h-full object-cover -scale-x-100"
                   />
                   {/* Face Guide Oval */}
-                  <div className="absolute inset-4 rounded-[48%] border-2 border-dashed border-[#FF5A1F]/70 pointer-events-none" />
+                  <div className="absolute inset-4 rounded-[48%] border-2 border-dashed border-[#C6FF00]/70 pointer-events-none" />
                 </div>
 
                 {enrolError && (
@@ -1029,7 +1029,7 @@ export const AdminMembers: React.FC = () => {
                   ))}
                 </div>
                 <p className="text-xs font-mono text-white/70">
-                  Captured <span className="text-[#FF5A1F] font-bold">{capturedDescriptors.length}</span> of 3 required sample frames
+                  Captured <span className="text-[#C6FF00] font-bold">{capturedDescriptors.length}</span> of 3 required sample frames
                 </p>
 
                 <div className="flex justify-between items-center pt-2">
@@ -1043,7 +1043,7 @@ export const AdminMembers: React.FC = () => {
                   <button
                     type="button"
                     onClick={captureEnrolFrame}
-                    className="px-6 py-2 rounded-xl bg-[#FF5A1F] text-black text-xs font-bold uppercase tracking-wider cursor-pointer shadow-lg shadow-[#FF5A1F]/30"
+                    className="px-6 py-2 rounded-xl bg-[#C6FF00] text-black text-xs font-bold uppercase tracking-wider cursor-pointer shadow-lg shadow-[#C6FF00]/30"
                   >
                     Capture Frame ({capturedDescriptors.length + 1}/3)
                   </button>
@@ -1054,7 +1054,7 @@ export const AdminMembers: React.FC = () => {
             {/* Step 3: Saving */}
             {enrolStep === 'saving' && (
               <div className="py-12 text-center space-y-3">
-                <div className="w-10 h-10 border-3 border-[#FF5A1F] border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className="w-10 h-10 border-3 border-[#C6FF00] border-t-transparent rounded-full animate-spin mx-auto" />
                 <h4 className="text-sm font-bold text-white">Encrypting Biometric Descriptors</h4>
                 <p className="text-xs text-white/50 font-mono">
                   Computing 128-d vectors with AES-256-GCM cipher...
@@ -1093,7 +1093,7 @@ export const AdminMembers: React.FC = () => {
               Renew Membership Pass
             </h3>
             <p className="text-xs text-white/50 font-mono mb-4">
-              Member: <span className="text-[#FF5A1F] font-bold">{renewMember.name}</span> ({renewMember.memberId})
+              Member: <span className="text-[#C6FF00] font-bold">{renewMember.name}</span> ({renewMember.memberId})
             </p>
 
             <form onSubmit={handleRenewMember} className="space-y-4">
@@ -1173,7 +1173,7 @@ export const AdminMembers: React.FC = () => {
               Record Due Payment
             </h3>
             <p className="text-xs text-white/50 font-mono mb-4">
-              Member: <span className="text-[#FF5A1F] font-bold">{paymentMember.name}</span> | Outstanding: ₹
+              Member: <span className="text-[#C6FF00] font-bold">{paymentMember.name}</span> | Outstanding: ₹
               {paymentMember.amountDue}
             </p>
 
@@ -1243,7 +1243,7 @@ export const AdminMembers: React.FC = () => {
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
               <div>
                 <h3 className="text-base font-bold text-white">{detailsMember.name}</h3>
-                <p className="text-xs text-[#FF5A1F] font-mono">
+                <p className="text-xs text-[#C6FF00] font-mono">
                   {detailsMember.memberId} • {detailsMember.phone}
                 </p>
               </div>
@@ -1292,7 +1292,7 @@ export const AdminMembers: React.FC = () => {
                         <span className="font-mono text-white/90">
                           {new Date(a.checkInTime).toLocaleString('en-IN')}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[#FF5A1F]/15 text-[#FF5A1F]">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[#C6FF00]/15 text-[#C6FF00]">
                           {a.method}
                         </span>
                       </div>

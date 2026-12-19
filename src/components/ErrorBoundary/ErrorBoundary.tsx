@@ -25,7 +25,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public override componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('ROAR ErrorBoundary caught an unhandled error:', error, errorInfo);
+    console.error('GARY ErrorBoundary caught an unhandled error:', error, errorInfo);
   }
 
   private handleRetry = () => {
@@ -45,10 +45,10 @@ export class ErrorBoundary extends Component<Props, State> {
         <div
           role="alert"
           aria-live="assertive"
-          className="min-h-[280px] w-full flex items-center justify-center p-6 bg-[#080808] text-white"
+          className="min-h-[280px] w-full flex items-center justify-center p-6 bg-[#0A0A0A] text-white"
         >
           <div className="max-w-md w-full bg-[#111111] border border-white/10 rounded-2xl p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden">
-            <div className="w-12 h-12 rounded-full bg-[#FF5A1F]/10 border border-[#FF5A1F]/30 flex items-center justify-center mx-auto mb-4 text-[#FF5A1F]">
+            <div className="w-12 h-12 rounded-full bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-center justify-center mx-auto mb-4 text-[#C6FF00]">
               <AlertTriangle className="w-6 h-6" />
             </div>
 
@@ -56,7 +56,7 @@ export class ErrorBoundary extends Component<Props, State> {
               {this.props.fallbackTitle || 'TEMPORARY DISPLAY ERROR'}
             </h3>
 
-            <p className="text-xs sm:text-sm text-[#A0A0A0] mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#9A9AA0] mb-6 leading-relaxed">
               {this.props.fallbackMessage ||
                 'An unexpected error occurred while rendering this section. Your training data is safe.'}
             </p>
@@ -65,7 +65,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Retry</span>

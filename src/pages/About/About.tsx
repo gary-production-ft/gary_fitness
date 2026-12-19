@@ -2,165 +2,143 @@ import React from 'react';
 import { Shield, Zap, Award, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
 import { AnimatedButton } from '../../components/AnimatedButton/AnimatedButton';
-import { businessConfig } from '../../config/business';
-import roarBrandingSignageImg from '../../assets/roar/branding/roar-branding-signage.jpg';
+import { siteConfig } from '../../data/site';
 
 export const About: React.FC = () => {
-  const pillars = [
-    {
-      title: 'ROOFTOP OPEN-AIR CALISTHENICS & IRON',
-      desc: `Perched on ${businessConfig.address.primary} with unrestricted airflow and commanding views of Gangapur Road.`,
-      icon: Shield,
-    },
-    {
-      title: 'CALIBRATED STRENGTH & CARDIO EQUIPMENT',
-      desc: 'Precision barbell platforms, dumbbell racks, cable crossover towers, and commercial cardio stations.',
-      icon: Award,
-    },
-    {
-      title: 'DISCIPLINED ATHLETIC CULTURE',
-      desc: 'General gym training, weight management, CrossFit, Zumba, kickboxing, and 1-on-1 personal training.',
-      icon: Zap,
-    },
-  ];
-
-  const stats = [
-    { value: '6th Floor', label: 'Terrace Altitude' },
-    { value: '8 Disciplines', label: 'Verified Training Options' },
-    { value: '6AM - 10PM', label: 'Operating Window' },
-    { value: 'Nashik', label: 'Home Turf' },
-  ];
+  const icons = [Shield, Award, Zap];
 
   return (
-    <div className="pt-20 bg-[#080808]">
+    <div className="pt-20 bg-[#0A0A0A]">
       {/* Page Header */}
-      <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 bg-[#111111] border-b border-white/10 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#FF5A1F] block mb-4">
-            ABOUT {businessConfig.name} {businessConfig.city.toUpperCase()}
+      <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 bg-[#111113] border-b border-white/[0.08] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#C6FF00] block mb-4">
+            ABOUT {siteConfig.brand.name}
           </span>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-['Anton',sans-serif] uppercase text-white tracking-tight leading-[0.95] mb-6">
-            BUILT FOR STRENGTH. <br />
-            <span className="text-[#FF5A1F]">DRIVEN BY DISCIPLINE.</span>
+          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl uppercase text-[#F5F5F0] tracking-wide leading-[0.9] mb-6">
+            {siteConfig.brand.tagline}
           </h1>
-          <p className="text-base md:text-xl text-[#A0A0A0] max-w-2xl leading-relaxed">
-            {businessConfig.aboutDescription}
+          <p className="text-base md:text-xl text-[#9A9AA0] max-w-2xl leading-relaxed">
+            {siteConfig.about.description}
           </p>
         </div>
       </section>
 
-      {/* Stats Counter Bar (D10: clamp() scaling, whitespace-nowrap and equal-height cells) */}
-      <section className="border-b border-white/10 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 items-stretch">
-          {stats.map((s, idx) => (
-            <div key={idx} className="border-l border-white/10 pl-4 sm:pl-6 flex flex-col justify-between h-full">
-              <span className="text-[clamp(1.25rem,4vw,2.5rem)] font-['Anton',sans-serif] text-white block whitespace-nowrap leading-tight">
-                {s.value}
+      {/* Stats Strip */}
+      <section className="border-b border-white/[0.08] bg-[#0A0A0A]">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+          {siteConfig.stats.map((stat) => (
+            <div key={stat.id} className="border-l border-white/10 pl-4 sm:pl-6">
+              <span className="font-display text-4xl sm:text-5xl text-[#C6FF00] block leading-none">
+                {stat.value.toLocaleString()}
+                {stat.suffix}
               </span>
-              <span className="text-[10.5px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[#A0A0A0] mt-1.5 block font-mono">
-                {s.label}
+              <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#9A9AA0] mt-2 block">
+                {stat.label}
               </span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* The Story & Location Grid */}
-      <section className="py-20 md:py-28 max-w-7xl mx-auto px-6 md:px-12">
+      {/* Story & Image */}
+      <section className="py-20 md:py-28 max-w-7xl mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <SectionHeading
-              subtitle="THE PHILOSOPHY"
-              title="THE ROOFTOP"
-              highlight="SANCTUARY."
+              sectionNumber="01"
+              subtitle={siteConfig.about.eyebrow}
+              title="ENGINEERED FOR"
+              highlight="PERFORMANCE."
             />
-            <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-6 font-medium">
-              We took strength training out of subterranean basements and elevated it to the open skies of Nashik.
+            <p className="text-lg text-[#F5F5F0] leading-relaxed mb-5 font-medium">
+              {siteConfig.about.headline}
             </p>
-            <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed mb-6">
-              At {businessConfig.address.fullFormatted}, you train in natural airflow with panoramic city vistas. Morning sessions catch the early sunrise over Gangapur Road; evening sessions finish under focused training spotlights.
-            </p>
-            <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed mb-8">
-              Whether you are an aspiring athlete looking for power, an executive reclaiming conditioning, or someone stepping into the weight room for the first time, our standards do not waiver.
+            <p className="text-sm text-[#9A9AA0] leading-relaxed mb-8">
+              {siteConfig.about.secondaryDescription}
             </p>
 
             <div className="space-y-3">
-              {[
-                'Air-conditioned interior & changing facilities',
-                'Calibrated free weights and selectorized resistance machinery',
-                'Zumba, CrossFit, and combat kickboxing group zones',
-              ].map((text, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#FF5A1F] shrink-0" />
-                  <span className="text-xs sm:text-sm text-neutral-300 font-semibold">{text}</span>
+              {siteConfig.about.pillars.map((pillar) => (
+                <div key={pillar.title} className="flex items-center gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#C6FF00] shrink-0" />
+                  <span className="text-sm text-[#F5F5F0]/85 font-medium">{pillar.title}</span>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="lg:col-span-6 relative">
-            <div className="relative overflow-hidden border border-white/10">
+            <div className="relative overflow-hidden border border-white/10 bg-[#151518]">
               <img
-                src={roarBrandingSignageImg}
-                alt="Roar Extreme authentic wall graphics"
-                className="w-full h-[420px] sm:h-[480px] object-cover filter contrast-110 brightness-95"
+                src={siteConfig.about.image}
+                alt={siteConfig.about.imageAlt}
+                loading="lazy"
+                width={1200}
+                height={1500}
+                className="w-full h-[420px] sm:h-[480px] object-cover gary-photo"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-80" />
-              <div className="absolute bottom-6 left-6 right-6 p-5 bg-black/85 backdrop-blur-md border border-white/10">
-                <span className="text-[10px] uppercase font-mono text-[#FF5A1F] block mb-1">AUTHENTIC FACILITY LOCATION</span>
-                <p className="text-xs sm:text-sm font-bold text-white">{businessConfig.address.fullFormatted}</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-85" />
+              <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#0A0A0A]/90 backdrop-blur-md border border-white/10">
+                <span className="font-mono-tech text-[10px] uppercase text-[#C6FF00] block mb-1">
+                  CLUB LOCATION
+                </span>
+                <p className="text-sm font-semibold text-[#F5F5F0]">{siteConfig.contact.address}</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Pillars Breakdown */}
-      <section className="py-20 bg-[#111111] border-y border-white/10">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* Pillars */}
+      <section className="py-20 bg-[#111113] border-y border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
           <SectionHeading
-            subtitle="FACILITY STANDARDS"
-            title="THREE RULES"
+            subtitle="CLUB STANDARDS"
+            title="THREE PILLARS"
             highlight="WE LIVE BY."
             alignment="center"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {pillars.map((p, i) => (
-              <div key={i} className="bg-[#171717] border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="w-12 h-12 bg-[#FF5A1F]/10 border border-[#FF5A1F]/30 flex items-center justify-center text-[#FF5A1F] mb-6">
-                    <p.icon className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {siteConfig.about.pillars.map((p, i) => {
+              const Icon = icons[i % icons.length];
+              return (
+                <div
+                  key={p.title}
+                  className="bg-[#151518] border border-white/[0.08] p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-center justify-center text-[#C6FF00] mb-6">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <h3 className="font-display text-2xl uppercase text-[#F5F5F0] mb-3 tracking-wide">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm text-[#9A9AA0] leading-relaxed">{p.detail}</p>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-['Anton',sans-serif] uppercase text-white mb-3 tracking-wide">
-                    {p.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed">
-                    {p.desc}
-                  </p>
+                  <div className="pt-6 border-t border-white/[0.08] mt-6">
+                    <span className="font-mono-tech text-xs text-[#C6FF00]">PILLAR 0{i + 1}</span>
+                  </div>
                 </div>
-                <div className="pt-6 border-t border-white/10 mt-6">
-                  <span className="text-xs font-mono text-[#FF5A1F]">PILLAR 0{i + 1}</span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Bottom CTA with Authentic Hero image background */}
-      <section className="relative py-24 max-w-7xl mx-auto px-6 md:px-12 text-center overflow-hidden">
-        <div className="relative z-10">
-          <h2 className="text-4xl sm:text-6xl font-black font-['Anton',sans-serif] uppercase text-white mb-5">
-            READY TO EXPERIENCE <span className="text-[#FF5A1F]">ROAR?</span>
-          </h2>
-          <p className="text-sm md:text-base text-[#A0A0A0] max-w-xl mx-auto mb-8">
-            {businessConfig.freeSessionDescription}
-          </p>
-          <AnimatedButton to="/register" variant="primary" className="py-4 px-8 text-xs sm:text-sm">
-            CLAIM FREE SINGLE-SESSION PASS <ArrowRight className="w-4 h-4 ml-2" />
-          </AnimatedButton>
-        </div>
+      {/* CTA */}
+      <section className="py-24 max-w-7xl mx-auto px-6 md:px-10 text-center">
+        <h2 className="font-display text-5xl sm:text-6xl uppercase text-[#F5F5F0] mb-5">
+          READY TO TRAIN WITH <span className="text-[#C6FF00]">GARY?</span>
+        </h2>
+        <p className="text-sm md:text-base text-[#9A9AA0] max-w-xl mx-auto mb-8">
+          Step onto the floor with a complimentary single-session pass.
+        </p>
+        <AnimatedButton to="/register" variant="primary">
+          <span>Claim Free Trial Pass</span>
+          <ArrowRight className="w-4 h-4" />
+        </AnimatedButton>
       </section>
     </div>
   );

@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME VOICE SERVICE
+ * GARY FITNESS VOICE SERVICE
  *
  * Provides bidirectional speech capability:
  * 1. Speech-to-Text (STT) via Web Speech Recognition with multi-language support.

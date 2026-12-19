@@ -73,7 +73,7 @@ export const CustomCursor: React.FC = () => {
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden hidden md:block">
       {/* Outer Ring */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full border border-[#FF5A1F] pointer-events-none"
+        className="fixed top-0 left-0 rounded-full border border-[#C6FF00] pointer-events-none"
         animate={{
           x: mousePosition.x - (isHovered ? 24 : 16),
           y: mousePosition.y - (isHovered ? 24 : 16),
@@ -81,7 +81,7 @@ export const CustomCursor: React.FC = () => {
           height: isHovered ? 48 : 32,
           opacity: 0.75,
           scale: isHovered ? 1.25 : 1,
-          backgroundColor: isHovered ? 'rgba(255, 90, 31, 0.15)' : 'transparent',
+          backgroundColor: isHovered ? 'rgba(198, 255, 0, 0.14)' : 'transparent',
         }}
         transition={{
           type: 'spring',
@@ -92,7 +92,7 @@ export const CustomCursor: React.FC = () => {
       />
       {/* Center Dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#FF5A1F] pointer-events-none"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#C6FF00] pointer-events-none"
         animate={{
           x: mousePosition.x - 4,
           y: mousePosition.y - 4,

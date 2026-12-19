@@ -21,8 +21,8 @@ const AdminDoors = lazy(() => import('./pages/Admin/AdminDoors').then((m) => ({ 
 const Kiosk = lazy(() => import('./pages/Kiosk/Kiosk').then((m) => ({ default: m.Kiosk })));
 
 const PageLoader = () => (
-  <div className="min-h-[60vh] bg-[#080808] flex items-center justify-center">
-    <div className="w-8 h-8 rounded-full border-2 border-[#FF5A1F] border-t-transparent animate-spin" />
+  <div className="min-h-[60vh] bg-[#0A0A0A] flex items-center justify-center">
+    <div className="w-8 h-8 rounded-full border-2 border-[#C6FF00] border-t-transparent animate-spin" />
   </div>
 );
 

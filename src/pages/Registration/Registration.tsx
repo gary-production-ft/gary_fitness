@@ -104,17 +104,17 @@ export const Registration: React.FC = () => {
   const hasErrors = errorKeys.length > 0;
 
   return (
-    <div className="pt-24 sm:pt-32 pb-16 sm:pb-24 min-h-screen bg-[#080808] text-white">
+    <div className="pt-24 sm:pt-32 pb-16 sm:pb-24 min-h-screen bg-[#0A0A0A] text-white">
       {/* Page Hero Header */}
       <div className="max-w-3xl mx-auto px-5 sm:px-6 text-center mb-8 sm:mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FF5A1F]/10 border border-[#FF5A1F]/30 text-[#FF5A1F] font-bold text-xs uppercase tracking-widest mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C6FF00]/10 border border-[#C6FF00]/30 text-[#C6FF00] font-bold text-xs uppercase tracking-widest mb-4">
           <Ticket className="w-3.5 h-3.5" />
           COMPLIMENTARY ACCESS APPLICATION
         </div>
-        <h1 className="text-3xl sm:text-6xl md:text-7xl font-black font-['Anton',sans-serif] uppercase text-white tracking-tight mb-3 break-words">
-          START YOUR <span className="text-[#FF5A1F]">ROAR.</span>
+        <h1 className="text-3xl sm:text-6xl md:text-7xl font-black font-['Bebas Neue',sans-serif] uppercase text-white tracking-tight mb-3 break-words">
+          START YOUR <span className="text-[#C6FF00]">SESSION.</span>
         </h1>
-        <p className="text-xs sm:text-base text-[#A0A0A0] max-w-lg mx-auto">
+        <p className="text-xs sm:text-base text-[#9A9AA0] max-w-lg mx-auto">
           Your first step towards a stronger version of yourself.
         </p>
       </div>
@@ -132,31 +132,31 @@ export const Registration: React.FC = () => {
               className="bg-[#111111] border border-white/10 p-8 sm:p-12 text-center shadow-2xl"
             >
               <div className="flex justify-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-[#FF5A1F]/15 border border-[#FF5A1F]/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-8 h-8 text-[#FF5A1F]" />
+                <div className="w-16 h-16 rounded-full bg-[#C6FF00]/15 border border-[#C6FF00]/30 flex items-center justify-center">
+                  <CheckCircle2 className="w-8 h-8 text-[#C6FF00]" />
                 </div>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black font-['Anton',sans-serif] uppercase text-white tracking-tight mb-2">
+              <h2 className="text-2xl sm:text-4xl font-black font-['Bebas Neue',sans-serif] uppercase text-white tracking-tight mb-2">
                 Application Received
               </h2>
-              <p className="text-[#A0A0A0] text-sm max-w-sm mx-auto mb-8">
+              <p className="text-[#9A9AA0] text-sm max-w-sm mx-auto mb-8">
                 Our team will contact you within 24 hours to confirm your complimentary session.
               </p>
 
               {submittedLead.bookingReference && (
-                <div className="mb-8 p-4 bg-[#141414] border border-[#FF5A1F]/30 inline-flex flex-col sm:flex-row items-center gap-3 mx-auto">
+                <div className="mb-8 p-4 bg-[#141414] border border-[#C6FF00]/30 inline-flex flex-col sm:flex-row items-center gap-3 mx-auto">
                   <div className="text-left">
-                    <p className="text-[10px] uppercase tracking-widest text-[#A0A0A0] font-mono mb-0.5">
+                    <p className="text-[10px] uppercase tracking-widest text-[#9A9AA0] font-mono mb-0.5">
                       Reference ID
                     </p>
-                    <p className="text-lg font-black font-mono text-[#FF5A1F] tracking-widest">
+                    <p className="text-lg font-black font-mono text-[#C6FF00] tracking-widest">
                       {submittedLead.bookingReference}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyRefToClipboard(submittedLead.bookingReference!)}
-                    className="p-2 border border-white/15 hover:border-[#FF5A1F]/50 text-white/50 hover:text-[#FF5A1F] transition-colors cursor-pointer"
+                    className="p-2 border border-white/15 hover:border-[#C6FF00]/50 text-white/50 hover:text-[#C6FF00] transition-colors cursor-pointer"
                     aria-label="Copy reference ID"
                   >
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -165,20 +165,20 @@ export const Registration: React.FC = () => {
               )}
 
               <div className="mb-8 p-4 bg-[#141414] border border-white/10 text-left space-y-3 max-w-sm mx-auto">
-                <p className="text-xs uppercase font-bold tracking-wider text-[#A0A0A0] mb-2 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#FF5A1F]" /> What to bring
+                <p className="text-xs uppercase font-bold tracking-wider text-[#9A9AA0] mb-2 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#C6FF00]" /> What to bring
                 </p>
-                <ul className="space-y-1.5 text-xs text-[#A0A0A0]">
+                <ul className="space-y-1.5 text-xs text-[#9A9AA0]">
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF00] shrink-0" />
                     Clean change of sports shoes (mandatory for platform hygiene)
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF00] shrink-0" />
                     Personal workout towel
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF00] shrink-0" />
                     Digital confirmation pass or Reference ID above
                   </li>
                 </ul>
@@ -192,7 +192,7 @@ export const Registration: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSubmittedLead(null)}
-                  className="text-xs uppercase tracking-wider text-[#A0A0A0] hover:text-white underline py-2"
+                  className="text-xs uppercase tracking-wider text-[#9A9AA0] hover:text-white underline py-2"
                 >
                   Submit another application
                 </button>
@@ -214,14 +214,14 @@ export const Registration: React.FC = () => {
                   role="alert"
                   aria-live="assertive"
                   tabIndex={-1}
-                  className="mb-6 p-4 bg-[#1A1310] border border-[#FF5A1F]/60 flex items-start gap-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#FF5A1F]"
+                  className="mb-6 p-4 bg-[#1A1310] border border-[#C6FF00]/60 flex items-start gap-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#C6FF00]"
                 >
-                  <AlertCircle className="w-5 h-5 shrink-0 text-[#FF5A1F] mt-0.5" />
+                  <AlertCircle className="w-5 h-5 shrink-0 text-[#C6FF00] mt-0.5" />
                   <div>
                     <p className="font-bold text-white mb-1">
                       Please correct {errorKeys.length} error{errorKeys.length > 1 ? 's' : ''} before submitting
                     </p>
-                    <ul className="space-y-0.5 text-[#A0A0A0]">
+                    <ul className="space-y-0.5 text-[#9A9AA0]">
                       {errors.fullName && <li>• Full name: {errors.fullName.message}</li>}
                       {errors.phone && <li>• Mobile number: {errors.phone.message}</li>}
                       {errors.email && <li>• Email: {errors.email.message}</li>}
@@ -237,7 +237,7 @@ export const Registration: React.FC = () => {
               {submissionError && (
                 <div
                   role="alert"
-                  className="mb-6 p-4 bg-[#1A1310] border border-[#FF5A1F]/60 flex items-center gap-3 text-[#FF5A1F] text-xs sm:text-sm"
+                  className="mb-6 p-4 bg-[#1A1310] border border-[#C6FF00]/60 flex items-center gap-3 text-[#C6FF00] text-xs sm:text-sm"
                 >
                   <AlertCircle className="w-5 h-5 shrink-0" />
                   <span>{submissionError}</span>
@@ -252,7 +252,7 @@ export const Registration: React.FC = () => {
                 {/* 1. Full Name */}
                 <div>
                   <label htmlFor="fullName" className="block text-xs uppercase font-bold tracking-wider text-white mb-2">
-                    1. FULL NAME <span className="text-[#FF5A1F]">*</span>
+                    1. FULL NAME <span className="text-[#C6FF00]">*</span>
                   </label>
                   <input
                     id="fullName"
@@ -266,12 +266,12 @@ export const Registration: React.FC = () => {
                       fullNameFormRef(el);
                       (fullNameRef as React.MutableRefObject<HTMLInputElement | null>).current = el;
                     }}
-                    className={`w-full bg-[#171717] border ${
-                      errors.fullName ? 'border-[#FF5A1F]' : 'border-white/10 focus:border-[#FF5A1F]'
-                    } px-4 py-3.5 text-white placeholder-white/30 text-[16px] sm:text-sm outline-none transition-colors focus:ring-1 focus:ring-[#FF5A1F]`}
+                    className={`w-full bg-[#151518] border ${
+                      errors.fullName ? 'border-[#C6FF00]' : 'border-white/10 focus:border-[#C6FF00]'
+                    } px-4 py-3.5 text-white placeholder-white/30 text-[16px] sm:text-sm outline-none transition-colors focus:ring-1 focus:ring-[#C6FF00]`}
                   />
                   {errors.fullName && (
-                    <p id="err-fullName" className="text-[#FF5A1F] text-xs mt-1.5 font-medium flex items-center gap-1">
+                    <p id="err-fullName" className="text-[#C6FF00] text-xs mt-1.5 font-medium flex items-center gap-1">
                       <AlertCircle className="w-3.5 h-3.5" />
                       {errors.fullName.message}
                     </p>
@@ -283,14 +283,14 @@ export const Registration: React.FC = () => {
                   {/* Mobile Number */}
                   <div>
                     <label htmlFor="phone" className="block text-xs uppercase font-bold tracking-wider text-white mb-2">
-                      2. MOBILE NUMBER <span className="text-[#FF5A1F]">*</span>
+                      2. MOBILE NUMBER <span className="text-[#C6FF00]">*</span>
                     </label>
                     <div
-                      className={`flex items-center bg-[#171717] border ${
-                        errors.phone ? 'border-[#FF5A1F]' : 'border-white/10 focus-within:border-[#FF5A1F]'
+                      className={`flex items-center bg-[#151518] border ${
+                        errors.phone ? 'border-[#C6FF00]' : 'border-white/10 focus-within:border-[#C6FF00]'
                       } transition-colors`}
                     >
-                      <div className="px-3.5 py-3.5 bg-white/5 border-r border-white/10 text-xs font-mono font-bold text-[#FF5A1F] select-none shrink-0">
+                      <div className="px-3.5 py-3.5 bg-white/5 border-r border-white/10 text-xs font-mono font-bold text-[#C6FF00] select-none shrink-0">
                         +91
                       </div>
                       <input
@@ -310,7 +310,7 @@ export const Registration: React.FC = () => {
                       />
                     </div>
                     {errors.phone && (
-                      <p id="err-phone" className="text-[#FF5A1F] text-xs mt-1.5 font-medium flex items-center gap-1">
+                      <p id="err-phone" className="text-[#C6FF00] text-xs mt-1.5 font-medium flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {errors.phone.message}
                       </p>
@@ -330,12 +330,12 @@ export const Registration: React.FC = () => {
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'err-email' : undefined}
                       {...register('email')}
-                      className={`w-full bg-[#171717] border ${
-                        errors.email ? 'border-[#FF5A1F]' : 'border-white/10 focus:border-[#FF5A1F]'
+                      className={`w-full bg-[#151518] border ${
+                        errors.email ? 'border-[#C6FF00]' : 'border-white/10 focus:border-[#C6FF00]'
                       } px-4 py-3.5 text-white placeholder-white/30 text-[16px] sm:text-sm outline-none transition-colors`}
                     />
                     {errors.email && (
-                      <p id="err-email" className="text-[#FF5A1F] text-xs mt-1.5 font-medium flex items-center gap-1">
+                      <p id="err-email" className="text-[#C6FF00] text-xs mt-1.5 font-medium flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {errors.email.message}
                       </p>
@@ -346,7 +346,7 @@ export const Registration: React.FC = () => {
                 {/* 4. Preferred Training Time */}
                 <div>
                   <label className="block text-xs uppercase font-bold tracking-wider text-white mb-2.5">
-                    4. PREFERRED TRAINING TIME <span className="text-[#FF5A1F]">*</span>
+                    4. PREFERRED TRAINING TIME <span className="text-[#C6FF00]">*</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {[
@@ -356,7 +356,7 @@ export const Registration: React.FC = () => {
                     ].map((slot) => (
                       <label
                         key={slot.value}
-                        className="relative flex flex-col p-3.5 border cursor-pointer transition-all border-white/10 bg-[#171717] hover:border-white/30 has-[:checked]:border-[#FF5A1F] has-[:checked]:bg-[#FF5A1F]/10"
+                        className="relative flex flex-col p-3.5 border cursor-pointer transition-all border-white/10 bg-[#151518] hover:border-white/30 has-[:checked]:border-[#C6FF00] has-[:checked]:bg-[#C6FF00]/10"
                       >
                         <input
                           type="radio"
@@ -366,15 +366,15 @@ export const Registration: React.FC = () => {
                           className="peer sr-only"
                         />
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold text-white uppercase peer-checked:text-[#FF5A1F]">{slot.label}</span>
-                          <span className="w-2 h-2 rounded-full bg-white/20 peer-checked:bg-[#FF5A1F]" />
+                          <span className="text-xs font-bold text-white uppercase peer-checked:text-[#C6FF00]">{slot.label}</span>
+                          <span className="w-2 h-2 rounded-full bg-white/20 peer-checked:bg-[#C6FF00]" />
                         </div>
-                        <span className="text-[11px] text-[#A0A0A0] font-mono">{slot.sub}</span>
+                        <span className="text-[11px] text-[#9A9AA0] font-mono">{slot.sub}</span>
                       </label>
                     ))}
                   </div>
                   {errors.preferredTime && (
-                    <p className="text-[#FF5A1F] text-xs mt-1.5 font-medium">
+                    <p className="text-[#C6FF00] text-xs mt-1.5 font-medium">
                       {errors.preferredTime.message}
                     </p>
                   )}
@@ -383,7 +383,7 @@ export const Registration: React.FC = () => {
                 {/* 5. Fitness Goal */}
                 <div>
                   <label className="block text-xs uppercase font-bold tracking-wider text-white mb-2.5">
-                    5. PRIMARY FITNESS GOAL <span className="text-[#FF5A1F]">*</span>
+                    5. PRIMARY FITNESS GOAL <span className="text-[#C6FF00]">*</span>
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
@@ -394,7 +394,7 @@ export const Registration: React.FC = () => {
                     ].map((goal) => (
                       <label
                         key={goal.value}
-                        className="p-3.5 border cursor-pointer transition-all text-center flex flex-col justify-center items-center min-h-[52px] border-white/10 bg-[#171717] hover:border-white/30 text-[#A0A0A0] hover:text-white has-[:checked]:border-[#FF5A1F] has-[:checked]:bg-[#FF5A1F]/10 has-[:checked]:text-[#FF5A1F]"
+                        className="p-3.5 border cursor-pointer transition-all text-center flex flex-col justify-center items-center min-h-[52px] border-white/10 bg-[#151518] hover:border-white/30 text-[#9A9AA0] hover:text-[#0A0A0A] has-[:checked]:border-[#C6FF00] has-[:checked]:bg-[#C6FF00]/10 has-[:checked]:text-[#C6FF00]"
                       >
                         <input
                           type="radio"
@@ -410,7 +410,7 @@ export const Registration: React.FC = () => {
                     ))}
                   </div>
                   {errors.fitnessGoal && (
-                    <p className="text-[#FF5A1F] text-xs mt-1.5 font-medium">
+                    <p className="text-[#C6FF00] text-xs mt-1.5 font-medium">
                       {errors.fitnessGoal.message}
                     </p>
                   )}
@@ -419,7 +419,7 @@ export const Registration: React.FC = () => {
                 {/* 6. Experience Level */}
                 <div>
                   <label className="block text-xs uppercase font-bold tracking-wider text-white mb-2.5">
-                    6. TRAINING EXPERIENCE LEVEL <span className="text-[#FF5A1F]">*</span>
+                    6. TRAINING EXPERIENCE LEVEL <span className="text-[#C6FF00]">*</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {[
@@ -429,7 +429,7 @@ export const Registration: React.FC = () => {
                     ].map((lvl) => (
                       <label
                         key={lvl.value}
-                        className="p-3.5 border cursor-pointer transition-all flex flex-col border-white/10 bg-[#171717] hover:border-white/30 has-[:checked]:border-[#FF5A1F] has-[:checked]:bg-[#FF5A1F]/10"
+                        className="p-3.5 border cursor-pointer transition-all flex flex-col border-white/10 bg-[#151518] hover:border-white/30 has-[:checked]:border-[#C6FF00] has-[:checked]:bg-[#C6FF00]/10"
                       >
                         <input
                           type="radio"
@@ -439,15 +439,15 @@ export const Registration: React.FC = () => {
                           className="peer sr-only"
                         />
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold text-white uppercase peer-checked:text-[#FF5A1F]">{lvl.label}</span>
-                          <span className="w-2 h-2 rounded-full bg-white/20 peer-checked:bg-[#FF5A1F]" />
+                          <span className="text-xs font-bold text-white uppercase peer-checked:text-[#C6FF00]">{lvl.label}</span>
+                          <span className="w-2 h-2 rounded-full bg-white/20 peer-checked:bg-[#C6FF00]" />
                         </div>
-                        <span className="text-[11px] text-[#A0A0A0] leading-snug">{lvl.desc}</span>
+                        <span className="text-[11px] text-[#9A9AA0] leading-snug">{lvl.desc}</span>
                       </label>
                     ))}
                   </div>
                   {errors.experienceLevel && (
-                    <p className="text-[#FF5A1F] text-xs mt-1.5 font-medium">
+                    <p className="text-[#C6FF00] text-xs mt-1.5 font-medium">
                       {errors.experienceLevel.message}
                     </p>
                   )}
@@ -458,7 +458,7 @@ export const Registration: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full relative inline-flex items-center justify-center font-bold uppercase tracking-wider text-xs sm:text-sm px-8 py-4 bg-[#FF5A1F] text-white hover:bg-[#FF7545] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-lg cursor-pointer"
+                    className="w-full relative inline-flex items-center justify-center font-bold uppercase tracking-wider text-xs sm:text-sm px-8 py-4 bg-[#C6FF00] text-[#0A0A0A] hover:bg-[#D4FF33] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-lg cursor-pointer"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">

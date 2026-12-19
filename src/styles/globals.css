@@ -1,23 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080808;
-  --background-secondary: #111111;
-  --surface: #171717;
-  --accent: #FF5A1F;
-  --accent-hover: #FF7545;
-  --text-primary: #FFFFFF;
-  --text-secondary: #A0A0A0;
-  --border: rgba(255, 255, 255, 0.12);
+  /* GARY FITNESS — Athletic Editorial Design Tokens */
+  --background: #0A0A0A;
+  --background-secondary: #111113;
+  --surface: #151518;
+  --surface-elevated: #1C1C21;
+  --accent: #C6FF00;
+  --accent-hover: #D4FF33;
+  --accent-muted: rgba(198, 255, 0, 0.14);
+  --accent-glow: rgba(198, 255, 0, 0.28);
+  --text-primary: #F5F5F0;
+  --text-secondary: #9A9AA0;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
 
-  --font-display: 'Anton', sans-serif;
-  --font-body: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 html {
   scroll-behavior: smooth;
   font-size: 16px;
   background-color: var(--background);
+  color: var(--text-primary);
 }
 
 body {
@@ -45,28 +52,74 @@ body {
   flex-direction: column;
 }
 
-/* Display Headings */
-h1, h2 {
+/* Display Typography */
+h1, h2, .font-display {
   font-family: var(--font-display);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
 }
 
 h3 {
   font-family: var(--font-display);
-  line-height: 1.15;
-  letter-spacing: 0;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
 }
 
 h4, h5, h6 {
   font-family: var(--font-body);
-  line-height: 1.4;
+  line-height: 1.35;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Outlined Display Text */
+.text-stroke-light {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 245, 240, 0.35);
+}
+
+.text-stroke-accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+/* Unified Dark-Editorial Photo Grade */
+.gary-photo {
+  filter: contrast(1.08) saturate(0.84) brightness(0.9);
+}
+
+/* Subtle Film Grain Overlay */
+.gary-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Infinite Marquee Animation */
+@keyframes gary-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-gary-marquee {
+  display: flex;
+  width: max-content;
+  animation: gary-marquee 30s linear infinite;
+}
+
+.animate-gary-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Selection */
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: #0A0A0A;
 }
 
 /* Custom Scrollbar */
@@ -114,12 +167,6 @@ button, a, input, select, textarea {
 button {
   cursor: pointer;
   font-family: var(--font-body);
-}
-
-@media (hover: none) {
-  button {
-    cursor: pointer;
-  }
 }
 
 /* Hide scrollbar utility */

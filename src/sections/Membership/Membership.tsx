@@ -1,115 +1,137 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, PhoneCall, Sparkles, ArrowRight, MessageSquare } from 'lucide-react';
+import { Check, ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { siteConfig } from '../../data/site';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
-import { AnimatedButton } from '../../components/AnimatedButton/AnimatedButton';
-import { membershipConfig } from '../../config/membership';
-import { businessConfig } from '../../config/business';
 
 export const Membership: React.FC = () => {
-  // If publication flag is false, we can either hide or show an "Owner Verification Pending" banner
-  // Here we check the central flag
-  const isPublished = membershipConfig.isPublished || businessConfig.features.showMembershipPricing;
+  const { plans, personalTrainingAddon } = siteConfig.membership;
 
   return (
-    <section id="membership" className="scroll-mt-20 py-20 md:py-28 bg-[#111111] border-t border-white/10 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionHeading
-          subtitle="PACKAGES & ENROLLMENT"
-          title="MEMBERSHIP"
-          highlight="OPTIONS."
-          alignment="center"
-        />
+    <section id="membership" className="py-24 md:py-32 bg-[#0A0A0A] border-t border-white/[0.08]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <SectionHeading
+            sectionNumber={siteConfig.membership.sectionNumber}
+            subtitle={siteConfig.membership.eyebrow}
+            title="CHOOSE YOUR"
+            highlight="COMMITMENT."
+            className="mb-0"
+          />
+          <p className="text-sm text-[#9A9AA0] max-w-md">
+            {siteConfig.membership.subheadline}
+          </p>
+        </div>
 
-        {!isPublished ? (
-          /* D16: Pricing not yet confirmed by owner — clean CTA instead of placeholder banner */
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto bg-[#171717] border border-white/10 p-8 text-center"
-          >
-            <div className="w-12 h-12 rounded-full bg-[#FF5A1F]/10 border border-[#FF5A1F] mx-auto flex items-center justify-center text-[#FF5A1F] mb-4">
-              <PhoneCall className="w-6 h-6" />
-            </div>
-
-            <h3 className="text-2xl font-['Anton',sans-serif] uppercase text-white mb-2">
-              CONTACT US FOR MEMBERSHIP PLANS
-            </h3>
-
-            <p className="text-sm text-[#A0A0A0] leading-relaxed max-w-xl mx-auto mb-8">
-              Our membership plans are tailored to your goals. Reach out directly to get the latest plan details and secure your spot at Roar Extreme Nashik.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <AnimatedButton to="/register" variant="primary" className="py-3 px-6 text-xs">
-                CLAIM FREE SESSION FIRST <ArrowRight className="w-4 h-4 ml-1" />
-              </AnimatedButton>
-              <a
-                href={`https://wa.me/${businessConfig.contact.phone.replace(/\D/g, '')}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-white/20 text-white text-xs font-bold uppercase tracking-wider hover:border-[#FF5A1F] hover:text-[#FF5A1F] transition-colors"
-              >
-                <MessageSquare className="w-4 h-4" />
-                WHATSAPP INQUIRY
-              </a>
-            </div>
-          </motion.div>
-        ) : (
-          /* Published Pricing Cards */
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {membershipConfig.plans.map((plan) => (
-              <div
+        {/* 4 Membership Tiers */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+          {plans.map((plan, idx) => {
+            const isPopular = Boolean(plan.popular);
+            return (
+              <motion.div
                 key={plan.id}
-                className={`relative bg-[#171717] border p-8 flex flex-col justify-between ${
-                  plan.popular ? 'border-[#FF5A1F] shadow-2xl' : 'border-white/10'
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className={`relative flex flex-col justify-between p-6 sm:p-7 border transition-all duration-300 ${
+                  isPopular
+                    ? 'bg-[#151518] border-[#C6FF00] shadow-[0_0_40px_rgba(198,255,0,0.12)]'
+                    : 'bg-[#111113] border-white/[0.08] hover:border-white/25'
                 }`}
               >
-                {plan.popular && (
-                  <div className="absolute top-0 right-8 -translate-y-1/2 bg-[#FF5A1F] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 flex items-center gap-1 shadow-md">
-                    <Sparkles className="w-3 h-3" />
-                    MOST POPULAR
-                  </div>
+                {plan.badge && (
+                  <span
+                    className={`self-start font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 mb-4 ${
+                      isPopular
+                        ? 'bg-[#C6FF00] text-[#0A0A0A]'
+                        : 'bg-white/10 text-[#F5F5F0]'
+                    }`}
+                  >
+                    {plan.badge}
+                  </span>
                 )}
 
                 <div>
-                  <span className="text-xs font-mono uppercase text-[#A0A0A0] tracking-widest block mb-2">
+                  <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#9A9AA0] mb-1">
                     {plan.duration}
-                  </span>
-                  <h3 className="text-2xl font-['Anton',sans-serif] uppercase text-white mb-4">
+                  </p>
+                  <h3 className="font-display text-3xl sm:text-4xl text-[#F5F5F0] tracking-wide mb-3">
                     {plan.name}
                   </h3>
-                  <div className="mb-6 pb-6 border-b border-white/10">
-                    <span className="text-3xl font-black text-white font-mono">{plan.priceStartingFrom}</span>
-                    <span className="text-xs text-[#A0A0A0] block mt-1">*{plan.cadence}</span>
+
+                  <div className="flex items-baseline gap-2 mb-3">
+                    <span
+                      className={`font-display text-4xl sm:text-5xl ${
+                        isPopular ? 'text-[#C6FF00]' : 'text-[#F5F5F0]'
+                      }`}
+                    >
+                      {plan.price}
+                    </span>
+                    <span className="font-mono-tech text-xs text-[#9A9AA0]">{plan.cadence}</span>
                   </div>
 
-                  <ul className="space-y-3 mb-8 text-xs text-neutral-300">
-                    {plan.features.map((feat, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-[#FF5A1F] shrink-0" />
+                  <p className="text-xs text-[#9A9AA0] leading-relaxed pb-5 mb-5 border-b border-white/[0.08]">
+                    {plan.description}
+                  </p>
+
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 text-xs text-[#F5F5F0]/85">
+                        <Check className="w-4 h-4 text-[#C6FF00] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div>
-                  <AnimatedButton
-                    to="/register"
-                    variant={plan.popular ? 'primary' : 'outline'}
-                    className="w-full text-center py-3.5 text-xs"
-                  >
-                    SELECT PLAN
-                  </AnimatedButton>
-                </div>
+                <Link
+                  to="/register"
+                  className={`w-full py-3.5 px-5 font-bold text-xs uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 transition-colors min-h-[44px] ${
+                    isPopular
+                      ? 'bg-[#C6FF00] hover:bg-[#D4FF33] text-[#0A0A0A]'
+                      : 'bg-white/5 hover:bg-[#C6FF00] text-[#F5F5F0] hover:text-[#0A0A0A] border border-white/15 hover:border-[#C6FF00]'
+                  }`}
+                >
+                  <span>Select {plan.name}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Personal Training Add-On Banner */}
+        <div className="bg-[#111113] border border-[#C6FF00]/30 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 bg-[#C6FF00]/10 border border-[#C6FF00]/40 flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-[#C6FF00]" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-3 mb-1">
+                <h3 className="font-display text-2xl sm:text-3xl tracking-wide text-[#F5F5F0]">
+                  {personalTrainingAddon.title}
+                </h3>
+                <span className="font-mono-tech text-xs px-2.5 py-1 bg-[#C6FF00] text-[#0A0A0A] font-bold">
+                  {personalTrainingAddon.price}
+                </span>
               </div>
-            ))}
+              <p className="text-sm text-[#9A9AA0] max-w-2xl">
+                {personalTrainingAddon.description}
+              </p>
+            </div>
           </div>
-        )}
+
+          <Link
+            to="/register"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-transparent border border-[#C6FF00] text-[#C6FF00] hover:bg-[#C6FF00] hover:text-[#0A0A0A] font-bold text-xs uppercase tracking-[0.16em] transition-colors shrink-0 min-h-[44px]"
+          >
+            <span>{personalTrainingAddon.ctaLabel}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );
 };
-

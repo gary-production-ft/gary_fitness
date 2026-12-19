@@ -11,8 +11,8 @@ function resolveApiBaseUrl(): string {
 
   if (typeof window !== 'undefined') {
     const host = window.location.hostname;
-    if (host.includes('vercel.app') || host === 'roarextreme.com' || host === 'www.roarextreme.com') {
-      return 'https://roar-extreme-3.onrender.com';
+    if (host.includes('vercel.app') || host === 'garyfitness.com' || host === 'www.garyfitness.com') {
+      return 'https://gary-fitness-api.onrender.com';
     }
   }
 

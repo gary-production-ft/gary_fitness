@@ -31,7 +31,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
       id: 'welcome_msg',
       role: 'assistant',
       content:
-        'Welcome to **ROAR EXTREME Nashik**. I am your AI Coach powered by **Google Gemini**.\n\nAsk me anything about our rooftop arena, workout disciplines (Strength, Zumba, CrossFit, Kickboxing), timings, or claim your **Complimentary Free Session Pass**.',
+        'Welcome to **GARY FITNESS [CITY]**. I am your AI Coach powered by **Google Gemini**.\n\nAsk me anything about our rooftop arena, workout disciplines (Strength, Zumba, CrossFit, Kickboxing), timings, or claim your **Complimentary Free Session Pass**.',
     },
   ]);
   const [inputText, setInputText] = useState('');
@@ -191,7 +191,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
                     ...msg,
                     content:
                       msg.content ||
-                      "I'm momentarily recalibrating. You can contact our head coach directly at 601/602 Rushiraj Regency, Vidya Vikas Circle, above Axis Bank, Patil Colony, Canada Corner, Nashik (422005), or submit your Free Pass application below.",
+                      "I'm momentarily recalibrating. You can contact our head coach directly at 601/602 [ADDRESS], [CITY], above Axis Bank, Patil Colony, [CITY], [CITY] (422005), or submit your Free Pass application below.",
                     isStreaming: false,
                   }
                 : msg
@@ -263,7 +263,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
         id: 'welcome_' + Date.now(),
         role: 'assistant',
         content:
-          'Conversation reset. How can I help you achieve your athletic goals at Roar Extreme Nashik today?',
+          'Conversation reset. How can I help you achieve your athletic goals at Gary Fitness [CITY] today?',
       },
     ]);
   };
@@ -281,19 +281,19 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
           {/* Brand Left */}
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="relative shrink-0">
-              <div className="w-8 h-8 rounded-lg bg-black border border-[#FF5A1F] flex items-center justify-center font-heading font-black text-[#FF5A1F] text-xs">
+              <div className="w-8 h-8 rounded-lg bg-black border border-[#C6FF00] flex items-center justify-center font-heading font-black text-[#C6FF00] text-xs">
                 RE
               </div>
               <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-green-500 animate-pulse" />
             </div>
             <div className="min-w-0">
               <h3 className="font-heading font-black text-sm tracking-wider text-white uppercase truncate leading-tight">
-                ROAR AI COACH
+                GARY AI COACH
               </h3>
               <div className="flex items-center gap-1.5 text-[10px] font-mono text-white/50 leading-tight mt-0.5 truncate">
-                <span>Rooftop Nashik</span>
+                <span>Rooftop [CITY]</span>
                 <span className="text-white/25">•</span>
-                <span className="text-[#FF5A1F] font-bold">AI-Powered</span>
+                <span className="text-[#C6FF00] font-bold">AI-Powered</span>
               </div>
             </div>
           </div>
@@ -305,7 +305,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
               type="button"
               onClick={() => setIsVoiceModalOpen(true)}
               title="Launch Live Voice Coach"
-              className="inline-flex h-7 px-2 sm:px-2.5 items-center gap-1 rounded-lg bg-[#FF5A1F] hover:bg-[#FF7545] text-black border border-[#FF5A1F] transition-all text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider cursor-pointer shadow-sm"
+              className="inline-flex h-7 px-2 sm:px-2.5 items-center gap-1 rounded-lg bg-[#C6FF00] hover:bg-[#D4FF33] text-black border border-[#C6FF00] transition-all text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider cursor-pointer shadow-sm"
             >
               <Headphones className="w-3 h-3 shrink-0" />
               <span>Voice</span>
@@ -317,7 +317,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
                 type="button"
                 onClick={() => setLanguage('en')}
                 className={`h-full px-1.5 rounded flex items-center justify-center cursor-pointer transition-colors ${
-                  language === 'en' ? 'bg-[#FF5A1F] text-black font-bold' : 'text-white/60 hover:text-white'
+                  language === 'en' ? 'bg-[#C6FF00] text-black font-bold' : 'text-white/60 hover:text-white'
                 }`}
               >
                 EN
@@ -326,7 +326,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
                 type="button"
                 onClick={() => setLanguage('hi')}
                 className={`h-full px-1.5 rounded flex items-center justify-center cursor-pointer transition-colors ${
-                  language === 'hi' ? 'bg-[#FF5A1F] text-black font-bold' : 'text-white/60 hover:text-white'
+                  language === 'hi' ? 'bg-[#C6FF00] text-black font-bold' : 'text-white/60 hover:text-white'
                 }`}
               >
                 HI
@@ -335,7 +335,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
                 type="button"
                 onClick={() => setLanguage('mr')}
                 className={`h-full px-1.5 rounded flex items-center justify-center cursor-pointer transition-colors ${
-                  language === 'mr' ? 'bg-[#FF5A1F] text-black font-bold' : 'text-white/60 hover:text-white'
+                  language === 'mr' ? 'bg-[#C6FF00] text-black font-bold' : 'text-white/60 hover:text-white'
                 }`}
               >
                 MR
@@ -348,7 +348,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
                 type="button"
                 onClick={() => setIsMemoryModalOpen(true)}
                 title="Memory & Privacy Settings"
-                className="hidden xs:flex w-7 h-7 items-center justify-center text-white/60 hover:text-[#FF5A1F] rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                className="hidden xs:flex w-7 h-7 items-center justify-center text-white/60 hover:text-[#C6FF00] rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <Sliders className="w-3.5 h-3.5" />
               </button>
@@ -365,7 +365,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close ROAR AI Chat"
+                aria-label="Close GARY AI Chat"
                 className="w-7 h-7 flex items-center justify-center text-white/60 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
             className="h-full overflow-y-auto overscroll-contain px-4 py-3 space-y-3 bg-gradient-to-b from-[#0D0D0D] to-[#121212] select-text"
             style={{
               scrollbarWidth: 'thin',
-              scrollbarColor: 'rgba(255, 90, 31, 0.4) transparent',
+              scrollbarColor: 'rgba(198, 255, 0, 0.4) transparent',
             }}
           >
             {messages.map((m) => (
@@ -401,7 +401,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
                 <button
                   type="button"
                   onClick={handleRetry}
-                  className="px-3 py-1 bg-[#FF5A1F] text-black font-bold rounded-lg hover:bg-[#FF7545] transition-colors shrink-0 cursor-pointer text-xs"
+                  className="px-3 py-1 bg-[#C6FF00] text-black font-bold rounded-lg hover:bg-[#D4FF33] transition-colors shrink-0 cursor-pointer text-xs"
                 >
                   Retry
                 </button>
@@ -415,7 +415,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
             <button
               type="button"
               onClick={() => scrollToBottom('smooth')}
-              className="absolute bottom-3 right-4 p-2 rounded-full bg-[#FF5A1F] text-black shadow-lg hover:bg-[#FF7545] transition-all cursor-pointer flex items-center gap-1 text-[11px] font-bold"
+              className="absolute bottom-3 right-4 p-2 rounded-full bg-[#C6FF00] text-black shadow-lg hover:bg-[#D4FF33] transition-all cursor-pointer flex items-center gap-1 text-[11px] font-bold"
             >
               <ChevronDown className="w-4 h-4" />
               <span>Latest</span>
@@ -433,10 +433,10 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
         {/* Medical & Knowledge Disclaimer */}
         <div className="px-3.5 py-1.5 bg-black/90 border-t border-white/5 text-[9.5px] text-white/50 flex items-center justify-between shrink-0 select-none">
           <span className="flex items-center gap-1">
-            <AlertTriangle className="w-3 h-3 text-[#FF5A1F] shrink-0" />
+            <AlertTriangle className="w-3 h-3 text-[#C6FF00] shrink-0" />
             <span>Grounded official facts. Not medical advice.</span>
           </span>
-          <span className="font-mono text-[9px] text-[#FF5A1F]/80">Roar AI Coach</span>
+          <span className="font-mono text-[9px] text-[#C6FF00]/80">Gary AI Coach</span>
         </div>
 
         {/* Input Bar with Speech Dictation Mic */}
@@ -464,11 +464,11 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
               className={`w-full bg-[#1e1e1e] border rounded-xl pl-3.5 pr-8 py-2.5 text-[16px] sm:text-xs text-white placeholder-white/40 focus:outline-none transition-colors ${
                 isRecording
                   ? 'border-red-500 shadow-sm shadow-red-500/20'
-                  : 'border-white/10 focus:border-[#FF5A1F]'
+                  : 'border-white/10 focus:border-[#C6FF00]'
               }`}
             />
             {inputText.length > 0 && !isStreaming && !isRecording && (
-              <Sparkles className="absolute right-3 top-3 w-3.5 h-3.5 text-[#FF5A1F] opacity-70 pointer-events-none" />
+              <Sparkles className="absolute right-3 top-3 w-3.5 h-3.5 text-[#C6FF00] opacity-70 pointer-events-none" />
             )}
           </div>
 
@@ -480,7 +480,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer ${
               isRecording
                 ? 'bg-red-500 text-white animate-pulse'
-                : 'bg-white/5 hover:bg-white/10 text-white/70 hover:text-[#FF5A1F] border border-white/10'
+                : 'bg-white/5 hover:bg-white/10 text-white/70 hover:text-[#C6FF00] border border-white/10'
             }`}
           >
             {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -500,7 +500,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({ isOpen, onClose })
             <button
               type="submit"
               disabled={!inputText.trim()}
-              className="w-10 h-10 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] disabled:opacity-40 disabled:hover:bg-[#FF5A1F] text-black flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed shadow-md"
+              className="w-10 h-10 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] disabled:opacity-40 disabled:hover:bg-[#C6FF00] text-black flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed shadow-md"
             >
               <Send className="w-4 h-4" />
             </button>

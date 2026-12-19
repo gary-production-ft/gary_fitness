@@ -41,7 +41,7 @@ function renderInlineFormattedText(text: string): React.ReactNode[] {
       return (
         <code
           key={index}
-          className="px-1.5 py-0.5 rounded bg-black/60 border border-white/10 font-mono text-[11px] text-[#FF5A1F]"
+          className="px-1.5 py-0.5 rounded bg-black/60 border border-white/10 font-mono text-[11px] text-[#C6FF00]"
         >
           {inner}
         </code>
@@ -56,7 +56,7 @@ function renderInlineFormattedText(text: string): React.ReactNode[] {
           <a
             key={index}
             href={match[2]}
-            className="text-[#FF5A1F] hover:underline font-semibold"
+            className="text-[#C6FF00] hover:underline font-semibold"
             target={match[2].startsWith('http') ? '_blank' : '_self'}
             rel="noopener noreferrer"
           >
@@ -72,7 +72,7 @@ function renderInlineFormattedText(text: string): React.ReactNode[] {
         <a
           key={index}
           href="#free-session"
-          className="text-[#FF5A1F] font-bold hover:underline"
+          className="text-[#C6FF00] font-bold hover:underline"
         >
           Free Pass Portal
         </a>
@@ -98,7 +98,7 @@ export const FormattedMessage: React.FC<FormattedMessageProps> = ({ content }) =
           <ol key={`ol-${elements.length}`} className="my-2 space-y-1.5 pl-1">
             {currentList.items.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2 text-white/90">
-                <span className="font-mono text-[#FF5A1F] font-bold text-xs shrink-0 select-none">
+                <span className="font-mono text-[#C6FF00] font-bold text-xs shrink-0 select-none">
                   {idx + 1}.
                 </span>
                 <div className="flex-1 leading-relaxed">{item}</div>
@@ -111,7 +111,7 @@ export const FormattedMessage: React.FC<FormattedMessageProps> = ({ content }) =
           <ul key={`ul-${elements.length}`} className="my-2 space-y-1 pl-1">
             {currentList.items.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2 text-white/90">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] mt-1.5 shrink-0 select-none" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF00] mt-1.5 shrink-0 select-none" />
                 <div className="flex-1 leading-relaxed">{item}</div>
               </li>
             ))}
@@ -158,7 +158,7 @@ export const FormattedMessage: React.FC<FormattedMessageProps> = ({ content }) =
     // Header 3 or 4: ### Title
     if (line.startsWith('###')) {
       elements.push(
-        <h4 key={idx} className="font-heading font-black text-sm text-[#FF5A1F] uppercase tracking-wider mt-3 mb-1">
+        <h4 key={idx} className="font-heading font-black text-sm text-[#C6FF00] uppercase tracking-wider mt-3 mb-1">
           {renderInlineFormattedText(line.replace(/^###\s*/, ''))}
         </h4>
       );

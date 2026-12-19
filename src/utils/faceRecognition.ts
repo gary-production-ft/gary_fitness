@@ -1,6 +1,6 @@
 /**
  * Device-side Biometric Processing & Pluggable Liveness Engine
- * ROAR EXTREME — Software-only Face Access (Phase 1)
+ * GARY FITNESS — Software-only Face Access (Phase 1)
  *
  * Built with @vladmandic/face-api
  * - Models lazy-loaded on demand from /models

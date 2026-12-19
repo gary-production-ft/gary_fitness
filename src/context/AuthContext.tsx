@@ -20,12 +20,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [admin, setAdmin] = useState<AdminUser | null>(null);
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('roar_admin_token'));
+  const [token, setToken] = useState<string | null>(() => localStorage.getItem('gary_admin_token'));
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const checkAuth = async () => {
-      const storedToken = localStorage.getItem('roar_admin_token');
+      const storedToken = localStorage.getItem('gary_admin_token');
       if (!storedToken) {
         setIsLoading(false);
         return;
@@ -42,7 +42,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const data = await res.json();
           setAdmin(data.admin);
         } else {
-          localStorage.removeItem('roar_admin_token');
+          localStorage.removeItem('gary_admin_token');
           setToken(null);
           setAdmin(null);
         }
@@ -57,7 +57,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = (newToken: string, user: AdminUser) => {
-    localStorage.setItem('roar_admin_token', newToken);
+    localStorage.setItem('gary_admin_token', newToken);
     setToken(newToken);
     setAdmin(user);
   };
@@ -68,7 +68,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // Ignore network errors on logout
     }
-    localStorage.removeItem('roar_admin_token');
+    localStorage.removeItem('gary_admin_token');
     setToken(null);
     setAdmin(null);
   };

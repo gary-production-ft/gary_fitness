@@ -45,7 +45,7 @@ export const Kiosk: React.FC = () => {
   const [state, setState] = useState<KioskState>('initializing');
   const [initMessage, setInitMessage] = useState('Initializing biometric neural network...');
   const [deviceKey, setDeviceKey] = useState(
-    () => localStorage.getItem('roar_kiosk_device_key') || 'roar_kiosk_device_key_nashik_rooftop_01'
+    () => localStorage.getItem('gary_kiosk_device_key') || 'gary_kiosk_device_key_[CITY]_rooftop_01'
   );
   const [showSettings, setShowSettings] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -308,12 +308,12 @@ export const Kiosk: React.FC = () => {
   };
 
   return (
-    <div className="relative w-screen h-screen bg-[#080808] text-white overflow-hidden flex flex-col font-sans select-none">
+    <div className="relative w-screen h-screen bg-[#0A0A0A] text-white overflow-hidden flex flex-col font-sans select-none">
       {/* Top Status Header */}
       <header className="absolute top-0 left-0 right-0 z-30 p-4 md:p-6 flex items-center justify-between bg-gradient-to-b from-black/90 to-transparent">
         <div className="flex items-center gap-3">
           <span className="font-heading font-black text-2xl tracking-wider text-white">
-            ROAR <span className="text-[#FF5A1F]">EXTREME</span>
+            GARY <span className="text-[#C6FF00]">EXTREME</span>
           </span>
           <span className="hidden sm:inline-block text-[10px] uppercase font-mono tracking-widest px-2 py-0.5 rounded bg-white/10 text-white/70 border border-white/15">
             Turnstile AI Access
@@ -322,7 +322,7 @@ export const Kiosk: React.FC = () => {
 
         <div className="flex items-center gap-3">
           <span className="text-xs font-mono text-white/50 flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#FF5A1F]" />
+            <Clock className="w-3.5 h-3.5 text-[#C6FF00]" />
             {new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
           </span>
 
@@ -357,8 +357,8 @@ export const Kiosk: React.FC = () => {
         {/* Biometric Scanning Reticle / Oval */}
         {state === 'idle_scanning' && (
           <div className="relative z-10 flex flex-col items-center">
-            <div className="w-64 h-80 sm:w-80 sm:h-96 rounded-[48%] border-2 border-dashed border-[#FF5A1F]/70 shadow-[0_0_50px_rgba(255,90,31,0.25)] flex items-center justify-center animate-pulse">
-              <div className="w-12 h-1 bg-[#FF5A1F]/80 rounded-full animate-bounce" />
+            <div className="w-64 h-80 sm:w-80 sm:h-96 rounded-[48%] border-2 border-dashed border-[#C6FF00]/70 shadow-[0_0_50px_rgba(198,255,0,0.25)] flex items-center justify-center animate-pulse">
+              <div className="w-12 h-1 bg-[#C6FF00]/80 rounded-full animate-bounce" />
             </div>
             <p className="mt-6 text-sm font-semibold tracking-wider uppercase text-white/90 bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md border border-white/10">
               Align your face inside the frame
@@ -368,12 +368,12 @@ export const Kiosk: React.FC = () => {
 
         {/* Liveness Challenge Overlay */}
         {state === 'liveness_challenge' && (
-          <div className="relative z-20 flex flex-col items-center bg-black/75 backdrop-blur-md px-8 py-6 rounded-3xl border border-[#FF5A1F]/50 shadow-2xl animate-fade-in max-w-sm text-center">
-            <div className="w-12 h-12 rounded-full bg-[#FF5A1F]/20 text-[#FF5A1F] flex items-center justify-center mb-4">
+          <div className="relative z-20 flex flex-col items-center bg-black/75 backdrop-blur-md px-8 py-6 rounded-3xl border border-[#C6FF00]/50 shadow-2xl animate-fade-in max-w-sm text-center">
+            <div className="w-12 h-12 rounded-full bg-[#C6FF00]/20 text-[#C6FF00] flex items-center justify-center mb-4">
               <Eye className="w-6 h-6 animate-pulse" />
             </div>
             <h3 className="text-lg font-bold text-white mb-1">Anti-Spoof Liveness Check</h3>
-            <p className="text-xs text-[#FF5A1F] font-semibold uppercase tracking-wider mb-4">
+            <p className="text-xs text-[#C6FF00] font-semibold uppercase tracking-wider mb-4">
               {activeChallenge === 'blink' && '👁️ Please Blink Both Eyes'}
               {activeChallenge === 'turn_left' && '👈 Please Turn Head Slightly Left'}
               {activeChallenge === 'turn_right' && '👉 Please Turn Head Slightly Right'}
@@ -381,7 +381,7 @@ export const Kiosk: React.FC = () => {
             {/* Progress bar */}
             <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
               <div
-                className="bg-[#FF5A1F] h-full transition-all duration-150"
+                className="bg-[#C6FF00] h-full transition-all duration-150"
                 style={{ width: `${challengeProgress}%` }}
               />
             </div>
@@ -391,7 +391,7 @@ export const Kiosk: React.FC = () => {
         {/* Verifying Spinner */}
         {state === 'verifying' && (
           <div className="relative z-20 flex flex-col items-center bg-black/80 backdrop-blur-md px-8 py-6 rounded-3xl border border-white/20">
-            <div className="w-10 h-10 border-3 border-[#FF5A1F] border-t-transparent rounded-full animate-spin mb-3" />
+            <div className="w-10 h-10 border-3 border-[#C6FF00] border-t-transparent rounded-full animate-spin mb-3" />
             <span className="text-xs font-mono uppercase tracking-widest text-white/80">
               Verifying Membership...
             </span>
@@ -440,10 +440,10 @@ export const Kiosk: React.FC = () => {
 
         {/* Initializing Screen */}
         {state === 'initializing' && (
-          <div className="absolute inset-0 z-40 bg-[#080808] flex flex-col items-center justify-center gap-4 p-6 text-center">
-            <div className="w-10 h-10 border-3 border-[#FF5A1F] border-t-transparent rounded-full animate-spin" />
+          <div className="absolute inset-0 z-40 bg-[#0A0A0A] flex flex-col items-center justify-center gap-4 p-6 text-center">
+            <div className="w-10 h-10 border-3 border-[#C6FF00] border-t-transparent rounded-full animate-spin" />
             <h2 className="font-heading font-black text-2xl text-white tracking-wider">
-              ROAR <span className="text-[#FF5A1F]">EXTREME</span> KIOSK
+              GARY <span className="text-[#C6FF00]">EXTREME</span> KIOSK
             </h2>
             <p className="text-xs font-mono text-white/60">{initMessage}</p>
           </div>
@@ -451,7 +451,7 @@ export const Kiosk: React.FC = () => {
 
         {/* Camera Error Screen */}
         {state === 'camera_error' && (
-          <div className="absolute inset-0 z-40 bg-[#080808] flex flex-col items-center justify-center gap-4 p-6 text-center">
+          <div className="absolute inset-0 z-40 bg-[#0A0A0A] flex flex-col items-center justify-center gap-4 p-6 text-center">
             <div className="w-16 h-16 rounded-full bg-rose-500/20 text-rose-500 flex items-center justify-center">
               <Camera className="w-8 h-8" />
             </div>
@@ -461,7 +461,7 @@ export const Kiosk: React.FC = () => {
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="mt-2 px-5 py-2.5 rounded-xl bg-[#FF5A1F] text-black font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+              className="mt-2 px-5 py-2.5 rounded-xl bg-[#C6FF00] text-black font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               <span>Retry Initialization</span>
@@ -495,9 +495,9 @@ export const Kiosk: React.FC = () => {
                   value={deviceKey}
                   onChange={(e) => {
                     setDeviceKey(e.target.value);
-                    localStorage.setItem('roar_kiosk_device_key', e.target.value);
+                    localStorage.setItem('gary_kiosk_device_key', e.target.value);
                   }}
-                  className="w-full bg-[#1A1A1A] border border-white/20 rounded-xl px-3.5 py-2 text-xs text-white font-mono focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full bg-[#1A1A1A] border border-white/20 rounded-xl px-3.5 py-2 text-xs text-white font-mono focus:outline-none focus:border-[#C6FF00]"
                 />
                 <p className="text-[10px] text-white/40 mt-1">
                   Must match the DEVICE_API_KEY environment variable on the server.
@@ -514,7 +514,7 @@ export const Kiosk: React.FC = () => {
                 </a>
                 <button
                   onClick={() => setShowSettings(false)}
-                  className="px-4 py-2 rounded-xl bg-[#FF5A1F] text-black text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#C6FF00] text-black text-xs font-semibold uppercase tracking-wider cursor-pointer"
                 >
                   Save & Close
                 </button>

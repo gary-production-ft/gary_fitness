@@ -141,7 +141,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
       if (apiErr.name === 'AbortError') {
         console.warn('Backend plan API request timed out after 6s. Running fast client clinical engine.');
       } else {
-        console.warn('Backend plan API offline. Running ROAR Client Clinical Engine fallback:', apiErr);
+        console.warn('Backend plan API offline. Running GARY Client Clinical Engine fallback:', apiErr);
       }
     }
 
@@ -215,15 +215,15 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 bg-[#141414] border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-black border border-[#FF5A1F] flex items-center justify-center text-[#FF5A1F]">
+            <div className="w-8 h-8 rounded-lg bg-black border border-[#C6FF00] flex items-center justify-center text-[#C6FF00]">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
               <h3 className="font-heading font-black text-sm uppercase tracking-wider text-white">
-                ROAR Custom Plan Designer
+                GARY Custom Plan Designer
               </h3>
               <p className="text-[10.5px] font-mono text-white/50">
-                Mifflin-St Jeor REE • IFCT 2017 Nutrition • Nashik Equipment
+                Mifflin-St Jeor REE • IFCT 2017 Nutrition • [CITY] Equipment
               </p>
             </div>
           </div>
@@ -251,19 +251,19 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
               <div
                 role="alert"
                 aria-live="polite"
-                className="mb-4 p-3.5 bg-[#160C0C] border border-[#FF5A1F]/30 rounded-xl text-xs text-white flex items-start justify-between gap-2.5"
+                className="mb-4 p-3.5 bg-[#160C0C] border border-[#C6FF00]/30 rounded-xl text-xs text-white flex items-start justify-between gap-2.5"
               >
                 <div className="flex items-start gap-2.5">
-                  <ShieldAlert className="w-5 h-5 text-[#FF5A1F] shrink-0 mt-0.5" />
+                  <ShieldAlert className="w-5 h-5 text-[#C6FF00] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-[#FF5A1F]">Safety & Calculation Notice</p>
-                    <p className="mt-0.5 text-[#A0A0A0]">{error}</p>
+                    <p className="font-bold text-[#C6FF00]">Safety & Calculation Notice</p>
+                    <p className="mt-0.5 text-[#9A9AA0]">{error}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setError(null)}
-                  className="text-[10px] font-mono uppercase text-[#A0A0A0] hover:text-white underline cursor-pointer shrink-0"
+                  className="text-[10px] font-mono uppercase text-[#9A9AA0] hover:text-white underline cursor-pointer shrink-0"
                 >
                   Dismiss
                 </button>
@@ -276,9 +276,9 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
               <div className="p-3.5 bg-[#141414] border border-white/10 rounded-xl space-y-3">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2">
                   <span className="font-bold uppercase tracking-wider text-white flex items-center gap-1.5 text-[11px]">
-                    <Target className="w-3.5 h-3.5 text-[#FF5A1F]" /> 1. Body Metrics & Energy Equation
+                    <Target className="w-3.5 h-3.5 text-[#C6FF00]" /> 1. Body Metrics & Energy Equation
                   </span>
-                  <span className="text-[10px] font-mono text-[#FF5A1F] bg-[#FF5A1F]/10 px-2 py-0.5 rounded-full border border-[#FF5A1F]/30">
+                  <span className="text-[10px] font-mono text-[#C6FF00] bg-[#C6FF00]/10 px-2 py-0.5 rounded-full border border-[#C6FF00]/30">
                     BMI: {liveBmi}
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                       max={99}
                       value={ageYears}
                       onChange={(e) => setAgeYears(Number(e.target.value))}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#C6FF00] focus:outline-none"
                     />
                   </div>
 
@@ -301,7 +301,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                     <select
                       value={sexEquation}
                       onChange={(e: any) => setSexEquation(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#C6FF00] focus:outline-none"
                     >
                       <option value="male">Male (BMR +5)</option>
                       <option value="female">Female (BMR -161)</option>
@@ -317,7 +317,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                       max={240}
                       value={heightCm}
                       onChange={(e) => setHeightCm(Number(e.target.value))}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#C6FF00] focus:outline-none"
                     />
                   </div>
 
@@ -329,7 +329,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                       max={250}
                       value={weightKg}
                       onChange={(e) => setWeightKg(Number(e.target.value))}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-[#C6FF00] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -338,7 +338,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
               {/* Training Goal & Experience */}
               <div className="p-3.5 bg-[#141414] border border-white/10 rounded-xl space-y-3">
                 <span className="font-bold uppercase tracking-wider text-white flex items-center gap-1.5 text-[11px] border-b border-white/10 pb-2">
-                  <Dumbbell className="w-3.5 h-3.5 text-[#FF5A1F]" /> 2. Athletic Goal & Schedule
+                  <Dumbbell className="w-3.5 h-3.5 text-[#C6FF00]" /> 2. Athletic Goal & Schedule
                 </span>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -347,7 +347,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                     <select
                       value={fitnessGoal}
                       onChange={(e) => setFitnessGoal(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#C6FF00] focus:outline-none"
                     >
                       <option value="muscle_hypertrophy">Muscle Hypertrophy</option>
                       <option value="fat_loss">Fat Loss / Calorie Deficit</option>
@@ -365,7 +365,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                     <select
                       value={activityLevel}
                       onChange={(e) => setActivityLevel(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#C6FF00] focus:outline-none"
                     >
                       <option value="sedentary">Sedentary (Desk Job)</option>
                       <option value="light">Lightly Active</option>
@@ -380,7 +380,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                     <select
                       value={trainingExperience}
                       onChange={(e) => setTrainingExperience(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#C6FF00] focus:outline-none"
                     >
                       <option value="beginner">Beginner (&lt; 6 months)</option>
                       <option value="intermediate">Intermediate (6m – 2 yrs)</option>
@@ -393,7 +393,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                     <select
                       value={availableTrainingDays}
                       onChange={(e) => setAvailableTrainingDays(Number(e.target.value))}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#C6FF00] focus:outline-none"
                     >
                       <option value={3}>3 Days (Full Body)</option>
                       <option value={4}>4 Days (Upper / Lower)</option>
@@ -407,7 +407,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
               {/* Nutrition & Food Habits */}
               <div className="p-3.5 bg-[#141414] border border-white/10 rounded-xl space-y-3">
                 <span className="font-bold uppercase tracking-wider text-white flex items-center gap-1.5 text-[11px] border-b border-white/10 pb-2">
-                  <Utensils className="w-3.5 h-3.5 text-[#FF5A1F]" /> 3. Dietary Habits & Allergies
+                  <Utensils className="w-3.5 h-3.5 text-[#C6FF00]" /> 3. Dietary Habits & Allergies
                 </span>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -416,7 +416,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                     <select
                       value={dietPreference}
                       onChange={(e) => setDietPreference(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#C6FF00] focus:outline-none"
                     >
                       <option value="vegetarian">Vegetarian (Dairy allowed)</option>
                       <option value="eggetarian">Eggetarian (Eggs + Veg)</option>
@@ -431,7 +431,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                     <select
                       value={lang}
                       onChange={(e: any) => setLang(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#FF5A1F] focus:outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-white focus:border-[#C6FF00] focus:outline-none"
                     >
                       <option value="en">English (Official)</option>
                       <option value="hi">Hindi (हिंदी)</option>
@@ -451,7 +451,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                         onClick={() => toggleAllergy(al)}
                         className={`px-2.5 py-1 rounded-full text-[10px] font-mono border transition-all cursor-pointer ${
                           foodAllergies.includes(al)
-                            ? 'bg-[#FF5A1F] text-black border-[#FF5A1F] font-bold'
+                            ? 'bg-[#C6FF00] text-black border-[#C6FF00] font-bold'
                             : 'bg-black/40 text-white/60 border-white/10 hover:border-white/30'
                         }`}
                       >
@@ -482,7 +482,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                         type="checkbox"
                         checked={selectedMedicalFlags.includes(flag.id)}
                         onChange={() => toggleMedicalFlag(flag.id)}
-                        className="rounded border-white/20 text-[#FF5A1F] focus:ring-0"
+                        className="rounded border-white/20 text-[#C6FF00] focus:ring-0"
                       />
                       <span>{flag.label}</span>
                     </label>
@@ -495,7 +495,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF7545] disabled:opacity-50 text-black font-heading font-black text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg"
+                  className="w-full py-3 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] disabled:opacity-50 text-black font-heading font-black text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg"
                 >
                   {loading ? (
                     <>
@@ -525,18 +525,18 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
             /* Result Plan View */
             <div className="space-y-4">
               {/* Plan Header Card */}
-              <div className="p-4 bg-gradient-to-r from-black to-[#1a1310] border border-[#FF5A1F]/30 rounded-xl flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 bg-gradient-to-r from-black to-[#1a1310] border border-[#C6FF00]/30 rounded-xl flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#FF5A1F] bg-[#FF5A1F]/10 px-2 py-0.5 rounded border border-[#FF5A1F]/30">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#C6FF00] bg-[#C6FF00]/10 px-2 py-0.5 rounded border border-[#C6FF00]/30">
                       {planResult?.planId || 'PLAN-DEFAULT'}
                     </span>
                     <span className="text-[10px] font-mono text-white/50">
-                      Method: {planResult?.generationMethod || 'ROAR Clinical Engine'}
+                      Method: {planResult?.generationMethod || 'GARY Clinical Engine'}
                     </span>
                   </div>
                   <h4 className="font-heading font-black text-sm uppercase text-white mt-1">
-                    {planResult?.workoutPlan?.splitName || 'ROAR Performance Plan'}
+                    {planResult?.workoutPlan?.splitName || 'GARY Performance Plan'}
                   </h4>
                 </div>
 
@@ -561,7 +561,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                   onClick={() => setActiveTab('workout')}
                   className={`pb-2 px-3 border-b-2 transition-colors cursor-pointer ${
                     activeTab === 'workout'
-                      ? 'border-[#FF5A1F] text-[#FF5A1F]'
+                      ? 'border-[#C6FF00] text-[#C6FF00]'
                       : 'border-transparent text-white/50 hover:text-white'
                   }`}
                 >
@@ -572,7 +572,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                   onClick={() => setActiveTab('diet')}
                   className={`pb-2 px-3 border-b-2 transition-colors cursor-pointer ${
                     activeTab === 'diet'
-                      ? 'border-[#FF5A1F] text-[#FF5A1F]'
+                      ? 'border-[#C6FF00] text-[#C6FF00]'
                       : 'border-transparent text-white/50 hover:text-white'
                   }`}
                 >
@@ -583,7 +583,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                   onClick={() => setActiveTab('targets')}
                   className={`pb-2 px-3 border-b-2 transition-colors cursor-pointer ${
                     activeTab === 'targets'
-                      ? 'border-[#FF5A1F] text-[#FF5A1F]'
+                      ? 'border-[#C6FF00] text-[#C6FF00]'
                       : 'border-transparent text-white/50 hover:text-white'
                   }`}
                 >
@@ -601,7 +601,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                         {day.recoveryNote ? (
                           <span className="text-[10px] font-mono text-green-400">Recovery</span>
                         ) : (
-                          <span className="text-[10px] font-mono text-[#FF5A1F]">
+                          <span className="text-[10px] font-mono text-[#C6FF00]">
                             {day.exercises?.length || 0} exercises
                           </span>
                         )}
@@ -624,7 +624,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                                   </span>
                                 )}
                               </div>
-                              <span className="font-mono text-[10.5px] text-[#FF5A1F] shrink-0 font-bold">
+                              <span className="font-mono text-[10.5px] text-[#C6FF00] shrink-0 font-bold">
                                 {ex.sets} sets × {ex.reps}
                               </span>
                             </div>
@@ -650,7 +650,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                         {meal.items?.map((it: any, iIdx: number) => (
                           <div key={iIdx} className="flex items-center justify-between text-[11px] py-0.5">
                             <span className="text-white/80">{it.item} ({it.quantity})</span>
-                            <span className="font-mono text-[10px] text-[#FF5A1F]">
+                            <span className="font-mono text-[10px] text-[#C6FF00]">
                               {it.kcal} kcal | {it.protein}g P
                             </span>
                           </div>
@@ -667,7 +667,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                         <p key={sIdx}>• {sub}</p>
                       ))}
                       {planResult.dietPlan.hydration && (
-                        <p className="pt-1 text-[#FF5A1F]">💧 {planResult.dietPlan.hydration}</p>
+                        <p className="pt-1 text-[#C6FF00]">💧 {planResult.dietPlan.hydration}</p>
                       )}
                     </div>
                   )}
@@ -715,7 +715,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                         setTimeout(() => setIsDownloaded(false), 3000);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FF5A1F] hover:bg-[#FF7545] text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(255,90,31,0.3)] hover:shadow-[0_0_20px_rgba(255,90,31,0.5)] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#C6FF00] hover:bg-[#D4FF33] text-[#0A0A0A] text-xs font-bold transition-all shadow-[0_0_15px_rgba(198,255,0,0.3)] hover:shadow-[0_0_20px_rgba(198,255,0,0.5)] cursor-pointer"
                   >
                     {isDownloaded ? (
                       <>
@@ -743,7 +743,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowTrainerModal(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF5A1F]/15 hover:bg-[#FF5A1F] text-[#FF5A1F] hover:text-black border border-[#FF5A1F]/30 text-xs font-bold transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C6FF00]/15 hover:bg-[#C6FF00] text-[#C6FF00] hover:text-black border border-[#C6FF00]/30 text-xs font-bold transition-all cursor-pointer"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>Trainer Review</span>
@@ -778,7 +778,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
 
               {/* Disclaimer */}
               <div className="p-2.5 bg-black/60 border border-white/5 rounded-lg text-[9.5px] text-white/40 flex items-center gap-1.5">
-                <AlertTriangle className="w-3 h-3 text-[#FF5A1F] shrink-0" />
+                <AlertTriangle className="w-3 h-3 text-[#C6FF00] shrink-0" />
                 <span>{planResult?.disclaimer || 'This automated guidance is for physical conditioning purposes. Consult a certified health professional before starting.'}</span>
               </div>
             </div>
@@ -796,12 +796,12 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                   Trainer Review Scheduled!
                 </h4>
                 <p className="text-xs text-white/70 max-w-sm mx-auto">
-                  Our head trainer at Rushiraj Regency rooftop arena has received your plan ID. We will contact you to review your lift form and nutrition.
+                  Our head trainer at [ADDRESS] rooftop arena has received your plan ID. We will contact you to review your lift form and nutrition.
                 </p>
                 <button
                   type="button"
                   onClick={() => setShowTrainerModal(false)}
-                  className="px-4 py-2 rounded-lg bg-[#FF5A1F] text-black font-bold text-xs uppercase"
+                  className="px-4 py-2 rounded-lg bg-[#C6FF00] text-black font-bold text-xs uppercase"
                 >
                   Done
                 </button>
@@ -810,7 +810,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
               <form onSubmit={handleTrainerReview} className="space-y-3 max-w-sm mx-auto w-full text-xs">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2">
                   <h4 className="font-heading font-black text-sm uppercase text-white">
-                    Request ROAR Coach Review
+                    Request GARY Coach Review
                   </h4>
                   <button
                     type="button"
@@ -855,7 +855,7 @@ export const FitnessPlanModal: React.FC<FitnessPlanModalProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-lg bg-[#FF5A1F] text-black font-bold uppercase text-xs hover:bg-[#FF7545] transition-colors"
+                  className="w-full py-2.5 rounded-lg bg-[#C6FF00] text-black font-bold uppercase text-xs hover:bg-[#D4FF33] transition-colors"
                 >
                   Submit for Trainer Review
                 </button>

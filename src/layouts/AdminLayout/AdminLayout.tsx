@@ -15,9 +15,9 @@ export const AdminLayout: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#080808] flex items-center justify-center text-white font-sans">
+      <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center text-white font-sans">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#FF5A1F] border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-[#C6FF00] border-t-transparent rounded-full animate-spin" />
           <span className="text-xs uppercase tracking-widest text-white/60">Verifying Admin Session...</span>
         </div>
       </div>
@@ -50,11 +50,11 @@ export const AdminLayout: React.FC = () => {
         <div className="p-6 border-b border-white/10">
           <div className="flex items-center gap-2">
             <span className="font-heading font-black text-2xl text-white tracking-wider">
-              ROAR <span className="text-[#FF5A1F]">EXTREME</span>
+              GARY <span className="text-[#C6FF00]">EXTREME</span>
             </span>
           </div>
           <p className="text-[10px] uppercase font-mono tracking-wider text-white/50 mt-1">
-            Studio Management • Nashik
+            Studio Management • [CITY]
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export const AdminLayout: React.FC = () => {
         <div className="px-6 py-4 border-b border-white/5 bg-black/30">
           <p className="text-xs font-semibold text-white truncate">{admin.name}</p>
           <p className="text-[11px] text-white/50 truncate">{admin.email}</p>
-          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-[#FF5A1F]/10 text-[#FF5A1F] border border-[#FF5A1F]/30">
+          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-[#C6FF00]/10 text-[#C6FF00] border border-[#C6FF00]/30">
             {admin.role}
           </span>
         </div>
@@ -79,7 +79,7 @@ export const AdminLayout: React.FC = () => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
                     isActive
-                      ? 'bg-[#FF5A1F] text-black shadow-lg shadow-[#FF5A1F]/20'
+                      ? 'bg-[#C6FF00] text-black shadow-lg shadow-[#C6FF00]/20'
                       : 'text-white/70 hover:text-white hover:bg-white/5'
                   }`
                 }
@@ -97,7 +97,7 @@ export const AdminLayout: React.FC = () => {
             href="/kiosk"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-black bg-[#FF5A1F] hover:bg-[#FF7545] shadow-lg shadow-[#FF5A1F]/20 transition-all cursor-pointer uppercase tracking-wider"
+            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-black bg-[#C6FF00] hover:bg-[#D4FF33] shadow-lg shadow-[#C6FF00]/20 transition-all cursor-pointer uppercase tracking-wider"
           >
             <Camera className="w-3.5 h-3.5" />
             <span>Launch /kiosk Scanner</span>
