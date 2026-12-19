@@ -6,13 +6,14 @@
 <br />
 
 <!-- Dynamic Typing Tagline -->
-<a href="https://github.com/gary-production-ft/roar_extreme">
+<a href="https://github.com/gary-production-ft/gary_fitness">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=16&duration=2600&pause=900&color=C6FF00&center=true&vCenter=true&width=760&lines=BUILT+DIFFERENT.+TRAIN+WITH+GARY.;DARK+EDITORIAL+ATHLETIC+DESIGN+SYSTEM+%28%230A0A0A+%2B+%23C6FF00%29;SINGLE+SOURCE+OF+TRUTH+DATA+ARCHITECTURE+%28src%2Fdata%2Fsite.ts%29;AI+COACH+%E2%80%A2+CUSTOM+WORKOUT+%26+DIET+ENGINE+%E2%80%A2+BIOMETRIC+KIOSK" alt="Animated Typing Taglines" />
 </a>
 
 <br /><br />
 
-<!-- Tech Stack Badges -->
+<!-- Live Repo & CI Badges -->
+[![CI Quality Gate](https://img.shields.io/github/actions/workflow/status/gary-production-ft/gary_fitness/ci.yml?branch=main&style=for-the-badge&label=CI%20QUALITY%20GATE&color=C6FF00&labelColor=0A0A0A)](https://github.com/gary-production-ft/gary_fitness/actions)
 ![React 19](https://img.shields.io/badge/REACT_19-0A0A0A?style=for-the-badge&logo=react&logoColor=C6FF00)
 ![TypeScript](https://img.shields.io/badge/TYPESCRIPT-0A0A0A?style=for-the-badge&logo=typescript&logoColor=C6FF00)
 ![Vite 8](https://img.shields.io/badge/VITE_8-0A0A0A?style=for-the-badge&logo=vite&logoColor=C6FF00)
@@ -20,6 +21,10 @@
 ![Framer Motion](https://img.shields.io/badge/FRAMER_MOTION-0A0A0A?style=for-the-badge&logo=framer&logoColor=C6FF00)
 ![Node.js](https://img.shields.io/badge/EXPRESS_API-0A0A0A?style=for-the-badge&logo=nodedotjs&logoColor=C6FF00)
 ![MongoDB](https://img.shields.io/badge/MONGODB-0A0A0A?style=for-the-badge&logo=mongodb&logoColor=C6FF00)
+
+<br />
+
+**[01 Philosophy](#01--brand--visual-philosophy)** &nbsp;•&nbsp; **[02 Architecture](#02--system-architecture)** &nbsp;•&nbsp; **[03 Features](#03--features--sections-included)** &nbsp;•&nbsp; **[04 Customize](#04--single-source-of-truth-customization)** &nbsp;•&nbsp; **[05 Quick Start](#05--quick-start)**
 
 </div>
 
