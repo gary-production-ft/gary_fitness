@@ -56,7 +56,7 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#C6FF00]" />
+            <ShieldCheck className="w-5 h-5 text-[#D4D4D8]" />
             <h3 className="font-heading font-black tracking-wider text-base text-white">
               AI MEMORY & PRIVACY PREFERENCES
             </h3>
@@ -85,7 +85,7 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
               type="button"
               onClick={handleToggleConsent}
               className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors duration-200 cursor-pointer ${
-                consent ? 'bg-[#C6FF00]' : 'bg-white/20'
+                consent ? 'bg-[#D4D4D8]' : 'bg-white/20'
               }`}
             >
               <div
@@ -127,7 +127,7 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
                     className="flex items-center justify-between px-3 py-1.5 rounded bg-[#181818] border border-white/5 text-[11px]"
                   >
                     <span className="font-mono text-white/50">{p.key}</span>
-                    <span className="font-semibold text-[#C6FF00] uppercase">{p.value}</span>
+                    <span className="font-semibold text-[#D4D4D8] uppercase">{p.value}</span>
                   </div>
                 ))}
               </div>
@@ -147,7 +147,7 @@ export const ChatbotMemoryConsentModal: React.FC<MemoryConsentModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold tracking-wider uppercase rounded bg-[#C6FF00] hover:bg-[#D4FF33] text-black transition-colors"
+            className="px-4 py-2 text-xs font-bold tracking-wider uppercase rounded bg-[#D4D4D8] hover:bg-[#E4E4E7] text-black transition-colors"
           >
             Done
           </button>

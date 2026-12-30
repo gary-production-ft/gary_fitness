@@ -190,7 +190,7 @@ export const AdminKnowledge: React.FC = () => {
 
           <button
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] text-black font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer shadow-lg shadow-[#C6FF00]/20"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D4D4D8] hover:bg-[#E4E4E7] text-black font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer shadow-lg shadow-[#D4D4D8]/20"
           >
             <Plus className="w-4 h-4" />
             <span>Add Knowledge Item</span>
@@ -207,7 +207,7 @@ export const AdminKnowledge: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search verified facts by keyword or title..."
-            className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#C6FF00] transition-colors"
+            className="w-full bg-[#181818] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#D4D4D8] transition-colors"
           />
         </div>
 
@@ -215,7 +215,7 @@ export const AdminKnowledge: React.FC = () => {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#C6FF00] cursor-pointer"
+            className="bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#D4D4D8] cursor-pointer"
           >
             <option value="">All Categories</option>
             <option value="services">Services & Training</option>
@@ -233,7 +233,7 @@ export const AdminKnowledge: React.FC = () => {
       {/* Knowledge Documents Grid */}
       {isLoading ? (
         <div className="h-64 flex flex-col items-center justify-center text-white/40">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#C6FF00] mb-2" />
+          <RefreshCw className="w-6 h-6 animate-spin text-[#D4D4D8] mb-2" />
           <span className="text-xs font-mono uppercase">Retrieving Grounded Fact Store...</span>
         </div>
       ) : filteredDocs.length === 0 ? (
@@ -252,7 +252,7 @@ export const AdminKnowledge: React.FC = () => {
                 <div>
                   {/* Category & Status */}
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-[#C6FF00] bg-[#C6FF00]/10 border border-[#C6FF00]/20 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] uppercase font-mono tracking-wider text-[#D4D4D8] bg-[#D4D4D8]/10 border border-[#D4D4D8]/20 px-2 py-0.5 rounded-full">
                       {doc.category}
                     </span>
                     <span
@@ -322,7 +322,7 @@ export const AdminKnowledge: React.FC = () => {
           <div className="relative w-full max-w-lg bg-[#121212] border border-white/15 rounded-2xl p-6 shadow-2xl text-white font-sans">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#C6FF00]" />
+                <FileText className="w-5 h-5 text-[#D4D4D8]" />
                 <h3 className="font-heading font-black text-base uppercase tracking-wider text-white">
                   {editingDocId ? 'Edit Knowledge Document' : 'Add New Knowledge Document'}
                 </h3>
@@ -352,7 +352,7 @@ export const AdminKnowledge: React.FC = () => {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Boxing Coach Qualifications"
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#D4D4D8]"
                 />
               </div>
 
@@ -364,7 +364,7 @@ export const AdminKnowledge: React.FC = () => {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00] cursor-pointer"
+                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4D4D8] cursor-pointer"
                   >
                     <option value="services">Services & Training</option>
                     <option value="location">Location & Rooftop</option>
@@ -384,7 +384,7 @@ export const AdminKnowledge: React.FC = () => {
                   <select
                     value={formData.verificationStatus}
                     onChange={(e) => setFormData({ ...formData, verificationStatus: e.target.value as any })}
-                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00] cursor-pointer"
+                    className="w-full bg-[#181818] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4D4D8] cursor-pointer"
                   >
                     <option value="verified">Verified Official</option>
                     <option value="pending">Pending Owner Signoff</option>
@@ -403,7 +403,7 @@ export const AdminKnowledge: React.FC = () => {
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   placeholder="Provide precise details for the AI coach to cite..."
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#C6FF00] leading-relaxed resize-none"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#D4D4D8] leading-relaxed resize-none"
                 />
               </div>
 
@@ -416,7 +416,7 @@ export const AdminKnowledge: React.FC = () => {
                   value={formData.sourceUrl}
                   onChange={(e) => setFormData({ ...formData, sourceUrl: e.target.value })}
                   placeholder="e.g. Official Club Policy or Head Coach Notice"
-                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C6FF00]"
+                  className="w-full bg-[#181818] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#D4D4D8]"
                 />
               </div>
 
@@ -431,7 +431,7 @@ export const AdminKnowledge: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C6FF00] hover:bg-[#D4FF33] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#C6FF00]/20 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D4D4D8] hover:bg-[#E4E4E7] disabled:opacity-50 text-black font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#D4D4D8]/20 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Saving...' : 'Save Document'}</span>

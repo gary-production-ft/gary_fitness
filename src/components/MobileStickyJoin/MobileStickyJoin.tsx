@@ -20,7 +20,7 @@ export const MobileStickyJoin: React.FC = () => {
         </div>
         <Link
           to={siteConfig.nav.primaryCta.path}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#C6FF00] text-[#060608] font-bold text-xs uppercase tracking-wider shrink-0 min-h-[44px]"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#D4D4D8] text-[#060608] font-bold text-xs uppercase tracking-wider shrink-0 min-h-[44px]"
         >
           <span>{siteConfig.nav.primaryCta.label}</span>
           <ArrowUpRight className="w-4 h-4" />

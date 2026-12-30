@@ -92,7 +92,7 @@ export const Hero3DStage: React.FC<Hero3DStageProps> = ({ className = '' }) => {
     keyLight.position.set(4.5, 5.5, 5);
     scene.add(keyLight);
 
-    const voltRim = new THREE.PointLight('#C6FF00', 18, 18, 1.5);
+    const voltRim = new THREE.PointLight('#D4D4D8', 18, 18, 1.5);
     voltRim.position.set(-3.2, -1.8, 3.2);
     scene.add(voltRim);
 
@@ -120,8 +120,8 @@ export const Hero3DStage: React.FC<Hero3DStageProps> = ({ className = '' }) => {
     });
 
     const voltAnodizedMat = new THREE.MeshStandardMaterial({
-      color: '#C6FF00',
-      emissive: '#94c400',
+      color: '#D4D4D8',
+      emissive: '#71717A',
       emissiveIntensity: 0.48,
       metalness: 0.65,
       roughness: 0.22,
@@ -236,7 +236,7 @@ export const Hero3DStage: React.FC<Hero3DStageProps> = ({ className = '' }) => {
     const particlesGeo = new THREE.BufferGeometry();
     particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particlesMat = new THREE.PointsMaterial({
-      color: '#C6FF00',
+      color: '#D4D4D8',
       size: 0.032,
       transparent: true,
       opacity: 0.55,
@@ -353,8 +353,8 @@ export const Hero3DStage: React.FC<Hero3DStageProps> = ({ className = '' }) => {
   if (webglFailed) {
     return (
       <div className={`flex items-center justify-center ${className}`}>
-        <div className="w-64 h-64 rounded-full border-2 border-[#C6FF00]/40 bg-[#121216] flex items-center justify-center shadow-[0_0_80px_rgba(198,255,0,0.18)]">
-          <span className="font-display text-5xl text-[#C6FF00] tracking-widest">GF // 25KG</span>
+        <div className="w-64 h-64 rounded-full border-2 border-[#D4D4D8]/40 bg-[#121216] flex items-center justify-center shadow-[0_0_80px_rgba(212,212,216,0.18)]">
+          <span className="font-display text-5xl text-[#D4D4D8] tracking-widest">GF // 25KG</span>
         </div>
       </div>
     );

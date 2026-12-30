@@ -1,74 +1,87 @@
 import React from 'react';
-import { NavLink, useNavigate, Outlet } from 'react-router-dom';
-import { LayoutDashboard, Users, BookOpen, LogOut, ArrowLeft, UserCheck, ShieldCheck, Camera, Lock } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { NavLink, useNavigate, Outlet, Link } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  Users,
+  BookOpen,
+  LogOut,
+  ArrowLeft,
+  UserCheck,
+  ShieldCheck,
+  Camera,
+  Lock,
+} from 'lucide-react';
+import { useAuth, isAuthorizedAdmin } from '../../context/AuthContext';
+import { GaryLogo } from '../../components/BrandMark/GaryLogo';
 
 export const AdminLayout: React.FC = () => {
   const { admin, isLoading, logout } = useAuth();
   const navigate = useNavigate();
+  const authorized = isAuthorizedAdmin(admin);
 
   React.useEffect(() => {
-    if (!isLoading && !admin) {
-      navigate('/admin/login');
+    if (!isLoading && !authorized) {
+      navigate('/admin/login', { replace: true });
     }
-  }, [admin, isLoading, navigate]);
+  }, [authorized, isLoading, navigate]);
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center text-white font-sans">
+      <div className="min-h-screen bg-[#060608] flex items-center justify-center text-[#F6F6F2] font-sans">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#C6FF00] border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs uppercase tracking-widest text-white/60">Verifying Admin Session...</span>
+          <div className="w-8 h-8 border-2 border-[#D4D4D8] border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs font-mono-tech uppercase tracking-widest text-[#9898A4]">
+            Verifying Admin Session...
+          </span>
         </div>
       </div>
     );
   }
 
-  if (!admin) {
+  if (!authorized || !admin) {
     return null;
   }
 
   const handleLogout = async () => {
     await logout();
-    navigate('/admin/login');
+    navigate('/admin/login', { replace: true });
   };
 
   const navItems = [
-    { to: '/admin', icon: LayoutDashboard, label: 'Analytics Overview', end: true },
+    { to: '/admin', icon: LayoutDashboard, label: 'Services & Overview', end: true },
     { to: '/admin/members', icon: UserCheck, label: 'Members & Biometrics' },
     { to: '/admin/access-logs', icon: ShieldCheck, label: 'Access & Attendance' },
-    { to: '/admin/doors', icon: Lock, label: 'Door & Turnstiles' },
+    { to: '/admin/doors', icon: Lock, label: 'Doors & Turnstiles' },
     { to: '/admin/leads', icon: Users, label: 'Lead Management' },
-    { to: '/admin/knowledge', icon: BookOpen, label: 'Knowledge Base' },
+    { to: '/admin/knowledge', icon: BookOpen, label: 'AI Knowledge Base' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white flex flex-col md:flex-row font-sans cursor-default select-auto">
+    <div className="min-h-screen bg-[#060608] text-[#F6F6F2] flex flex-col md:flex-row font-sans cursor-default select-auto">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-[#111111] border-r border-white/10 flex flex-col shrink-0">
+      <aside className="w-full md:w-72 bg-[#0C0C0F] border-b md:border-b-0 md:border-r border-white/[0.08] flex flex-col shrink-0">
         {/* Brand Header */}
-        <div className="p-6 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <span className="font-heading font-black text-2xl text-white tracking-wider">
-              GARY <span className="text-[#C6FF00]">EXTREME</span>
-            </span>
-          </div>
-          <p className="text-[10px] uppercase font-mono tracking-wider text-white/50 mt-1">
-            Studio Management • [CITY]
+        <div className="p-6 border-b border-white/[0.08]">
+          <Link to="/admin" className="block">
+            <GaryLogo />
+          </Link>
+          <p className="text-[10px] uppercase font-mono-tech tracking-[0.2em] text-[#9898A4] mt-3">
+            Admin Command Console
           </p>
         </div>
 
         {/* Current Admin Pill */}
-        <div className="px-6 py-4 border-b border-white/5 bg-black/30">
-          <p className="text-xs font-semibold text-white truncate">{admin.name}</p>
-          <p className="text-[11px] text-white/50 truncate">{admin.email}</p>
-          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-[#C6FF00]/10 text-[#C6FF00] border border-[#C6FF00]/30">
+        <div className="px-6 py-4 border-b border-white/[0.06] bg-white/[0.02]">
+          <p className="text-xs font-semibold text-[#F6F6F2] truncate">{admin.name}</p>
+          <p className="text-[11px] text-[#9898A4] truncate">{admin.email}</p>
+          <span className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full text-[9px] font-mono-tech uppercase bg-[#D4D4D8]/12 text-[#D4D4D8] border border-[#D4D4D8]/30">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D4D4D8]" />
             {admin.role}
           </span>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-1.5">
+        <nav className="flex-1 p-4 space-y-1.5" aria-label="Admin navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -77,10 +90,10 @@ export const AdminLayout: React.FC = () => {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+                  `flex items-center gap-3 px-4 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
                     isActive
-                      ? 'bg-[#C6FF00] text-black shadow-lg shadow-[#C6FF00]/20'
-                      : 'text-white/70 hover:text-white hover:bg-white/5'
+                      ? 'bg-[#D4D4D8] text-[#060608] shadow-[0_8px_24px_-6px_rgba(212,212,216,0.3)]'
+                      : 'text-[#9898A4] hover:text-[#F6F6F2] hover:bg-white/[0.05]'
                   }`
                 }
               >
@@ -92,29 +105,29 @@ export const AdminLayout: React.FC = () => {
         </nav>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-white/10 space-y-2">
+        <div className="p-4 border-t border-white/[0.08] space-y-2">
           <a
             href="/kiosk"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-black bg-[#C6FF00] hover:bg-[#D4FF33] shadow-lg shadow-[#C6FF00]/20 transition-all cursor-pointer uppercase tracking-wider"
+            className="flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs font-bold text-[#060608] bg-[#D4D4D8] hover:bg-[#F4F4F5] transition-all cursor-pointer uppercase tracking-wider"
           >
             <Camera className="w-3.5 h-3.5" />
             <span>Launch /kiosk Scanner</span>
           </a>
 
-          <a
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+          <Link
+            to="/"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-full text-xs text-[#9898A4] hover:text-[#F6F6F2] hover:bg-white/[0.05] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>View Public Website</span>
-          </a>
+          </Link>
+
           <button
+            type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-red-400 hover:text-red-300 hover:bg-red-950/20 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-red-400 hover:text-red-300 hover:bg-red-950/25 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -124,23 +137,22 @@ export const AdminLayout: React.FC = () => {
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <header className="px-6 py-4 border-b border-white/10 bg-[#0E0E0E] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs uppercase font-mono tracking-wider text-white/70">
-              Live Backend Connected • MongoDB Ready
+        <header className="px-6 py-4 border-b border-white/[0.08] bg-[#0C0C0F] flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#D4D4D8] animate-pulse" />
+            <span className="text-xs uppercase font-mono-tech tracking-wider text-[#9898A4]">
+              Authorized Admin Session • All Services Active
             </span>
           </div>
-          <span className="text-xs font-mono text-white/40">
+          <span className="text-xs font-mono-tech text-[#71717A]">
             {new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}
           </span>
         </header>
 
-        <div className="p-6 flex-1 bg-[#0A0A0A]">
+        <div className="p-6 flex-1 bg-[#060608]">
           <Outlet />
         </div>
       </main>
     </div>
   );
 };
-

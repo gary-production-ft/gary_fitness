@@ -13,14 +13,14 @@ interface QuickPromptItem {
 }
 
 const QUICK_PROMPTS: QuickPromptItem[] = [
-  { label: '🎙️ Live Voice Coach', action: 'open_voice_coach' },
-  { label: '🥗 Custom Diet & Workout Plan', action: 'open_plan_generator' },
-  { label: '🔥 Claim Free Pass', prompt: 'I want to claim a free single session pass. How does it work?' },
-  { label: '📍 Rooftop Location', prompt: 'Where is Gary Fitness located at Gary Fitness and what are the gym hours?' },
-  { label: '🏋️ Workout Disciplines', prompt: 'What training programs and fitness disciplines do you offer at Gary Fitness?' },
-  { label: '💳 Membership Pricing', prompt: 'What are your membership options and rates?' },
-  { label: '🥊 Kickboxing & CrossFit', prompt: 'Tell me about Kickboxing and CrossFit training at Gary Fitness.' },
-  { label: '💪 Intense Chest Day', prompt: 'Give me an intense chest workout routine for today.' },
+  { label: 'ðŸŽ™ï¸ Live Voice Coach', action: 'open_voice_coach' },
+  { label: 'ðŸ¥— Custom Diet & Workout Plan', action: 'open_plan_generator' },
+  { label: 'ðŸ”¥ Claim Free Pass', prompt: 'I want to claim a free single session pass. How does it work?' },
+  { label: 'ðŸ“ Rooftop Location', prompt: 'Where is Gary Fitness located at Gary Fitness and what are the gym hours?' },
+  { label: 'ðŸ‹ï¸ Workout Disciplines', prompt: 'What training programs and fitness disciplines do you offer at Gary Fitness?' },
+  { label: 'ðŸ’³ Membership Pricing', prompt: 'What are your membership options and rates?' },
+  { label: 'ðŸ¥Š Kickboxing & CrossFit', prompt: 'Tell me about Kickboxing and CrossFit training at Gary Fitness.' },
+  { label: 'ðŸ’ª Intense Chest Day', prompt: 'Give me an intense chest workout routine for today.' },
 ];
 
 export const ChatbotQuickActions: React.FC<QuickActionsProps> = ({ onSelect, onAction, disabled }) => {
@@ -47,10 +47,10 @@ export const ChatbotQuickActions: React.FC<QuickActionsProps> = ({ onSelect, onA
             onClick={() => handleClick(item)}
             className={`text-[10.5px] font-sans font-bold tracking-wider uppercase px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0 shadow-sm snap-start ${
               item.action === 'open_voice_coach'
-                ? 'bg-[#C6FF00] text-black hover:bg-[#D4FF33] border border-[#C6FF00]'
+                ? 'bg-[#D4D4D8] text-black hover:bg-[#E4E4E7] border border-[#D4D4D8]'
                 : item.action === 'open_plan_generator'
-                ? 'bg-[#1c1c1c] text-[#C6FF00] border border-[#C6FF00]/40 hover:bg-[#C6FF00] hover:text-black'
-                : 'bg-[#1c1c1c] hover:bg-[#C6FF00] text-[#0A0A0A]/80 hover:text-black border border-white/10 hover:border-[#C6FF00]'
+                ? 'bg-[#1c1c1c] text-[#D4D4D8] border border-[#D4D4D8]/40 hover:bg-[#D4D4D8] hover:text-black'
+                : 'bg-[#1c1c1c] hover:bg-[#D4D4D8] text-[#0A0A0A]/80 hover:text-black border border-white/10 hover:border-[#D4D4D8]'
             }`}
           >
             {item.label}

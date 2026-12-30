@@ -42,7 +42,7 @@ export const Trainers: React.FC = () => {
                     className="w-full h-full object-cover gary-photo group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#101014] via-transparent to-transparent" />
-                  <span className="absolute bottom-3.5 left-3.5 font-mono-tech text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#060608]/85 border border-[#C6FF00]/35 text-[#C6FF00]">
+                  <span className="absolute bottom-3.5 left-3.5 font-mono-tech text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#060608]/85 border border-[#D4D4D8]/35 text-[#D4D4D8]">
                     {trainer.experience}
                   </span>
                 </div>
@@ -52,10 +52,10 @@ export const Trainers: React.FC = () => {
                     <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#9898A4] mb-1">
                       {trainer.role}
                     </p>
-                    <h3 className="font-display text-2xl sm:text-3xl tracking-wide text-[#F6F6F2] mb-1 group-hover:text-[#C6FF00] transition-colors">
+                    <h3 className="font-display text-2xl sm:text-3xl tracking-wide text-[#F6F6F2] mb-1 group-hover:text-[#D4D4D8] transition-colors">
                       {trainer.name}
                     </h3>
-                    <p className="text-xs font-semibold text-[#C6FF00] mb-3">{trainer.specialty}</p>
+                    <p className="text-xs font-semibold text-[#D4D4D8] mb-3">{trainer.specialty}</p>
                     <p className="text-xs text-[#9898A4] leading-relaxed mb-4">{trainer.bio}</p>
                   </div>
 
@@ -65,7 +65,7 @@ export const Trainers: React.FC = () => {
                         key={cert}
                         className="inline-flex items-center gap-1 font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#F6F6F2]/85"
                       >
-                        <Award className="w-3 h-3 text-[#C6FF00]" />
+                        <Award className="w-3 h-3 text-[#D4D4D8]" />
                         {cert}
                       </span>
                     ))}

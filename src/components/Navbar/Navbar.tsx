@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { siteConfig } from '../../data/site';
 import { GaryLogo } from '../BrandMark/GaryLogo';
 import { FitnessPlanModal } from '../FitnessPlan/FitnessPlanModal';
+import { useAuth, isAuthorizedAdmin } from '../../context/AuthContext';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,6 +13,8 @@ export const Navbar: React.FC = () => {
   const [isPlanModalOpen, setIsPlanModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('Home');
   const location = useLocation();
+  const { admin } = useAuth();
+  const adminTargetPath = isAuthorizedAdmin(admin) ? '/admin' : '/admin/login';
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -101,7 +104,7 @@ export const Navbar: React.FC = () => {
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative px-3.5 py-2 rounded-full font-mono-tech text-[11px] uppercase tracking-[0.16em] transition-all duration-300 ${
                     isActive
-                      ? 'text-[#060608] bg-[#C6FF00] font-bold shadow-[0_0_20px_rgba(198,255,0,0.3)]'
+                      ? 'text-[#060608] bg-[#D4D4D8] font-bold shadow-[0_0_20px_rgba(212,212,216,0.3)]'
                       : 'text-[#9898A4] hover:text-[#F6F6F2] hover:bg-white/[0.05]'
                   }`}
                 >
@@ -112,19 +115,28 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <Link
+              to={adminTargetPath}
+              title="Admin Portal"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/12 hover:border-[#D4D4D8]/60 bg-white/[0.03] text-[#9898A4] hover:text-[#F6F6F2] text-[11px] font-mono-tech uppercase tracking-wider transition-colors min-h-[40px]"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-[#D4D4D8]" />
+              <span>Admin</span>
+            </Link>
+
             <button
               type="button"
               onClick={() => setIsPlanModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 hover:border-[#C6FF00]/60 bg-white/[0.04] text-[#F6F6F2] text-[11px] font-mono-tech uppercase tracking-wider transition-colors min-h-[40px]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 hover:border-[#D4D4D8]/60 bg-white/[0.04] text-[#F6F6F2] text-[11px] font-mono-tech uppercase tracking-wider transition-colors min-h-[40px]"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#C6FF00]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D4D4D8]" />
               <span>{siteConfig.nav.planBuilderLabel}</span>
             </button>
 
             <Link
               to={siteConfig.nav.primaryCta.path}
-              className="group inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#C6FF00] hover:bg-[#D9FF4D] text-[#060608] font-bold text-xs uppercase tracking-[0.14em] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] shadow-[0_0_24px_rgba(198,255,0,0.28)] hover:shadow-[0_0_32px_rgba(198,255,0,0.5)] min-h-[40px]"
+              className="group inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#D4D4D8] hover:bg-[#F4F4F5] text-[#060608] font-bold text-xs uppercase tracking-[0.14em] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] shadow-[0_0_24px_rgba(212,212,216,0.28)] hover:shadow-[0_0_32px_rgba(212,212,216,0.5)] min-h-[40px]"
             >
               <span>{siteConfig.nav.primaryCta.label}</span>
               <span
@@ -147,7 +159,7 @@ export const Navbar: React.FC = () => {
             <span className="sr-only">Menu</span>
             <span
               className={`absolute w-5 h-[1.5px] bg-[#F6F6F2] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                mobileMenuOpen ? 'rotate-45 translate-y-0 bg-[#C6FF00]' : '-translate-y-1.5'
+                mobileMenuOpen ? 'rotate-45 translate-y-0 bg-[#D4D4D8]' : '-translate-y-1.5'
               }`}
             />
             <span
@@ -157,7 +169,7 @@ export const Navbar: React.FC = () => {
             />
             <span
               className={`absolute w-5 h-[1.5px] bg-[#F6F6F2] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                mobileMenuOpen ? '-rotate-45 translate-y-0 bg-[#C6FF00]' : 'translate-y-1.5'
+                mobileMenuOpen ? '-rotate-45 translate-y-0 bg-[#D4D4D8]' : 'translate-y-1.5'
               }`}
             />
           </button>
@@ -175,7 +187,7 @@ export const Navbar: React.FC = () => {
             className="fixed inset-0 z-30 bg-[#060608]/95 backdrop-blur-3xl flex flex-col justify-between p-6 pt-28 pb-24 lg:hidden overflow-y-auto"
           >
             <div className="flex flex-col gap-2 my-auto">
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#C6FF00] mb-3">
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#D4D4D8] mb-3">
                 CLUB DIRECTORY
               </span>
               {siteConfig.nav.links.map((link, idx) => {
@@ -195,7 +207,7 @@ export const Navbar: React.FC = () => {
                       to={link.path}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`font-display text-4xl uppercase py-3 flex items-center justify-between border-b border-white/[0.08] transition-colors ${
-                        isActive ? 'text-[#C6FF00]' : 'text-[#F6F6F2] hover:text-[#C6FF00]'
+                        isActive ? 'text-[#D4D4D8]' : 'text-[#F6F6F2] hover:text-[#D4D4D8]'
                       }`}
                     >
                       <span>{link.label}</span>
@@ -209,6 +221,18 @@ export const Navbar: React.FC = () => {
             </div>
 
             <div className="pt-6 border-t border-white/10 flex flex-col gap-3">
+              <Link
+                to={adminTargetPath}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-3.5 px-5 rounded-full bg-white/[0.04] border border-white/15 text-[#F6F6F2] flex items-center justify-between text-xs font-mono-tech uppercase tracking-wider min-h-[46px]"
+              >
+                <span className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#D4D4D8]" />
+                  Admin Portal
+                </span>
+                <span className="text-[#9898A4]">STAFF ONLY</span>
+              </Link>
+
               <button
                 type="button"
                 onClick={() => {
@@ -218,16 +242,16 @@ export const Navbar: React.FC = () => {
                 className="w-full py-3.5 px-5 rounded-full bg-white/[0.04] border border-white/15 text-[#F6F6F2] flex items-center justify-between text-xs font-mono-tech uppercase tracking-wider min-h-[46px]"
               >
                 <span className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#C6FF00]" />
+                  <Sparkles className="w-4 h-4 text-[#D4D4D8]" />
                   AI Workout & Diet Builder
                 </span>
-                <span className="text-[#C6FF00]">FREE</span>
+                <span className="text-[#D4D4D8]">FREE</span>
               </button>
 
               <Link
                 to={siteConfig.nav.primaryCta.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-4 rounded-full bg-[#C6FF00] text-[#060608] font-bold text-xs uppercase tracking-[0.18em] text-center min-h-[46px]"
+                className="w-full py-4 rounded-full bg-[#D4D4D8] text-[#060608] font-bold text-xs uppercase tracking-[0.18em] text-center min-h-[46px]"
               >
                 {siteConfig.nav.primaryCta.label} — CLAIM TRIAL
               </Link>

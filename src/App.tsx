@@ -22,7 +22,7 @@ const Kiosk = lazy(() => import('./pages/Kiosk/Kiosk').then((m) => ({ default: m
 
 const PageLoader = () => (
   <div className="min-h-[60vh] bg-[#0A0A0A] flex items-center justify-center">
-    <div className="w-8 h-8 rounded-full border-2 border-[#C6FF00] border-t-transparent animate-spin" />
+    <div className="w-8 h-8 rounded-full border-2 border-[#D4D4D8] border-t-transparent animate-spin" />
   </div>
 );
 

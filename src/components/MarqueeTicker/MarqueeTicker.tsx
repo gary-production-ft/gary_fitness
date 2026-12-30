@@ -7,7 +7,7 @@ export const MarqueeTicker: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="relative w-full overflow-hidden bg-[#C6FF00] text-[#060608] border-y border-[#060608]/15 py-3.5 select-none shadow-[0_0_40px_rgba(198,255,0,0.18)]"
+      className="relative w-full overflow-hidden bg-[#D4D4D8] text-[#060608] border-y border-[#060608]/15 py-3.5 select-none shadow-[0_0_40px_rgba(212,212,216,0.18)]"
     >
       <div className="animate-gary-marquee flex items-center gap-10 whitespace-nowrap">
         {[...items, ...items].map((item, idx) => (

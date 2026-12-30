@@ -6,7 +6,7 @@ import { siteConfig } from '../../data/site';
 export const NotFound: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#060608] flex flex-col items-center justify-center px-6 text-center select-none">
-      <span className="font-display text-8xl md:text-9xl text-[#C6FF00] tracking-tight">
+      <span className="font-display text-8xl md:text-9xl text-[#D4D4D8] tracking-tight">
         404
       </span>
       <h1 className="font-display text-4xl md:text-6xl uppercase text-[#F6F6F2] tracking-wide mt-2 mb-4">

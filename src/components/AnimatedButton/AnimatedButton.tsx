@@ -48,9 +48,9 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
 
   const variants = {
     primary:
-      'bg-[#C6FF00] text-[#060608] hover:bg-[#D9FF4D] border border-[#C6FF00] shadow-[0_10px_30px_-8px_rgba(198,255,0,0.45)] hover:shadow-[0_14px_40px_-6px_rgba(198,255,0,0.65)]',
+      'bg-[#D4D4D8] text-[#060608] hover:bg-[#F4F4F5] border border-[#D4D4D8] shadow-[0_10px_30px_-8px_rgba(212,212,216,0.45)] hover:shadow-[0_14px_40px_-6px_rgba(212,212,216,0.65)]',
     outline:
-      'bg-white/[0.03] text-[#F6F6F2] border border-white/15 hover:border-[#C6FF00]/70 hover:text-[#C6FF00] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+      'bg-white/[0.03] text-[#F6F6F2] border border-white/15 hover:border-[#D4D4D8]/70 hover:text-[#D4D4D8] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
     ghost:
       'bg-transparent text-[#9898A4] hover:text-[#F6F6F2] border border-transparent',
   };
@@ -78,7 +78,7 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
               className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105 ${
                 variant === 'primary'
                   ? 'bg-[#060608]/12 text-[#060608]'
-                  : 'bg-white/10 text-[#C6FF00]'
+                  : 'bg-white/10 text-[#D4D4D8]'
               }`}
             >
               <ArrowUpRight className="w-4 h-4" />
@@ -93,7 +93,7 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
     return (
       <Link
         to={to}
-        className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060608] rounded-full"
+        className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4D4D8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060608] rounded-full"
       >
         {innerContent}
       </Link>
@@ -105,7 +105,7 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className="inline-block bg-transparent p-0 m-0 border-0 outline-none rounded-full focus-visible:ring-2 focus-visible:ring-[#C6FF00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060608]"
+      className="inline-block bg-transparent p-0 m-0 border-0 outline-none rounded-full focus-visible:ring-2 focus-visible:ring-[#D4D4D8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060608]"
     >
       {innerContent}
     </button>

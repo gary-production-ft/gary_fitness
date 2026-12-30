@@ -36,7 +36,7 @@ export const Gallery: React.FC = () => {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`font-mono-tech text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-full border transition-all duration-300 min-h-[44px] ${
                     active
-                      ? 'bg-[#C6FF00] text-[#060608] border-[#C6FF00] font-bold shadow-[0_0_20px_rgba(198,255,0,0.28)]'
+                      ? 'bg-[#D4D4D8] text-[#060608] border-[#D4D4D8] font-bold shadow-[0_0_20px_rgba(212,212,216,0.28)]'
                       : 'bg-[#121216] text-[#9898A4] border-white/10 hover:text-[#F6F6F2] hover:border-white/25'
                   }`}
                 >
@@ -80,7 +80,7 @@ export const Gallery: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#060608] via-[#060608]/25 to-transparent opacity-90" />
                   <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-3">
                     <div>
-                      <span className="inline-block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00] px-2.5 py-0.5 rounded-full bg-[#060608]/75 border border-[#C6FF00]/30 mb-2">
+                      <span className="inline-block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] px-2.5 py-0.5 rounded-full bg-[#060608]/75 border border-[#D4D4D8]/30 mb-2">
                         {item.tag}
                       </span>
                       <h3 className="font-display text-2xl sm:text-3xl text-[#F6F6F2] tracking-wide">

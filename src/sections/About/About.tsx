@@ -46,7 +46,7 @@ export const About: React.FC = () => {
                   className="bezel-shell"
                 >
                   <div className="bezel-core p-5 h-full hover:bg-[#15151b] transition-colors duration-300">
-                    <span className="font-mono-tech text-[10px] text-[#C6FF00] tracking-[0.22em] block mb-2.5">
+                    <span className="font-mono-tech text-[10px] text-[#D4D4D8] tracking-[0.22em] block mb-2.5">
                       0{index + 1}
                     </span>
                     <h3 className="font-display text-xl tracking-wide text-[#F6F6F2] mb-2">
@@ -84,14 +84,14 @@ export const About: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060608] via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between border-t border-white/15 pt-4">
                   <div>
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00]">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8]">
                       STANDARD OF IRON
                     </p>
                     <p className="font-display text-2xl text-[#F6F6F2] tracking-wider">
                       {siteConfig.brand.name}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-mono-tech text-xs text-[#C6FF00]">
+                  <span className="inline-flex items-center gap-1 font-mono-tech text-xs text-[#D4D4D8]">
                     01 <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

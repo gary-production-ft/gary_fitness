@@ -35,8 +35,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       {subtitle && (
         <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 mb-4 relative z-10">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF00] shadow-[0_0_8px_#C6FF00]" />
-          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C6FF00]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D4D4D8] shadow-[0_0_8px_#D4D4D8]" />
+          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.24em] uppercase text-[#D4D4D8]">
             {subtitle}
           </span>
         </div>
@@ -50,7 +50,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         className="relative z-10 font-display text-4xl sm:text-6xl md:text-7xl tracking-[0.02em] uppercase text-[#F6F6F2] leading-[0.92] break-words"
       >
         {title}{' '}
-        {highlight && <span className="text-[#C6FF00]">{highlight}</span>}
+        {highlight && <span className="text-[#D4D4D8]">{highlight}</span>}
         {editorialTag && (
           <span className="font-editorial italic font-normal lowercase tracking-normal text-[#F6F6F2]/85 ml-2 text-[0.92em] whitespace-nowrap">
             {editorialTag}

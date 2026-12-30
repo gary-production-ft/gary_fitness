@@ -42,12 +42,12 @@ export function downloadPlanPdf(plan: ValidatedFitnessPlan): void {
   doc.setFillColor(8, 8, 8); // #0A0A0A
   doc.rect(0, 0, pageWidth, 28, 'F');
 
-  // Orange accent bar (#C6FF00)
-  doc.setFillColor(198, 255, 0);
+  // Orange accent bar (#D4D4D8)
+  doc.setFillColor(212,212,216);
   doc.rect(0, 26.5, pageWidth, 1.5, 'F');
 
   // Title
-  doc.setTextColor(198, 255, 0);
+  doc.setTextColor(212,212,216);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(16);
   doc.text('GARY FITNESS', margin, 12);
@@ -73,7 +73,7 @@ export function downloadPlanPdf(plan: ValidatedFitnessPlan): void {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
-  doc.setTextColor(198, 255, 0);
+  doc.setTextColor(212,212,216);
   doc.text('CALCULATED CLINICAL TARGETS (Mifflin-St Jeor & IFCT 2017)', margin + 4, y + 6);
 
   doc.setFont('helvetica', 'bold');
@@ -119,7 +119,7 @@ export function downloadPlanPdf(plan: ValidatedFitnessPlan): void {
       doc.rect(margin, y, pageWidth - 2 * margin, 6.5, 'F');
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.5);
-      doc.setTextColor(198, 255, 0);
+      doc.setTextColor(212,212,216);
       doc.text(day.title || `Day ${dayIdx + 1}`, margin + 2.5, y + 4.5);
 
       doc.setFont('helvetica', 'normal');
@@ -197,7 +197,7 @@ export function downloadPlanPdf(plan: ValidatedFitnessPlan): void {
       doc.rect(margin, y, pageWidth - 2 * margin, 6, 'F');
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
-      doc.setTextColor(198, 255, 0);
+      doc.setTextColor(212,212,216);
       doc.text(m.name || 'Meal', margin + 2.5, y + 4.2);
       y += 8;
 
@@ -229,7 +229,7 @@ export function downloadPlanPdf(plan: ValidatedFitnessPlan): void {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
-  doc.setTextColor(198, 255, 0);
+  doc.setTextColor(212,212,216);
   doc.text('DOUBLE PROGRESSION & WARMUP RULES', margin + 4, y + 5);
 
   doc.setFont('helvetica', 'normal');

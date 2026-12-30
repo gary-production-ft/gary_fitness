@@ -34,13 +34,13 @@ export const Membership: React.FC = () => {
               onClick={() => setWithPt((prev) => !prev)}
               className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-full border transition-all duration-300 min-h-[46px] self-start lg:self-end ${
                 withPt
-                  ? 'bg-[#C6FF00]/15 border-[#C6FF00] text-[#F6F6F2] shadow-[0_0_24px_rgba(198,255,0,0.2)]'
+                  ? 'bg-[#D4D4D8]/15 border-[#D4D4D8] text-[#F6F6F2] shadow-[0_0_24px_rgba(212,212,216,0.2)]'
                   : 'bg-[#101014] border-white/15 text-[#9898A4] hover:text-[#F6F6F2]'
               }`}
             >
               <span
                 className={`w-10 h-6 rounded-full p-1 transition-colors flex items-center ${
-                  withPt ? 'bg-[#C6FF00]' : 'bg-white/15'
+                  withPt ? 'bg-[#D4D4D8]' : 'bg-white/15'
                 }`}
               >
                 <span
@@ -87,7 +87,7 @@ export const Membership: React.FC = () => {
                         <span
                           className={`font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full ${
                             isPopular
-                              ? 'bg-[#C6FF00] text-[#060608]'
+                              ? 'bg-[#D4D4D8] text-[#060608]'
                               : 'bg-white/10 text-[#F6F6F2]'
                           }`}
                         >
@@ -103,7 +103,7 @@ export const Membership: React.FC = () => {
                     <div className="flex flex-wrap items-baseline gap-2 mb-3">
                       <span
                         className={`font-display text-4xl sm:text-5xl ${
-                          isPopular ? 'text-[#C6FF00]' : 'text-[#F6F6F2]'
+                          isPopular ? 'text-[#D4D4D8]' : 'text-[#F6F6F2]'
                         }`}
                       >
                         {plan.price}
@@ -112,7 +112,7 @@ export const Membership: React.FC = () => {
                     </div>
 
                     {withPt && (
-                      <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#C6FF00] mb-3 px-3 py-1 rounded-full bg-[#C6FF00]/10 border border-[#C6FF00]/30 inline-block">
+                      <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#D4D4D8] mb-3 px-3 py-1 rounded-full bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 inline-block">
                         {personalTrainingAddon.price}
                       </p>
                     )}
@@ -124,13 +124,13 @@ export const Membership: React.FC = () => {
                     <ul className="space-y-3 mb-8">
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5 text-xs text-[#F6F6F2]/85">
-                          <Check className="w-4 h-4 text-[#C6FF00] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#D4D4D8] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
                       {withPt && (
-                        <li className="flex items-start gap-2.5 text-xs text-[#C6FF00] font-semibold">
-                          <Check className="w-4 h-4 text-[#C6FF00] shrink-0 mt-0.5" />
+                        <li className="flex items-start gap-2.5 text-xs text-[#D4D4D8] font-semibold">
+                          <Check className="w-4 h-4 text-[#D4D4D8] shrink-0 mt-0.5" />
                           <span>1-on-1 Dedicated Coach + Custom Diet Tracking</span>
                         </li>
                       )}
@@ -141,8 +141,8 @@ export const Membership: React.FC = () => {
                     to="/register"
                     className={`group relative z-20 w-full pl-5 pr-2 py-2 rounded-full font-bold text-[11px] uppercase tracking-[0.12em] whitespace-nowrap inline-flex items-center justify-between gap-2 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] min-h-[46px] ${
                       isPopular
-                        ? 'bg-[#C6FF00] hover:bg-[#D9FF4D] text-[#060608]'
-                        : 'bg-white/[0.05] hover:bg-[#C6FF00] text-[#F6F6F2] hover:text-[#060608] border border-white/15 hover:border-[#C6FF00]'
+                        ? 'bg-[#D4D4D8] hover:bg-[#F4F4F5] text-[#060608]'
+                        : 'bg-white/[0.05] hover:bg-[#D4D4D8] text-[#F6F6F2] hover:text-[#060608] border border-white/15 hover:border-[#D4D4D8]'
                     }`}
                   >
                     <span>Select {plan.name}</span>
@@ -165,15 +165,15 @@ export const Membership: React.FC = () => {
         <div className="bezel-shell-accent">
           <div className="bezel-core p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#C6FF00]/12 border border-[#C6FF00]/40 flex items-center justify-center shrink-0">
-                <Sparkles className="w-5 h-5 text-[#C6FF00]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#D4D4D8]/12 border border-[#D4D4D8]/40 flex items-center justify-center shrink-0">
+                <Sparkles className="w-5 h-5 text-[#D4D4D8]" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-3 mb-1.5">
                   <h3 className="font-display text-2xl sm:text-3xl tracking-wide text-[#F6F6F2]">
                     {personalTrainingAddon.title}
                   </h3>
-                  <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#C6FF00] text-[#060608] font-bold">
+                  <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#D4D4D8] text-[#060608] font-bold">
                     {personalTrainingAddon.price}
                   </span>
                 </div>
@@ -185,10 +185,10 @@ export const Membership: React.FC = () => {
 
             <Link
               to="/register"
-              className="group inline-flex items-center justify-between gap-4 pl-6 pr-2 py-2 rounded-full bg-transparent border border-[#C6FF00] text-[#C6FF00] hover:bg-[#C6FF00] hover:text-[#060608] font-bold text-xs uppercase tracking-[0.14em] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] shrink-0 min-h-[46px]"
+              className="group inline-flex items-center justify-between gap-4 pl-6 pr-2 py-2 rounded-full bg-transparent border border-[#D4D4D8] text-[#D4D4D8] hover:bg-[#D4D4D8] hover:text-[#060608] font-bold text-xs uppercase tracking-[0.14em] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] shrink-0 min-h-[46px]"
             >
               <span>{personalTrainingAddon.ctaLabel}</span>
-              <span className="w-8 h-8 rounded-full bg-[#C6FF00]/15 group-hover:bg-[#060608]/12 flex items-center justify-center">
+              <span className="w-8 h-8 rounded-full bg-[#D4D4D8]/15 group-hover:bg-[#060608]/12 flex items-center justify-center">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </Link>

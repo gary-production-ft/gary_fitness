@@ -61,7 +61,7 @@ export const ChatbotWidget: React.FC = () => {
       <div className="relative flex items-center gap-2.5">
         {/* Pulsing glow ring when unread / not interacted */}
         {!hasInteracted && !isOpen && (
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#C6FF00] to-[#D4FF33] opacity-75 blur-sm animate-pulse pointer-events-none" />
+          <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#D4D4D8] to-[#E4E4E7] opacity-75 blur-sm animate-pulse pointer-events-none" />
         )}
 
         {/* Dedicated 1-Tap Live Voice Coach Button with Mic Icon & Accessible Label (D6) */}
@@ -75,7 +75,7 @@ export const ChatbotWidget: React.FC = () => {
             }}
             aria-label="Ask the Gary coach"
             title="Ask the Gary coach via Voice"
-            className="relative flex items-center justify-center w-12 h-12 rounded-full bg-[#C6FF00] hover:bg-[#D4FF33] text-black shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-black"
+            className="relative flex items-center justify-center w-12 h-12 rounded-full bg-[#D4D4D8] hover:bg-[#E4E4E7] text-black shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-black"
           >
             <Mic className="w-5 h-5 fill-current" />
           </button>
@@ -86,20 +86,20 @@ export const ChatbotWidget: React.FC = () => {
           type="button"
           onClick={toggleOpen}
           aria-label={isOpen ? 'Close GARY AI Chat' : 'Open GARY AI Chat'}
-          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#111111] hover:bg-black border border-[#C6FF00]/60 text-white shadow-2xl transition-all duration-300 transform hover:scale-105 cursor-pointer"
+          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#111111] hover:bg-black border border-[#D4D4D8]/60 text-white shadow-2xl transition-all duration-300 transform hover:scale-105 cursor-pointer"
         >
           {isOpen ? (
-            <X className="w-5 h-5 text-[#C6FF00]" />
+            <X className="w-5 h-5 text-[#D4D4D8]" />
           ) : (
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-[#C6FF00] text-black flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-[#D4D4D8] text-black flex items-center justify-center">
                 <Dumbbell className="w-3.5 h-3.5 fill-current" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="font-heading font-black text-xs tracking-wider text-white uppercase leading-none">
                   GARY AI
                 </span>
-                <span className="text-[9px] text-[#C6FF00] tracking-wide font-sans leading-none mt-0.5">
+                <span className="text-[9px] text-[#D4D4D8] tracking-wide font-sans leading-none mt-0.5">
                   Ask Coach
                 </span>
               </div>
@@ -111,11 +111,11 @@ export const ChatbotWidget: React.FC = () => {
         {!tooltipDismissed && !hasInteracted && !isOpen && (
           <div
             role="status"
-            className="absolute bottom-full right-0 mb-3 w-64 sm:w-72 p-3 rounded-xl bg-[#141414] border border-[#C6FF00]/40 shadow-2xl text-left z-50 flex items-start justify-between gap-2"
+            className="absolute bottom-full right-0 mb-3 w-64 sm:w-72 p-3 rounded-xl bg-[#141414] border border-[#D4D4D8]/40 shadow-2xl text-left z-50 flex items-start justify-between gap-2"
           >
             <div className="flex-1 pr-1">
               <p className="text-[11px] text-white/90 leading-snug">
-                ⚡ <strong className="text-[#C6FF00]">Got questions?</strong> Ask the Gary coach via live voice or text about rooftop facilities & free passes!
+                ⚡ <strong className="text-[#D4D4D8]">Got questions?</strong> Ask the Gary coach via live voice or text about rooftop facilities & free passes!
               </p>
             </div>
             <button

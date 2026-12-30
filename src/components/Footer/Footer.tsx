@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
                   href="#contact"
                   aria-label={`${social.name} ${social.handle}`}
                   title={`${social.name}: ${social.handle}`}
-                  className="px-4 h-11 rounded-full inline-flex items-center justify-center border border-white/12 bg-[#101014] font-mono-tech text-xs text-[#9898A4] hover:text-[#C6FF00] hover:border-[#C6FF00]/50 transition-colors"
+                  className="px-4 h-11 rounded-full inline-flex items-center justify-center border border-white/12 bg-[#101014] font-mono-tech text-xs text-[#9898A4] hover:text-[#D4D4D8] hover:border-[#D4D4D8]/50 transition-colors"
                 >
                   {social.label}
                 </a>
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
 
           {/* Navigation */}
           <div className="md:col-span-3">
-            <h4 className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C6FF00] mb-5">
+            <h4 className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#D4D4D8] mb-5">
               DIRECTORY
             </h4>
             <ul className="space-y-3 text-sm text-[#9898A4]">
@@ -48,13 +48,18 @@ export const Footer: React.FC = () => {
                     className="hover:text-[#F6F6F2] transition-colors inline-flex items-center gap-1 group"
                   >
                     <span>{item.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#C6FF00] transition-opacity" />
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#D4D4D8] transition-opacity" />
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/register" className="text-[#C6FF00] font-semibold hover:underline">
+                <Link to="/register" className="text-[#D4D4D8] font-semibold hover:underline">
                   Book Free Trial
+                </Link>
+              </li>
+              <li>
+                <Link to="/admin/login" className="text-[#9898A4] hover:text-[#F6F6F2] transition-colors">
+                  Admin Dashboard Login
                 </Link>
               </li>
             </ul>
@@ -62,25 +67,25 @@ export const Footer: React.FC = () => {
 
           {/* Contact & Hours */}
           <div className="md:col-span-4">
-            <h4 className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C6FF00] mb-5">
+            <h4 className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#D4D4D8] mb-5">
               CLUB DETAILS
             </h4>
             <ul className="space-y-3.5 text-sm text-[#9898A4]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#C6FF00] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#D4D4D8] shrink-0 mt-0.5" />
                 <span>{siteConfig.contact.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C6FF00] shrink-0" />
+                <Phone className="w-4 h-4 text-[#D4D4D8] shrink-0" />
                 <span>{siteConfig.contact.phone}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#C6FF00] shrink-0" />
+                <Mail className="w-4 h-4 text-[#D4D4D8] shrink-0" />
                 <span>{siteConfig.contact.email}</span>
               </li>
               <li className="pt-2 border-t border-white/[0.06] font-mono-tech text-xs text-[#F6F6F2]/80 space-y-1">
                 <p>{siteConfig.contact.timings.weekdays}</p>
-                <p className="text-[#C6FF00]">{siteConfig.contact.timings.sunday}</p>
+                <p className="text-[#D4D4D8]">{siteConfig.contact.timings.sunday}</p>
               </li>
             </ul>
           </div>

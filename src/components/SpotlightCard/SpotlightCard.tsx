@@ -47,7 +47,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
           className="pointer-events-none absolute -inset-px transition-opacity duration-500 z-10"
           style={{
             opacity: coords.active ? 1 : 0,
-            background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, rgba(198, 255, 0, 0.14), transparent 65%)`,
+            background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, rgba(212,212,216, 0.14), transparent 65%)`,
           }}
         />
         {children}

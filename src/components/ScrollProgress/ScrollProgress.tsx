@@ -11,7 +11,7 @@ export const ScrollProgress: React.FC = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] bg-[#C6FF00] z-50 origin-left pointer-events-none shadow-[0_0_10px_rgba(198,255,0,0.6)]"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#D4D4D8] z-50 origin-left pointer-events-none shadow-[0_0_10px_rgba(212,212,216,0.6)]"
       style={{ scaleX }}
     />
   );

@@ -13,7 +13,7 @@ export const BrandStatement: React.FC = () => {
   return (
     <section
       ref={ref}
-      className="py-24 md:py-32 bg-[#C6FF00] text-[#060608] relative overflow-hidden"
+      className="py-24 md:py-32 bg-[#D4D4D8] text-[#060608] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 text-center">
         <p className="font-mono-tech text-xs uppercase tracking-[0.28em] font-bold mb-4">

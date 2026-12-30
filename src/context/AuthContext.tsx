@@ -1,7 +1,23 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { apiUrl } from '../config/api';
 
-interface AdminUser {
+const ALLOWED_ADMIN_ROLES = new Set([
+  'owner',
+  'superadmin',
+  'admin',
+  'manager',
+  'receptionist',
+  'trainer',
+  'coach',
+  'staff',
+]);
+
+export function isAuthorizedAdmin(user: AdminUser | null | undefined): user is AdminUser {
+  if (!user || typeof user.role !== 'string') return false;
+  return ALLOWED_ADMIN_ROLES.has(user.role.trim().toLowerCase());
+}
+
+export interface AdminUser {
   id: string;
   name: string;
   email: string;
@@ -12,7 +28,7 @@ interface AuthContextType {
   admin: AdminUser | null;
   token: string | null;
   isLoading: boolean;
-  login: (token: string, admin: AdminUser) => void;
+  login: (token: string, admin: AdminUser) => boolean;
   logout: () => Promise<void>;
 }
 
@@ -40,14 +56,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         if (res.ok) {
           const data = await res.json();
-          setAdmin(data.admin);
+          if (isAuthorizedAdmin(data.admin)) {
+            setAdmin(data.admin);
+          } else {
+            localStorage.removeItem('gary_admin_token');
+            setToken(null);
+            setAdmin(null);
+          }
         } else {
           localStorage.removeItem('gary_admin_token');
           setToken(null);
           setAdmin(null);
         }
       } catch {
-        // Network failure, retain cached token or clear if unauthorized
+        // Network failure: keep token only if offline; admin remains null so protected routes verify before rendering
       } finally {
         setIsLoading(false);
       }
@@ -56,10 +78,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     checkAuth();
   }, []);
 
-  const login = (newToken: string, user: AdminUser) => {
+  const login = (newToken: string, user: AdminUser): boolean => {
+    if (!isAuthorizedAdmin(user)) {
+      localStorage.removeItem('gary_admin_token');
+      setToken(null);
+      setAdmin(null);
+      return false;
+    }
     localStorage.setItem('gary_admin_token', newToken);
     setToken(newToken);
     setAdmin(user);
+    return true;
   };
 
   const logout = async () => {
@@ -87,4 +116,3 @@ export const useAuth = () => {
   }
   return context;
 };
-

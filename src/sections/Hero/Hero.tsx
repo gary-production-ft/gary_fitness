@@ -45,7 +45,7 @@ export const Hero: React.FC = () => {
       {/* Atmospheric Radial Studio Glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/4 right-[8%] w-[480px] h-[480px] rounded-full bg-[#C6FF00]/[0.09] blur-[140px] pointer-events-none"
+        className="absolute top-1/4 right-[8%] w-[480px] h-[480px] rounded-full bg-[#D4D4D8]/[0.09] blur-[140px] pointer-events-none"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 md:px-10 w-full">
@@ -57,10 +57,10 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
-              className="inline-flex items-center gap-2.5 mb-6 px-4 py-1.5 rounded-full border border-[#C6FF00]/30 bg-white/[0.04] backdrop-blur-md"
+              className="inline-flex items-center gap-2.5 mb-6 px-4 py-1.5 rounded-full border border-[#D4D4D8]/30 bg-white/[0.04] backdrop-blur-md"
             >
-              <span className="w-2 h-2 rounded-full bg-[#C6FF00] shadow-[0_0_10px_#C6FF00]" />
-              <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#C6FF00]">
+              <span className="w-2 h-2 rounded-full bg-[#D4D4D8] shadow-[0_0_10px_#D4D4D8]" />
+              <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#D4D4D8]">
                 {siteConfig.hero.eyebrow}
               </span>
             </motion.div>
@@ -73,7 +73,7 @@ export const Hero: React.FC = () => {
               className="font-display text-6xl xs:text-7xl sm:text-8xl md:text-[7rem] xl:text-[8.2rem] leading-[0.87] tracking-[0.015em] uppercase text-[#F6F6F2] mb-6"
             >
               {siteConfig.hero.headlineLine1}{' '}
-              <span className="text-[#C6FF00]">{siteConfig.hero.headlineLine2}</span>
+              <span className="text-[#D4D4D8]">{siteConfig.hero.headlineLine2}</span>
               <br />
               <span className="font-editorial italic font-normal lowercase tracking-normal text-[0.82em] text-[#F6F6F2]/90 mr-3">
                 train
@@ -116,7 +116,7 @@ export const Hero: React.FC = () => {
               <div className="bezel-core grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
                 {siteConfig.hero.highlights.map((item) => (
                   <div key={item.label} className="p-4 sm:p-5">
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00] mb-1">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] mb-1">
                       {item.label}
                     </p>
                     <p className="font-display text-lg sm:text-xl tracking-wide text-[#F6F6F2]">
@@ -136,14 +136,14 @@ export const Hero: React.FC = () => {
             className="lg:col-span-5 relative"
           >
             <div className="bezel-shell-accent">
-              <div className="bezel-core relative aspect-square max-h-[470px] w-full overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(198,255,0,0.12),rgba(10,10,14,0.96)_72%)]">
+              <div className="bezel-core relative aspect-square max-h-[470px] w-full overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(212,212,216,0.12),rgba(10,10,14,0.96)_72%)]">
                 {/* Floating HUD Header */}
                 <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#060608]/80 border border-white/10 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F6F6F2]">
-                    <Sparkles className="w-3 h-3 text-[#C6FF00]" />
+                    <Sparkles className="w-3 h-3 text-[#D4D4D8]" />
                     3D CALIBRATED CORE
                   </span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00]">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8]">
                     25.0 KG // CNC
                   </span>
                 </div>
@@ -173,7 +173,7 @@ export const Hero: React.FC = () => {
                       GARY FLAGSHIP EDITION
                     </p>
                   </div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#C6FF00]">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#D4D4D8]">
                     MOVE CURSOR
                   </span>
                 </div>
@@ -184,7 +184,7 @@ export const Hero: React.FC = () => {
 
         {/* Scroll Prompt */}
         <div className="hidden md:flex items-center gap-2.5 mt-12 font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#9898A4]">
-          <ArrowDown className="w-3.5 h-3.5 text-[#C6FF00] animate-bounce" />
+          <ArrowDown className="w-3.5 h-3.5 text-[#D4D4D8] animate-bounce" />
           <span>SCROLL TO EXPLORE THE FLOOR &amp; 3D LAB</span>
         </div>
       </div>

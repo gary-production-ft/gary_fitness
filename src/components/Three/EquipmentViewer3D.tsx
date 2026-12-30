@@ -77,8 +77,8 @@ function buildEquipmentGroup(
   });
 
   const voltMat = new THREE.MeshStandardMaterial({
-    color: '#C6FF00',
-    emissive: '#8dbb00',
+    color: '#D4D4D8',
+    emissive: '#71717A',
     emissiveIntensity: 0.42,
     metalness: 0.55,
     roughness: 0.22,
@@ -347,7 +347,7 @@ export const EquipmentViewer3D: React.FC<EquipmentViewer3DProps> = ({
     const ambient = new THREE.AmbientLight('#ffffff', 0.4);
     const keyLight = new THREE.DirectionalLight('#ffffff', 2.4);
     keyLight.position.set(4, 6, 5);
-    const voltRim = new THREE.PointLight('#C6FF00', 18, 20, 1.5);
+    const voltRim = new THREE.PointLight('#D4D4D8', 18, 20, 1.5);
     voltRim.position.set(-3.5, -1.5, 3.5);
     const coolRim = new THREE.PointLight('#9CC4FF', 12, 18, 1.5);
     coolRim.position.set(3.5, 2.5, -3);
@@ -358,7 +358,7 @@ export const EquipmentViewer3D: React.FC<EquipmentViewer3DProps> = ({
     const floorRingGeo = new THREE.RingGeometry(1.7, 1.73, 72);
     floorRingGeo.rotateX(-Math.PI / 2);
     const floorRingMat = new THREE.MeshBasicMaterial({
-      color: '#C6FF00',
+      color: '#D4D4D8',
       transparent: true,
       opacity: 0.25,
       side: THREE.DoubleSide,

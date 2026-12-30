@@ -28,14 +28,14 @@ export const Faq: React.FC = () => {
                     className="w-full py-4 flex items-center justify-between gap-4 text-left group min-h-[48px]"
                   >
                     <div className="flex items-baseline gap-4">
-                      <span className="font-mono-tech text-xs text-[#C6FF00] shrink-0">
+                      <span className="font-mono-tech text-xs text-[#D4D4D8] shrink-0">
                         0{idx + 1}
                       </span>
-                      <span className="font-display text-2xl sm:text-3xl tracking-wide text-[#F6F6F2] group-hover:text-[#C6FF00] transition-colors">
+                      <span className="font-display text-2xl sm:text-3xl tracking-wide text-[#F6F6F2] group-hover:text-[#D4D4D8] transition-colors">
                         {item.question}
                       </span>
                     </div>
-                    <span className="w-9 h-9 rounded-full flex items-center justify-center border border-white/15 bg-white/[0.04] text-[#C6FF00] shrink-0">
+                    <span className="w-9 h-9 rounded-full flex items-center justify-center border border-white/15 bg-white/[0.04] text-[#D4D4D8] shrink-0">
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </span>
                   </button>

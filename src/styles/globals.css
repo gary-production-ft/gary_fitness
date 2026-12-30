@@ -6,10 +6,10 @@
   --background-secondary: #0C0C0F;
   --surface: #121216;
   --surface-elevated: #18181E;
-  --accent: #C6FF00;
-  --accent-hover: #D9FF4D;
-  --accent-muted: rgba(198, 255, 0, 0.14);
-  --accent-glow: rgba(198, 255, 0, 0.32);
+  --accent: #D4D4D8;
+  --accent-hover: #F4F4F5;
+  --accent-muted: rgba(212,212,216, 0.14);
+  --accent-glow: rgba(212,212,216, 0.32);
   --text-primary: #F6F6F2;
   --text-secondary: #9898A4;
   --border: rgba(255, 255, 255, 0.08);
@@ -104,9 +104,9 @@ h4, h5, h6 {
 .bezel-shell-accent {
   padding: 5px;
   border-radius: 2rem;
-  background: linear-gradient(145deg, rgba(198, 255, 0, 0.42), rgba(198, 255, 0, 0.08));
-  border: 1px solid rgba(198, 255, 0, 0.35);
-  box-shadow: 0 24px 70px -15px rgba(198, 255, 0, 0.16);
+  background: linear-gradient(145deg, rgba(212,212,216, 0.42), rgba(212,212,216, 0.08));
+  border: 1px solid rgba(212,212,216, 0.35);
+  box-shadow: 0 24px 70px -15px rgba(212,212,216, 0.16);
 }
 
 .bezel-core {

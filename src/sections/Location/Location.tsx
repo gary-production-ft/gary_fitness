@@ -36,11 +36,11 @@ export const Location: React.FC = () => {
             <div className="bezel-core p-7 sm:p-9 h-full flex flex-col justify-between gap-8">
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-[#C6FF00]" />
+                  <div className="w-11 h-11 rounded-2xl bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5 text-[#D4D4D8]" />
                   </div>
                   <div>
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00] mb-1">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] mb-1">
                       ADDRESS
                     </p>
                     <p className="text-sm sm:text-base text-[#F6F6F2] font-medium">
@@ -51,11 +51,11 @@ export const Location: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-[#C6FF00]" />
+                  <div className="w-11 h-11 rounded-2xl bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-[#D4D4D8]" />
                   </div>
                   <div>
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00] mb-1">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] mb-1">
                       PHONE &amp; WHATSAPP
                     </p>
                     <p className="text-sm sm:text-base text-[#F6F6F2] font-medium">
@@ -65,11 +65,11 @@ export const Location: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-[#C6FF00]" />
+                  <div className="w-11 h-11 rounded-2xl bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-[#D4D4D8]" />
                   </div>
                   <div>
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00] mb-1">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] mb-1">
                       EMAIL
                     </p>
                     <p className="text-sm sm:text-base text-[#F6F6F2] font-medium">
@@ -79,11 +79,11 @@ export const Location: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5 text-[#C6FF00]" />
+                  <div className="w-11 h-11 rounded-2xl bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 flex items-center justify-center shrink-0">
+                    <Clock className="w-5 h-5 text-[#D4D4D8]" />
                   </div>
                   <div>
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00] mb-1">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] mb-1">
                       OPERATING HOURS
                     </p>
                     <p className="text-sm text-[#F6F6F2]">{siteConfig.contact.timings.weekdays}</p>
@@ -97,7 +97,7 @@ export const Location: React.FC = () => {
                   href={siteConfig.contact.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-[#C6FF00] hover:bg-[#D9FF4D] text-[#060608] font-bold text-xs uppercase tracking-wider min-h-[46px] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-[#D4D4D8] hover:bg-[#F4F4F5] text-[#060608] font-bold text-xs uppercase tracking-wider min-h-[46px] transition-colors"
                 >
                   <span>Open Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ export const Location: React.FC = () => {
                   href={siteConfig.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full border border-white/15 hover:border-[#C6FF00] text-[#F6F6F2] hover:text-[#C6FF00] font-bold text-xs uppercase tracking-wider min-h-[46px] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full border border-white/15 hover:border-[#D4D4D8] text-[#F6F6F2] hover:text-[#D4D4D8] font-bold text-xs uppercase tracking-wider min-h-[46px] transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>
@@ -120,8 +120,8 @@ export const Location: React.FC = () => {
             <div className="bezel-core relative min-h-[360px] sm:min-h-[440px] h-full overflow-hidden">
               {(!mapLoaded || mapFailed) && (
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-[#101014]">
-                  <div className="w-12 h-12 rounded-full bg-[#C6FF00]/12 border border-[#C6FF00]/30 flex items-center justify-center mb-4">
-                    <MapPin className="w-6 h-6 text-[#C6FF00]" />
+                  <div className="w-12 h-12 rounded-full bg-[#D4D4D8]/12 border border-[#D4D4D8]/30 flex items-center justify-center mb-4">
+                    <MapPin className="w-6 h-6 text-[#D4D4D8]" />
                   </div>
                   <p className="font-display text-3xl text-[#F6F6F2] tracking-wide mb-2">
                     {siteConfig.brand.name}
@@ -133,7 +133,7 @@ export const Location: React.FC = () => {
                     href={siteConfig.contact.mapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C6FF00] text-[#060608] font-bold text-xs uppercase tracking-wider"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D4D4D8] text-[#060608] font-bold text-xs uppercase tracking-wider"
                   >
                     <span>Get Directions</span>
                     <ExternalLink className="w-4 h-4" />

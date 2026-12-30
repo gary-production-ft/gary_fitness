@@ -51,7 +51,7 @@ export const StatsCounter: React.FC = () => {
           {siteConfig.stats.map((stat) => (
             <div key={stat.id} className="bezel-shell">
               <div className="bezel-core p-6 sm:p-7 h-full flex flex-col justify-between">
-                <p className="font-display text-5xl sm:text-6xl text-[#C6FF00] leading-none mb-3">
+                <p className="font-display text-5xl sm:text-6xl text-[#D4D4D8] leading-none mb-3">
                   <CountUpNumber target={stat.value} suffix={stat.suffix} />
                 </p>
                 <div>

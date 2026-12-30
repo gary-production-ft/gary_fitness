@@ -59,7 +59,7 @@ export const Preloader: React.FC = () => {
                 className="font-display text-5xl sm:text-7xl md:text-8xl tracking-[0.08em] text-[#F6F6F2]"
               >
                 {siteConfig.brand.shortName}{' '}
-                <span className="text-[#C6FF00]">{siteConfig.brand.accentWord}</span>
+                <span className="text-[#D4D4D8]">{siteConfig.brand.accentWord}</span>
               </motion.p>
             </div>
 
@@ -77,7 +77,7 @@ export const Preloader: React.FC = () => {
                 initial={{ x: '-100%' }}
                 animate={{ x: '100%' }}
                 transition={{ repeat: Infinity, duration: 0.75, ease: 'easeInOut' }}
-                className="w-full h-full bg-[#C6FF00]"
+                className="w-full h-full bg-[#D4D4D8]"
               />
             </div>
           </div>

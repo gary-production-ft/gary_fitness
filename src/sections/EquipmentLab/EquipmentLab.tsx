@@ -26,7 +26,7 @@ const LAB_ASSETS: LabAsset[] = [
     name: 'CALIBRATED 25KG PLATE',
     subtitle: 'CNC-Machined Competition Steel',
     description:
-      'Precision-calibrated to ±10g tolerance with a recessed brushed steel collar and volt-anodized perimeter lock ring for zero barbell wobble.',
+      'Precision-calibrated to ±10g tolerance with a recessed brushed steel collar and platinum-anodized perimeter lock ring for zero barbell wobble.',
     specs: [
       { label: 'TOLERANCE', value: '± 10 GRAMS' },
       { label: 'COLLAR BORE', value: '50.4 MM' },
@@ -90,7 +90,7 @@ export const EquipmentLab: React.FC = () => {
       {/* Subtle Radial Studio Ambient Glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[520px] rounded-full bg-[#C6FF00]/[0.05] blur-[150px] pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[520px] rounded-full bg-[#D4D4D8]/[0.05] blur-[150px] pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 relative z-10">
@@ -112,16 +112,16 @@ export const EquipmentLab: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Interactive 3D Viewport */}
           <div className="lg:col-span-7 bezel-shell">
-            <div className="bezel-core relative min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] flex flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(198,255,0,0.08),rgba(12,12,15,0.96)_72%)]">
+            <div className="bezel-core relative min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] flex flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(212,212,216,0.08),rgba(12,12,15,0.96)_72%)]">
               {/* Top HUD */}
               <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6 pointer-events-none">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#060608]/80 border border-white/10">
-                  <Move3d className="w-3.5 h-3.5 text-[#C6FF00]" />
+                  <Move3d className="w-3.5 h-3.5 text-[#D4D4D8]" />
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F6F6F2]">
                     DRAG TO ORBIT 360°
                   </span>
                 </div>
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C6FF00] px-3 py-1.5 rounded-full bg-[#C6FF00]/10 border border-[#C6FF00]/30">
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] px-3 py-1.5 rounded-full bg-[#D4D4D8]/10 border border-[#D4D4D8]/30">
                   SPEC // {activeAsset.code}
                 </span>
               </div>
@@ -155,7 +155,7 @@ export const EquipmentLab: React.FC = () => {
                     aria-pressed={autoRotate}
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono-tech text-[10px] uppercase tracking-wider border transition-colors min-h-[38px] ${
                       autoRotate
-                        ? 'bg-[#C6FF00] text-[#060608] border-[#C6FF00] font-bold'
+                        ? 'bg-[#D4D4D8] text-[#060608] border-[#D4D4D8] font-bold'
                         : 'bg-[#060608]/85 text-[#F6F6F2] border-white/15 hover:border-white/35'
                     }`}
                   >
@@ -168,17 +168,17 @@ export const EquipmentLab: React.FC = () => {
                     onClick={() =>
                       setLightingPreset((p) => (p === 'studio' ? 'volt' : 'studio'))
                     }
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono-tech text-[10px] uppercase tracking-wider bg-[#060608]/85 text-[#F6F6F2] border border-white/15 hover:border-[#C6FF00]/60 transition-colors min-h-[38px]"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono-tech text-[10px] uppercase tracking-wider bg-[#060608]/85 text-[#F6F6F2] border border-white/15 hover:border-[#D4D4D8]/60 transition-colors min-h-[38px]"
                   >
                     {lightingPreset === 'studio' ? (
                       <>
-                        <Sun className="w-3.5 h-3.5 text-[#C6FF00]" />
+                        <Sun className="w-3.5 h-3.5 text-[#D4D4D8]" />
                         <span>Studio Chrome</span>
                       </>
                     ) : (
                       <>
-                        <Zap className="w-3.5 h-3.5 text-[#C6FF00]" />
-                        <span>Volt Rim</span>
+                        <Zap className="w-3.5 h-3.5 text-[#D4D4D8]" />
+                        <span>Platinum Rim</span>
                       </>
                     )}
                   </button>
@@ -187,7 +187,7 @@ export const EquipmentLab: React.FC = () => {
                     type="button"
                     onClick={() => setResetSignal((n) => n + 1)}
                     aria-label="Reset 3D camera angle"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#060608]/85 text-[#9898A4] hover:text-[#C6FF00] border border-white/15 hover:border-[#C6FF00]/60 transition-colors"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#060608]/85 text-[#9898A4] hover:text-[#D4D4D8] border border-white/15 hover:border-[#D4D4D8]/60 transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -215,13 +215,13 @@ export const EquipmentLab: React.FC = () => {
                     onClick={() => setSelectedId(asset.id)}
                     className={`text-left p-4 rounded-2xl border transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] min-h-[72px] ${
                       isActive
-                        ? 'bg-[#C6FF00] text-[#060608] border-[#C6FF00] shadow-[0_12px_32px_-10px_rgba(198,255,0,0.45)]'
+                        ? 'bg-[#D4D4D8] text-[#060608] border-[#D4D4D8] shadow-[0_12px_32px_-10px_rgba(212,212,216,0.45)]'
                         : 'bg-[#101014] text-[#F6F6F2] border-white/[0.08] hover:border-white/25'
                     }`}
                   >
                     <span
                       className={`font-mono-tech text-[10px] uppercase tracking-[0.2em] block mb-1 ${
-                        isActive ? 'text-[#060608]/75 font-bold' : 'text-[#C6FF00]'
+                        isActive ? 'text-[#060608]/75 font-bold' : 'text-[#D4D4D8]'
                       }`}
                     >
                       MODEL {asset.code}
@@ -244,7 +244,7 @@ export const EquipmentLab: React.FC = () => {
             >
               <div className="bezel-core p-6 sm:p-7 h-full flex flex-col justify-between gap-6">
                 <div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#C6FF00] block mb-2">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#D4D4D8] block mb-2">
                     {activeAsset.subtitle}
                   </span>
                   <h3 className="font-display text-3xl sm:text-4xl text-[#F6F6F2] tracking-wide mb-3">

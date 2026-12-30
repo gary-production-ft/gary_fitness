@@ -18,13 +18,13 @@ export const Amenities: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF00]" />
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#C6FF00]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4D4D8]" />
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#D4D4D8]">
                 CLUB INFRASTRUCTURE
               </span>
             </div>
             <h2 className="font-display text-4xl sm:text-6xl text-[#F6F6F2] tracking-wide leading-none">
-              BUILT FOR <span className="text-[#C6FF00]">ZERO FRICTION</span>{' '}
+              BUILT FOR <span className="text-[#D4D4D8]">ZERO FRICTION</span>{' '}
               <span className="font-editorial italic lowercase font-normal text-[#F6F6F2]/85">daily.</span>
             </h2>
           </div>
@@ -45,10 +45,10 @@ export const Amenities: React.FC = () => {
               >
                 <div className="bezel-core p-6 sm:p-8 h-full hover:bg-[#15151b] transition-colors duration-300 group flex flex-col justify-between">
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-[#C6FF00]/35 bg-[#C6FF00]/10 text-[#C6FF00]">
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-[#D4D4D8]/35 bg-[#D4D4D8]/10 text-[#D4D4D8]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#9898A4] group-hover:text-[#C6FF00] transition-colors">
+                    <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#9898A4] group-hover:text-[#D4D4D8] transition-colors">
                       {fac.number}
                     </span>
                   </div>

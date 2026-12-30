@@ -72,14 +72,14 @@ export class ErrorBoundary extends Component<Props, State> {
             role="alert"
             className="w-full h-full min-h-[240px] flex flex-col items-center justify-center p-6 text-center bg-[#0C0C0F] text-[#F6F6F2]"
           >
-            <AlertTriangle className="w-6 h-6 text-[#C6FF00] mb-2" />
+            <AlertTriangle className="w-6 h-6 text-[#D4D4D8] mb-2" />
             <p className="font-mono-tech text-xs uppercase tracking-widest text-[#9898A4] mb-3">
               {this.props.fallbackTitle || '3D PREVIEW UNAVAILABLE'}
             </p>
             <button
               type="button"
               onClick={this.handleRetry}
-              className="px-4 py-2 rounded-full bg-[#C6FF00]/15 border border-[#C6FF00]/40 text-[#C6FF00] font-mono-tech text-[10px] uppercase tracking-wider"
+              className="px-4 py-2 rounded-full bg-[#D4D4D8]/15 border border-[#D4D4D8]/40 text-[#D4D4D8] font-mono-tech text-[10px] uppercase tracking-wider"
             >
               Reload Stage
             </button>
@@ -95,7 +95,7 @@ export class ErrorBoundary extends Component<Props, State> {
         >
           <div className="max-w-md w-full bezel-shell">
             <div className="bezel-core p-6 sm:p-8 text-center relative overflow-hidden">
-              <div className="w-12 h-12 rounded-full bg-[#C6FF00]/10 border border-[#C6FF00]/30 flex items-center justify-center mx-auto mb-4 text-[#C6FF00]">
+              <div className="w-12 h-12 rounded-full bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 flex items-center justify-center mx-auto mb-4 text-[#D4D4D8]">
                 <AlertTriangle className="w-6 h-6" />
               </div>
 
@@ -112,7 +112,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 <button
                   type="button"
                   onClick={this.handleRetry}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C6FF00] hover:bg-[#D9FF4D] text-[#060608] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#D4D4D8] hover:bg-[#F4F4F5] text-[#060608] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Retry</span>

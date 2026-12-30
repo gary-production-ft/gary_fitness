@@ -30,7 +30,7 @@ export const Testimonials: React.FC = () => {
               type="button"
               onClick={prev}
               aria-label="Previous testimonial"
-              className="w-12 h-12 rounded-full flex items-center justify-center border border-white/15 bg-[#101014] hover:border-[#C6FF00] hover:text-[#C6FF00] transition-colors"
+              className="w-12 h-12 rounded-full flex items-center justify-center border border-white/15 bg-[#101014] hover:border-[#D4D4D8] hover:text-[#D4D4D8] transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -38,7 +38,7 @@ export const Testimonials: React.FC = () => {
               type="button"
               onClick={next}
               aria-label="Next testimonial"
-              className="w-12 h-12 rounded-full flex items-center justify-center border border-white/15 bg-[#101014] hover:border-[#C6FF00] hover:text-[#C6FF00] transition-colors"
+              className="w-12 h-12 rounded-full flex items-center justify-center border border-white/15 bg-[#101014] hover:border-[#D4D4D8] hover:text-[#D4D4D8] transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -48,7 +48,7 @@ export const Testimonials: React.FC = () => {
         {/* Double-Bezel Active Slider Card */}
         <div className="bezel-shell">
           <div className="bezel-core p-7 sm:p-10 md:p-14 relative overflow-hidden">
-            <Quote className="w-10 h-10 text-[#C6FF00]/45 mb-6" aria-hidden="true" />
+            <Quote className="w-10 h-10 text-[#D4D4D8]/45 mb-6" aria-hidden="true" />
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -73,7 +73,7 @@ export const Testimonials: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="font-mono-tech text-xs px-3.5 py-1.5 rounded-full bg-[#C6FF00]/12 border border-[#C6FF00]/40 text-[#C6FF00]">
+                    <span className="font-mono-tech text-xs px-3.5 py-1.5 rounded-full bg-[#D4D4D8]/12 border border-[#D4D4D8]/40 text-[#D4D4D8]">
                       {current.result}
                     </span>
                     <span className="font-mono-tech text-xs text-[#9898A4]">
@@ -95,7 +95,7 @@ export const Testimonials: React.FC = () => {
               onClick={() => setActiveIndex(idx)}
               aria-label={`View testimonial ${idx + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                idx === activeIndex ? 'w-10 bg-[#C6FF00]' : 'w-4 bg-white/15 hover:bg-white/35'
+                idx === activeIndex ? 'w-10 bg-[#D4D4D8]' : 'w-4 bg-white/15 hover:bg-white/35'
               }`}
             />
           ))}

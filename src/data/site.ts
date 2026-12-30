@@ -843,7 +843,7 @@ export const siteConfig = {
     description:
       'GARY FITNESS — Premium strength training, CrossFit & functional conditioning, personal training, and precision nutrition in [CITY]. Book your free trial session today.',
     themeColor: '#0A0A0A',
-    accentColor: '#C6FF00',
+    accentColor: '#D4D4D8',
     ogImage: '/og-image.svg',
     url: 'https://garyfitness.com',
   },

@@ -42,9 +42,9 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
       // Auto-start greeting or prompt user
       setCoachResponse(
         language === 'hi'
-          ? 'नमस्ते! मैं रोअर एआई कोच हूँ। आप रूफटॉप जिम, फ्री सेशन या वर्कआउट के बारे में कुछ भी पूछ सकते हैं।'
+          ? 'à¤¨à¤®à¤¸à¥à¤¤à¥‡! à¤®à¥ˆà¤‚ à¤°à¥‹à¤…à¤° à¤à¤†à¤ˆ à¤•à¥‹à¤š à¤¹à¥‚à¤à¥¤ à¤†à¤ª à¤°à¥‚à¤«à¤Ÿà¥‰à¤ª à¤œà¤¿à¤®, à¤«à¥à¤°à¥€ à¤¸à¥‡à¤¶à¤¨ à¤¯à¤¾ à¤µà¤°à¥à¤•à¤†à¤‰à¤Ÿ à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤•à¥à¤› à¤­à¥€ à¤ªà¥‚à¤› à¤¸à¤•à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤'
           : language === 'mr'
-          ? 'नमस्कार! मी रोअर एआय कोच आहे. तुम्ही रूफटॉप जिम, फ्री सेशन किंवा वर्कआउट बद्दल काहीही विचारू शकता.'
+          ? 'à¤¨à¤®à¤¸à¥à¤•à¤¾à¤°! à¤®à¥€ à¤°à¥‹à¤…à¤° à¤à¤†à¤¯ à¤•à¥‹à¤š à¤†à¤¹à¥‡. à¤¤à¥à¤®à¥à¤¹à¥€ à¤°à¥‚à¤«à¤Ÿà¥‰à¤ª à¤œà¤¿à¤®, à¤«à¥à¤°à¥€ à¤¸à¥‡à¤¶à¤¨ à¤•à¤¿à¤‚à¤µà¤¾ à¤µà¤°à¥à¤•à¤†à¤‰à¤Ÿ à¤¬à¤¦à¥à¤¦à¤² à¤•à¤¾à¤¹à¥€à¤¹à¥€ à¤µà¤¿à¤šà¤¾à¤°à¥‚ à¤¶à¤•à¤¤à¤¾.'
           : "I am your GARY Voice Coach. Ask me anything about our rooftop facility, workouts, or your free session pass."
       );
     }
@@ -158,14 +158,14 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl font-sans text-white">
-      <div className="relative w-full max-w-lg bg-[#0F0F0F] border border-[#C6FF00]/30 rounded-3xl p-8 shadow-2xl flex flex-col items-center text-center overflow-hidden">
+      <div className="relative w-full max-w-lg bg-[#0F0F0F] border border-[#D4D4D8]/30 rounded-3xl p-8 shadow-2xl flex flex-col items-center text-center overflow-hidden">
         {/* Background ambient lighting */}
         <div
           className={`absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-[100px] pointer-events-none transition-all duration-700 ${
             state === 'listening'
-              ? 'bg-[#C6FF00]/30 scale-125'
+              ? 'bg-[#D4D4D8]/30 scale-125'
               : state === 'speaking'
-              ? 'bg-[#D4FF33]/25 scale-110'
+              ? 'bg-[#E4E4E7]/25 scale-110'
               : 'bg-white/5 scale-100'
           }`}
         />
@@ -173,14 +173,14 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
         {/* Close Button & Header Bar */}
         <div className="w-full flex items-center justify-between pb-6 border-b border-white/10 relative z-10">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-[#C6FF00] text-black flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[#D4D4D8] text-black flex items-center justify-center">
               <Dumbbell className="w-4 h-4 fill-current" />
             </div>
             <div className="text-left">
               <span className="font-heading font-black text-sm tracking-widest text-white uppercase block">
                 GARY VOICE COACH
               </span>
-              <span className="text-[10px] font-mono text-[#C6FF00] tracking-wider uppercase block">
+              <span className="text-[10px] font-mono text-[#D4D4D8] tracking-wider uppercase block">
                 Hands-Free Audio Arena
               </span>
             </div>
@@ -195,7 +195,7 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
                   type="button"
                   onClick={() => onLanguageChange(l)}
                   className={`px-2 py-0.5 rounded uppercase font-bold cursor-pointer transition-colors ${
-                    language === l ? 'bg-[#C6FF00] text-black' : 'text-white/60 hover:text-white'
+                    language === l ? 'bg-[#D4D4D8] text-black' : 'text-white/60 hover:text-white'
                   }`}
                 >
                   {l}
@@ -227,13 +227,13 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
           {/* Concentric sound rings */}
           {state === 'listening' && (
             <>
-              <div className="absolute w-44 h-44 rounded-full border-2 border-[#C6FF00]/30 animate-ping pointer-events-none" />
-              <div className="absolute w-36 h-36 rounded-full border border-[#C6FF00]/50 animate-pulse pointer-events-none" />
+              <div className="absolute w-44 h-44 rounded-full border-2 border-[#D4D4D8]/30 animate-ping pointer-events-none" />
+              <div className="absolute w-36 h-36 rounded-full border border-[#D4D4D8]/50 animate-pulse pointer-events-none" />
             </>
           )}
 
           {state === 'speaking' && (
-            <div className="absolute w-40 h-40 rounded-full bg-gradient-to-tr from-[#C6FF00]/20 to-[#D4FF33]/20 animate-pulse pointer-events-none" />
+            <div className="absolute w-40 h-40 rounded-full bg-gradient-to-tr from-[#D4D4D8]/20 to-[#E4E4E7]/20 animate-pulse pointer-events-none" />
           )}
 
           <button
@@ -241,12 +241,12 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
             onClick={state === 'listening' ? handleStopListening : handleStartListening}
             className={`w-28 h-28 rounded-full flex flex-col items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer ${
               state === 'listening'
-                ? 'bg-[#C6FF00] text-black scale-110 shadow-[#C6FF00]/40'
+                ? 'bg-[#D4D4D8] text-black scale-110 shadow-[#D4D4D8]/40'
                 : state === 'thinking'
-                ? 'bg-[#1e1e1e] border-2 border-[#C6FF00] text-[#C6FF00] animate-spin'
+                ? 'bg-[#1e1e1e] border-2 border-[#D4D4D8] text-[#D4D4D8] animate-spin'
                 : state === 'speaking'
-                ? 'bg-[#C6FF00] text-black shadow-[#C6FF00]/30'
-                : 'bg-[#181818] border-2 border-white/15 text-white/80 hover:border-[#C6FF00] hover:text-[#C6FF00] hover:scale-105'
+                ? 'bg-[#D4D4D8] text-black shadow-[#D4D4D8]/30'
+                : 'bg-[#181818] border-2 border-white/15 text-white/80 hover:border-[#D4D4D8] hover:text-[#D4D4D8] hover:scale-105'
             }`}
           >
             {state === 'listening' ? (
@@ -267,7 +267,7 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
             {[40, 75, 55, 90, 60, 85, 45, 95, 65, 50].map((h, i) => (
               <span
                 key={i}
-                className="w-1 bg-[#C6FF00] rounded-full animate-pulse"
+                className="w-1 bg-[#D4D4D8] rounded-full animate-pulse"
                 style={{
                   height: `${h}%`,
                   animationDuration: `${0.4 + (i % 4) * 0.15}s`,
@@ -279,7 +279,7 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
 
         {/* Status Text Indicator */}
         <div className="relative z-10 mb-4">
-          <span className="text-xs uppercase font-mono tracking-widest text-[#C6FF00]">
+          <span className="text-xs uppercase font-mono tracking-widest text-[#D4D4D8]">
             {state === 'idle' && 'Tap Orb to Speak'}
             {state === 'listening' && 'Listening... Speak your question now'}
             {state === 'thinking' && 'Google Gemini is processing...'}
@@ -291,7 +291,7 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
         <div className="w-full bg-[#141414] border border-white/10 rounded-2xl p-4 text-left relative z-10 space-y-3 max-h-48 overflow-y-auto">
           {userTranscript && (
             <div className="text-xs text-white/90">
-              <span className="text-[10px] font-mono text-[#C6FF00] uppercase block mb-0.5">
+              <span className="text-[10px] font-mono text-[#D4D4D8] uppercase block mb-0.5">
                 You Asked:
               </span>
               <p className="font-medium italic">"{userTranscript}"</p>
@@ -321,7 +321,7 @@ export const VoiceCoachModal: React.FC<VoiceCoachModalProps> = ({
           ) : (
             <button
               onClick={handleStartListening}
-              className="px-6 py-2.5 rounded-full bg-[#C6FF00] hover:bg-[#D4FF33] text-black font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-[#C6FF00]/20"
+              className="px-6 py-2.5 rounded-full bg-[#D4D4D8] hover:bg-[#E4E4E7] text-black font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-[#D4D4D8]/20"
             >
               <Mic className="w-4 h-4" />
               <span>{userTranscript ? 'Ask Another Question' : 'Start Voice Conversation'}</span>
