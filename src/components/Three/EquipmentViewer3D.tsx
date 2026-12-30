@@ -399,14 +399,14 @@ export const EquipmentViewer3D: React.FC<EquipmentViewer3DProps> = ({
     );
     io.observe(container);
 
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
     let rafId = 0;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       if (!isVisible || document.hidden) return;
 
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - startTime) * 0.001;
       if (activeGroupRef.current && !prefersReducedMotion) {
         if (autoRotateRef.current) {
           activeGroupRef.current.rotation.y += 0.0055;

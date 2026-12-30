@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Sparkles } from 'lucide-react';
 import { siteConfig } from '../../data/site';
 import { AnimatedButton } from '../../components/AnimatedButton/AnimatedButton';
+import { ErrorBoundary } from '../../components/ErrorBoundary/ErrorBoundary';
 
 const Hero3DStage = lazy(() =>
   import('../../components/Three/Hero3DStage').then((m) => ({ default: m.Hero3DStage }))
@@ -149,15 +150,17 @@ export const Hero: React.FC = () => {
 
                 {/* Live Three.js WebGL Stage */}
                 <div className="w-full h-full">
-                  <Suspense
-                    fallback={
-                      <div className="w-full h-full flex items-center justify-center font-mono-tech text-xs text-[#9898A4] uppercase tracking-widest">
-                        Loading 3D Core...
-                      </div>
-                    }
-                  >
-                    <Hero3DStage />
-                  </Suspense>
+                  <ErrorBoundary compact fallbackTitle="3D CALIBRATED CORE">
+                    <Suspense
+                      fallback={
+                        <div className="w-full h-full flex items-center justify-center font-mono-tech text-xs text-[#9898A4] uppercase tracking-widest">
+                          Loading 3D Core...
+                        </div>
+                      }
+                    >
+                      <Hero3DStage />
+                    </Suspense>
+                  </ErrorBoundary>
                 </div>
 
                 {/* Floating Bottom Telemetry */}

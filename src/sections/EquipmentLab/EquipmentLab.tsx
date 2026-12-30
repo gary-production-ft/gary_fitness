@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { RotateCw, RotateCcw, Sun, Zap, Move3d } from 'lucide-react';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
 import { AnimatedButton } from '../../components/AnimatedButton/AnimatedButton';
+import { ErrorBoundary } from '../../components/ErrorBoundary/ErrorBoundary';
 import type { EquipmentModelId, LightingPreset } from '../../components/Three/EquipmentViewer3D';
 
 const EquipmentViewer3D = lazy(() =>
@@ -127,20 +128,22 @@ export const EquipmentLab: React.FC = () => {
 
               {/* 3D Canvas Stage */}
               <div className="absolute inset-0 z-10">
-                <Suspense
-                  fallback={
-                    <div className="w-full h-full flex items-center justify-center font-mono-tech text-xs text-[#9898A4] uppercase tracking-widest">
-                      Initializing 3D Studio...
-                    </div>
-                  }
-                >
-                  <EquipmentViewer3D
-                    modelId={selectedId}
-                    autoRotate={autoRotate}
-                    lightingPreset={lightingPreset}
-                    resetSignal={resetSignal}
-                  />
-                </Suspense>
+                <ErrorBoundary compact fallbackTitle="3D STUDIO PREVIEW">
+                  <Suspense
+                    fallback={
+                      <div className="w-full h-full flex items-center justify-center font-mono-tech text-xs text-[#9898A4] uppercase tracking-widest">
+                        Initializing 3D Studio...
+                      </div>
+                    }
+                  >
+                    <EquipmentViewer3D
+                      modelId={selectedId}
+                      autoRotate={autoRotate}
+                      lightingPreset={lightingPreset}
+                      resetSignal={resetSignal}
+                    />
+                  </Suspense>
+                </ErrorBoundary>
               </div>
 
               {/* Bottom Studio Controls */}

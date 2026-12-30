@@ -285,7 +285,7 @@ export const Hero3DStage: React.FC<Hero3DStageProps> = ({ className = '' }) => {
     io.observe(container);
 
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const renderStatic = () => {
       renderer.render(scene, camera);
@@ -295,7 +295,7 @@ export const Hero3DStage: React.FC<Hero3DStageProps> = ({ className = '' }) => {
       rafId = requestAnimationFrame(animate);
       if (!isVisible || document.hidden) return;
 
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - startTime) * 0.001;
       pointer.x += (pointer.targetX - pointer.x) * 0.06;
       pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
