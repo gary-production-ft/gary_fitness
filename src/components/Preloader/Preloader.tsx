@@ -46,17 +46,17 @@ export const Preloader: React.FC = () => {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.25, ease: 'easeOut' },
+            transition: { duration: 0.28, ease: 'easeOut' },
           }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0A0A0A] pointer-events-none select-none"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#060608] pointer-events-none select-none"
         >
           <div className="relative flex flex-col items-center px-4 text-center">
             <div className="overflow-hidden mb-3">
               <motion.p
                 initial={{ y: 36, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-5xl sm:text-7xl md:text-8xl tracking-[0.06em] text-[#F5F5F0]"
+                transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+                className="font-display text-5xl sm:text-7xl md:text-8xl tracking-[0.08em] text-[#F6F6F2]"
               >
                 {siteConfig.brand.shortName}{' '}
                 <span className="text-[#C6FF00]">{siteConfig.brand.accentWord}</span>
@@ -67,12 +67,12 @@ export const Preloader: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.75 }}
               transition={{ delay: 0.08, duration: 0.25 }}
-              className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#9A9AA0] mb-6"
+              className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#9898A4] mb-6"
             >
               {siteConfig.brand.tagline}
             </motion.p>
 
-            <div className="w-44 h-[2px] bg-white/10 overflow-hidden relative">
+            <div className="w-48 h-[2px] rounded-full bg-white/10 overflow-hidden relative">
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: '100%' }}

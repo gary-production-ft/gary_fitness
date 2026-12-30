@@ -44,10 +44,7 @@ export const ChatbotWidget: React.FC = () => {
 
   return (
     <div
-      className="fixed right-4 sm:right-8 z-40 transition-all"
-      style={{
-        bottom: 'max(1.25rem, env(safe-area-inset-bottom, 1.25rem))',
-      }}
+      className="fixed bottom-20 md:bottom-6 right-4 sm:right-8 z-40 transition-all"
     >
       {/* Chat Window */}
       <ChatbotWindow isOpen={isOpen} onClose={() => setIsOpen(false)} />

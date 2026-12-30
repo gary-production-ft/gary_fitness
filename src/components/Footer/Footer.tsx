@@ -6,14 +6,14 @@ import { GaryLogo } from '../BrandMark/GaryLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#0A0A0A] border-t border-white/[0.08] pt-20 pb-10 relative overflow-hidden">
+    <footer className="bg-[#060608] border-t border-white/[0.08] pt-20 pb-10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10">
         {/* Top Columns */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/[0.08]">
           {/* Brand */}
           <div className="md:col-span-5">
             <GaryLogo className="mb-5" />
-            <p className="text-[#9A9AA0] text-sm leading-relaxed max-w-sm mb-6">
+            <p className="text-[#9898A4] text-sm leading-relaxed max-w-sm mb-6">
               {siteConfig.footer.blurb}
             </p>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
                   href="#contact"
                   aria-label={`${social.name} ${social.handle}`}
                   title={`${social.name}: ${social.handle}`}
-                  className="px-3.5 h-11 inline-flex items-center justify-center border border-white/10 bg-[#151518] font-mono-tech text-xs text-[#9A9AA0] hover:text-[#C6FF00] hover:border-[#C6FF00]/50 transition-colors"
+                  className="px-4 h-11 rounded-full inline-flex items-center justify-center border border-white/12 bg-[#101014] font-mono-tech text-xs text-[#9898A4] hover:text-[#C6FF00] hover:border-[#C6FF00]/50 transition-colors"
                 >
                   {social.label}
                 </a>
@@ -40,12 +40,12 @@ export const Footer: React.FC = () => {
             <h4 className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C6FF00] mb-5">
               DIRECTORY
             </h4>
-            <ul className="space-y-3 text-sm text-[#9A9AA0]">
+            <ul className="space-y-3 text-sm text-[#9898A4]">
               {siteConfig.nav.links.map((item) => (
                 <li key={item.label}>
                   <Link
                     to={item.path}
-                    className="hover:text-[#F5F5F0] transition-colors inline-flex items-center gap-1 group"
+                    className="hover:text-[#F6F6F2] transition-colors inline-flex items-center gap-1 group"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#C6FF00] transition-opacity" />
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
             <h4 className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C6FF00] mb-5">
               CLUB DETAILS
             </h4>
-            <ul className="space-y-3.5 text-sm text-[#9A9AA0]">
+            <ul className="space-y-3.5 text-sm text-[#9898A4]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C6FF00] shrink-0 mt-0.5" />
                 <span>{siteConfig.contact.address}</span>
@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
                 <Mail className="w-4 h-4 text-[#C6FF00] shrink-0" />
                 <span>{siteConfig.contact.email}</span>
               </li>
-              <li className="pt-2 border-t border-white/[0.06] font-mono-tech text-xs text-[#F5F5F0]/80 space-y-1">
+              <li className="pt-2 border-t border-white/[0.06] font-mono-tech text-xs text-[#F6F6F2]/80 space-y-1">
                 <p>{siteConfig.contact.timings.weekdays}</p>
                 <p className="text-[#C6FF00]">{siteConfig.contact.timings.sunday}</p>
               </li>
@@ -90,14 +90,14 @@ export const Footer: React.FC = () => {
         <div className="py-10 overflow-hidden select-none">
           <p
             aria-hidden="true"
-            className="font-display text-[17vw] sm:text-[15vw] lg:text-[13rem] leading-[0.82] tracking-[0.02em] text-center text-[#F5F5F0]/[0.06] whitespace-nowrap"
+            className="font-display text-[17vw] sm:text-[15vw] lg:text-[13rem] leading-[0.82] tracking-[0.02em] text-center text-[#F6F6F2]/[0.05] whitespace-nowrap"
           >
             {siteConfig.footer.wordmark}
           </p>
         </div>
 
         {/* Bottom Copyright */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/[0.06] font-mono-tech text-[11px] text-[#9A9AA0]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/[0.06] font-mono-tech text-[11px] text-[#9898A4]">
           <p>{siteConfig.footer.copyright}</p>
           <p>{siteConfig.brand.tagline}</p>
         </div>

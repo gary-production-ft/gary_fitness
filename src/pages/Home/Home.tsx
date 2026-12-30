@@ -3,6 +3,7 @@ import { Hero } from '../../sections/Hero/Hero';
 import { MarqueeTicker } from '../../components/MarqueeTicker/MarqueeTicker';
 import { About } from '../../sections/About/About';
 import { StatsCounter } from '../../sections/StatsCounter/StatsCounter';
+import { EquipmentLab } from '../../sections/EquipmentLab/EquipmentLab';
 import { Training } from '../../sections/Training/Training';
 import { Trainers } from '../../sections/Trainers/Trainers';
 import { Amenities } from '../../sections/Amenities/Amenities';
@@ -22,6 +23,7 @@ export const Home: React.FC = () => {
       <MarqueeTicker />
       <About />
       <StatsCounter />
+      <EquipmentLab />
       <Training />
       <Trainers />
       <Amenities />

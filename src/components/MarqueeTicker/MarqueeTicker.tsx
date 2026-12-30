@@ -7,15 +7,15 @@ export const MarqueeTicker: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="relative w-full overflow-hidden bg-[#C6FF00] text-[#0A0A0A] border-y border-[#0A0A0A]/20 py-3 select-none"
+      className="relative w-full overflow-hidden bg-[#C6FF00] text-[#060608] border-y border-[#060608]/15 py-3.5 select-none shadow-[0_0_40px_rgba(198,255,0,0.18)]"
     >
-      <div className="animate-gary-marquee flex items-center gap-8 whitespace-nowrap">
+      <div className="animate-gary-marquee flex items-center gap-10 whitespace-nowrap">
         {[...items, ...items].map((item, idx) => (
-          <div key={`${item}-${idx}`} className="flex items-center gap-8">
-            <span className="font-display text-xl sm:text-2xl tracking-[0.08em] uppercase">
+          <div key={`${item}-${idx}`} className="flex items-center gap-10">
+            <span className="font-display text-xl sm:text-2xl tracking-[0.1em] uppercase">
               {item}
             </span>
-            <span className="w-2 h-2 bg-[#0A0A0A] rotate-45 inline-block shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#060608] inline-block shrink-0" />
           </div>
         ))}
       </div>

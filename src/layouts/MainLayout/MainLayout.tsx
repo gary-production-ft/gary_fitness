@@ -20,7 +20,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   useSmoothScroll();
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F0] flex flex-col relative selection:bg-[#C6FF00] selection:text-[#0A0A0A]">
+    <div className="min-h-screen bg-[#060608] text-[#F6F6F2] flex flex-col relative selection:bg-[#C6FF00] selection:text-[#060608]">
       {/* Subtle Architectural Film Grain */}
       <div className="fixed inset-0 z-[60] gary-grain pointer-events-none" aria-hidden="true" />
       <Preloader />

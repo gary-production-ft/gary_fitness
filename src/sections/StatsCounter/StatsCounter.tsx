@@ -44,20 +44,22 @@ export const StatsCounter: React.FC = () => {
   return (
     <section
       aria-label="Gym Performance Statistics"
-      className="bg-[#111113] border-y border-white/[0.08] py-14 md:py-16"
+      className="bg-[#0C0C0F] border-y border-white/[0.08] py-14 md:py-20"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.08] border border-white/[0.08]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {siteConfig.stats.map((stat) => (
-            <div key={stat.id} className="bg-[#111113] p-6 sm:p-8 flex flex-col justify-between">
-              <p className="font-display text-4xl sm:text-5xl md:text-6xl text-[#C6FF00] leading-none mb-2">
-                <CountUpNumber target={stat.value} suffix={stat.suffix} />
-              </p>
-              <div>
-                <h3 className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F5F5F0] font-semibold mb-1">
-                  {stat.label}
-                </h3>
-                <p className="text-xs text-[#9A9AA0] leading-relaxed">{stat.detail}</p>
+            <div key={stat.id} className="bezel-shell">
+              <div className="bezel-core p-6 sm:p-7 h-full flex flex-col justify-between">
+                <p className="font-display text-5xl sm:text-6xl text-[#C6FF00] leading-none mb-3">
+                  <CountUpNumber target={stat.value} suffix={stat.suffix} />
+                </p>
+                <div>
+                  <h3 className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F6F6F2] font-semibold mb-1.5">
+                    {stat.label}
+                  </h3>
+                  <p className="text-xs text-[#9898A4] leading-relaxed">{stat.detail}</p>
+                </div>
               </div>
             </div>
           ))}

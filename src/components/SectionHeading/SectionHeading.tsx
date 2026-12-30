@@ -6,6 +6,7 @@ interface SectionHeadingProps {
   subtitle?: string;
   title: string;
   highlight?: string;
+  editorialTag?: string;
   alignment?: 'left' | 'center';
   className?: string;
 }
@@ -15,6 +16,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   subtitle,
   title,
   highlight,
+  editorialTag,
   alignment = 'left',
   className = '',
 }) => {
@@ -25,16 +27,16 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {sectionNumber && (
         <span
           aria-hidden="true"
-          className="font-display text-7xl sm:text-8xl md:text-9xl leading-none text-stroke-light opacity-30 select-none pointer-events-none mb-[-1.1rem] sm:mb-[-1.6rem]"
+          className="font-display text-7xl sm:text-8xl md:text-[7.5rem] leading-none text-stroke-light opacity-25 select-none pointer-events-none mb-[-1.3rem] sm:mb-[-1.9rem]"
         >
           {sectionNumber}
         </span>
       )}
 
       {subtitle && (
-        <div className="flex items-center gap-3 mb-3 relative z-10">
-          <span className="h-[2px] w-7 bg-[#C6FF00]" />
-          <span className="font-mono-tech text-[11px] font-semibold tracking-[0.24em] uppercase text-[#C6FF00]">
+        <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 mb-4 relative z-10">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF00] shadow-[0_0_8px_#C6FF00]" />
+          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C6FF00]">
             {subtitle}
           </span>
         </div>
@@ -44,11 +46,16 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-[0.02em] uppercase text-[#F5F5F0] leading-[0.94] break-words"
+        transition={{ duration: 0.65, ease: [0.32, 0.72, 0, 1] }}
+        className="relative z-10 font-display text-4xl sm:text-6xl md:text-7xl tracking-[0.02em] uppercase text-[#F6F6F2] leading-[0.92] break-words"
       >
         {title}{' '}
         {highlight && <span className="text-[#C6FF00]">{highlight}</span>}
+        {editorialTag && (
+          <span className="font-editorial italic font-normal lowercase tracking-normal text-[#F6F6F2]/85 ml-2 text-[0.92em] whitespace-nowrap">
+            {editorialTag}
+          </span>
+        )}
       </motion.h2>
     </div>
   );

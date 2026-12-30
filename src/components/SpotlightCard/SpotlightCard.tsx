@@ -3,12 +3,16 @@ import React, { useRef, useState } from 'react';
 interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
+  innerClassName?: string;
+  accent?: boolean;
   onClick?: () => void;
 }
 
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
+  innerClassName = '',
+  accent = false,
   onClick,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -34,18 +38,20 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      className={`relative overflow-hidden ${className}`}
+      className={`relative overflow-hidden ${accent ? 'bezel-shell-accent' : 'bezel-shell'} ${className}`}
     >
-      {/* Cursor-tracked Electric Lime radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-10"
-        style={{
-          opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${coords.x}px ${coords.y}px, rgba(198, 255, 0, 0.14), transparent 65%)`,
-        }}
-      />
-      {children}
+      <div className={`bezel-core relative w-full h-full overflow-hidden flex flex-col ${innerClassName}`}>
+        {/* Cursor-tracked Electric Volt radial glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-px transition-opacity duration-500 z-10"
+          style={{
+            opacity: coords.active ? 1 : 0,
+            background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, rgba(198, 255, 0, 0.14), transparent 65%)`,
+          }}
+        />
+        {children}
+      </div>
     </div>
   );
 };
