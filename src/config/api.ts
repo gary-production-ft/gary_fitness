@@ -1,19 +1,12 @@
 /**
  * API CONFIGURATION
  *
- * In local development: defaults to relative '/api' (proxied by Vite).
- * In production (Vercel): uses VITE_API_URL if configured, otherwise falls back to the production Render backend.
+ * Uses VITE_API_URL when explicitly provided; otherwise defaults to relative '/api'
+ * which is proxied by Vite in local development and by Vercel rewrites (vercel.json) in production.
  */
 function resolveApiBaseUrl(): string {
   if (import.meta.env.VITE_API_URL) {
     return import.meta.env.VITE_API_URL.replace(/\/$/, '');
-  }
-
-  if (typeof window !== 'undefined') {
-    const host = window.location.hostname;
-    if (host.includes('vercel.app') || host === 'garyfitness.com' || host === 'www.garyfitness.com') {
-      return 'https://gary-fitness-api.onrender.com';
-    }
   }
 
   return '';
@@ -25,4 +18,3 @@ export function apiUrl(endpoint: string): string {
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
   return `${API_BASE_URL}${cleanEndpoint}`;
 }
-
