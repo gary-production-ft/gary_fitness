@@ -1,20 +1,35 @@
-<svg width="1200" height="340" viewBox="0 0 1200 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="390" viewBox="0 0 1200 390" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#070708"/>
-      <stop offset="50%" stop-color="#0D0D10"/>
-      <stop offset="100%" stop-color="#070708"/>
+    <linearGradient id="bgObsidian" x1="0" y1="0" x2="1200" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="50%" stop-color="#0B0B0E"/>
+      <stop offset="100%" stop-color="#050507"/>
     </linearGradient>
-    <linearGradient id="limeGlow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#C6FF00" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#C6FF00" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#C6FF00" stop-opacity="0"/>
+    <linearGradient id="platinumSweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4D4D8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F4F4F5" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#D4D4D8" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    <linearGradient id="bezelRim" x1="0" y1="0" x2="1200" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#D4D4D8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="chromeDisc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="45%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="studioSpot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E4E4E7" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#D4D4D8" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#060608" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="archGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
     </pattern>
-    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur"/>
+    <filter id="platGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -22,64 +37,118 @@
     </filter>
   </defs>
 
-  <!-- Base & Grid -->
-  <rect width="1200" height="340" rx="14" fill="url(#bgGrad)"/>
-  <rect width="1200" height="340" rx="14" fill="url(#grid)"/>
-  <rect x="1" y="1" width="1198" height="338" rx="13" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
+  <!-- Double-Bezel Outer Machined Shell -->
+  <rect width="1200" height="390" rx="28" fill="url(#bgObsidian)"/>
+  <rect x="2" y="2" width="1196" height="386" rx="26" stroke="url(#bezelRim)" stroke-width="1.5"/>
+  <!-- Inner Core Bezel -->
+  <rect x="8" y="8" width="1184" height="374" rx="22" fill="#09090C" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+  <rect x="8" y="8" width="1184" height="374" rx="22" fill="url(#archGrid)"/>
 
-  <!-- Animated Ambient Orbs -->
-  <circle cx="960" cy="90" r="140" fill="#C6FF00" fill-opacity="0.06">
-    <animate attributeName="r" values="120;165;120" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="fill-opacity" values="0.04;0.09;0.04" dur="6s" repeatCount="indefinite"/>
+  <!-- Atmospheric Studio Spotlight Behind 3D Sculpture -->
+  <circle cx="960" cy="188" r="195" fill="url(#studioSpot)">
+    <animate attributeName="r" values="175;215;175" dur="7s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="220" cy="280" r="110" fill="#C6FF00" fill-opacity="0.04">
-    <animate attributeName="r" values="100;140;100" dur="8s" repeatCount="indefinite"/>
+  <circle cx="200" cy="310" r="130" fill="url(#studioSpot)" opacity="0.6">
+    <animate attributeName="r" values="110;145;110" dur="9s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Animated Scanning Laser Line -->
-  <rect x="0" y="0" width="1200" height="2" fill="url(#limeGlow)" opacity="0.55">
-    <animate attributeName="y" values="10;330;10" dur="5.5s" repeatCount="indefinite"/>
+  <!-- Animated Horizontal Specular Scanline -->
+  <rect x="10" y="14" width="1180" height="1.5" fill="url(#platinumSweep)" opacity="0.5">
+    <animate attributeName="y" values="16;374;16" dur="6.5s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Geometric GF Crest -->
-  <g transform="translate(72, 74)">
-    <rect x="0" y="0" width="66" height="66" rx="8" fill="#111113" stroke="#C6FF00" stroke-width="2" filter="url(#neon)"/>
-    <path d="M18 46V20H41V27H25.5V30.5H38V37.5H25.5V46H18Z" fill="#F5F5F0"/>
-    <path d="M45 20H50V46H45V20Z" fill="#C6FF00"/>
-    <path d="M34 40.5H45V46H34V40.5Z" fill="#C6FF00"/>
-  </g>
-
-  <!-- Eyebrow Pill -->
-  <g transform="translate(160, 76)">
-    <rect x="0" y="0" width="290" height="26" rx="3" fill="#C6FF00" fill-opacity="0.12" stroke="#C6FF00" stroke-opacity="0.45"/>
-    <circle cx="16" cy="13" r="4" fill="#C6FF00">
-      <animate attributeName="opacity" values="1;0.25;1" dur="1.4s" repeatCount="indefinite"/>
+  <!-- GF Monogram Crest (Left Top) -->
+  <g transform="translate(64, 54)">
+    <rect x="0" y="0" width="52" height="52" rx="14" fill="#121216" stroke="#D4D4D8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M13 37V15H32V20.5H19.5V23.8H29.5V29H19.5V37H13Z" fill="#F4F4F5"/>
+    <path d="M35.5 15H39.5V37H35.5V15Z" fill="#D4D4D8"/>
+    <path d="M26.5 32.2H35.5V37H26.5V32.2Z" fill="#D4D4D8"/>
+    <circle cx="37.5" cy="11.2" r="2" fill="#E4E4E7">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
     </circle>
-    <text x="30" y="17" fill="#C6FF00" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2.5">PERFORMANCE ATHLETIC CLUB</text>
   </g>
 
-  <!-- Giant Brand Wordmark -->
-  <text x="158" y="156" fill="#F5F5F0" font-family="Impact, 'Arial Black', sans-serif" font-size="78" letter-spacing="5">
-    GARY <tspan fill="#C6FF00" filter="url(#neon)">FITNESS</tspan>
+  <!-- Eyebrow Status Pill -->
+  <g transform="translate(132, 65)">
+    <rect x="0" y="0" width="320" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <circle cx="16" cy="14" r="3.5" fill="#E4E4E7" filter="url(#platGlow)">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="29" y="18" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="2.2">MONOCHROME PLATINUM • 3D WEBGL</text>
+  </g>
+
+  <!-- Editorial Headline -->
+  <text x="64" y="186" fill="#F6F6F2" font-family="Impact, 'Arial Black', sans-serif" font-size="76" letter-spacing="3.5">
+    BUILT <tspan fill="#D4D4D8" filter="url(#platGlow)">DIFFERENT.</tspan>
+  </text>
+  <text x="66" y="250" fill="#E4E4E7" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="52" opacity="0.9">
+    train <tspan font-family="Impact, 'Arial Black', sans-serif" font-style="normal" font-size="58" fill="none" stroke="#F6F6F2" stroke-opacity="0.34" stroke-width="1.5" letter-spacing="3">WITH GARY.</tspan>
   </text>
 
-  <!-- Tagline -->
-  <text x="74" y="214" fill="#9A9AA0" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="1.5">
-    BUILT DIFFERENT. TRAIN WITH GARY.
+  <!-- Sub-tagline -->
+  <text x="66" y="292" fill="#9898A4" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500" letter-spacing="0.4">
+    Obsidian Double-Bezel UI  •  Interactive Three.js Hardware Lab  •  Admin Command Center
   </text>
 
-  <!-- Animated ECG / Force-Curve Telemetry Line -->
-  <path d="M 74 266 L 260 266 L 280 246 L 298 286 L 318 232 L 336 278 L 354 266 L 1126 266"
-        stroke="#C6FF00" stroke-width="2" stroke-opacity="0.7" fill="none"
-        stroke-dasharray="1100" stroke-dashoffset="1100">
-    <animate attributeName="stroke-dashoffset" values="1100;0;0;-1100" dur="4s" repeatCount="indefinite"/>
+  <!-- Animated Force-Curve Telemetry Line -->
+  <path d="M 64 322 L 230 322 L 246 306 L 260 338 L 276 294 L 292 332 L 308 322 L 735 322"
+        stroke="#D4D4D8" stroke-width="1.75" stroke-opacity="0.65" fill="none"
+        stroke-dasharray="760" stroke-dashoffset="760">
+    <animate attributeName="stroke-dashoffset" values="760;0;0;-760" dur="4.2s" repeatCount="indefinite"/>
   </path>
 
-  <!-- Bottom Meta Chips -->
-  <g transform="translate(74, 288)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2">
-    <text x="0" y="16" fill="#C6FF00">01 // STRENGTH &amp; HYPERTROPHY</text>
-    <text x="290" y="16" fill="#F5F5F0" opacity="0.7">02 // CROSSFIT &amp; CONDITIONING</text>
-    <text x="580" y="16" fill="#F5F5F0" opacity="0.7">03 // AI COACHING &amp; BIOMETRIC ACCESS</text>
-    <text x="935" y="16" fill="#C6FF00">REACT 19 • EXPRESS</text>
+  <!-- Right 3D Gyroscopic Calibrated Plate Sculpture -->
+  <g transform="translate(960, 188)">
+    <!-- Outer Double-Bezel Frame -->
+    <rect x="-136" y="-136" width="272" height="272" rx="34" fill="#0E0E12" stroke="#D4D4D8" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="-128" y="-128" width="256" height="256" rx="28" fill="#08080A" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+    <!-- Gyro Ring 1 (Tilted Ellipse Rotating) -->
+    <g>
+      <ellipse cx="0" cy="0" rx="112" ry="48" fill="none" stroke="#E4E4E7" stroke-opacity="0.55" stroke-width="1.4" transform="rotate(-24)"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Gyro Ring 2 (Counter-Rotating) -->
+    <g>
+      <ellipse cx="0" cy="0" rx="108" ry="42" fill="none" stroke="#71717A" stroke-opacity="0.7" stroke-width="1.2" transform="rotate(34)"/>
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="11s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Machined 25KG Calibrated Plate -->
+    <circle cx="0" cy="0" r="82" fill="url(#chromeDisc)" stroke="#D4D4D8" stroke-opacity="0.4" stroke-width="2"/>
+    <circle cx="0" cy="0" r="71" fill="none" stroke="#F4F4F5" stroke-opacity="0.88" stroke-width="2.5" filter="url(#platGlow)"/>
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+
+    <!-- 6 Rotating Hex Bolts -->
+    <g>
+      <circle cx="38" cy="0" r="2.6" fill="#E4E4E7"/>
+      <circle cx="-38" cy="0" r="2.6" fill="#E4E4E7"/>
+      <circle cx="19" cy="32.9" r="2.6" fill="#E4E4E7"/>
+      <circle cx="-19" cy="32.9" r="2.6" fill="#E4E4E7"/>
+      <circle cx="19" cy="-32.9" r="2.6" fill="#E4E4E7"/>
+      <circle cx="-19" cy="-32.9" r="2.6" fill="#E4E4E7"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="22s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Inner Chrome Collar & Pulsing Core -->
+    <circle cx="0" cy="0" r="24" fill="#141418" stroke="#E4E4E7" stroke-opacity="0.6" stroke-width="1.8"/>
+    <polygon points="0,-11 10,-4 10,4 0,11 -10,4 -10,-4" fill="#D4D4D8" fill-opacity="0.88" filter="url(#platGlow)">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="8s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- HUD Micro Labels -->
+    <text x="-112" y="-104" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="1.8">3D CORE</text>
+    <text x="52" y="-104" fill="#9898A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="1.6">25.0 KG</text>
+    <text x="-112" y="112" fill="#9898A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" letter-spacing="1.5">THREE.JS PBR</text>
+    <text x="36" y="112" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" letter-spacing="1.5">ORBIT 360°</text>
+  </g>
+
+  <!-- Bottom Telemetry Strip -->
+  <g transform="translate(64, 344)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.8">
+    <text x="0" y="14" fill="#E4E4E7">01 // THREE.JS 3D LAB</text>
+    <text x="210" y="14" fill="#9898A4">02 // 8 PROGRAMS &amp; SCHEDULE</text>
+    <text x="455" y="14" fill="#9898A4">03 // ADMIN COMMAND HUB</text>
+    <text x="685" y="14" fill="#E4E4E7">04 // AI COACH &amp; KIOSK</text>
   </g>
 </svg>
