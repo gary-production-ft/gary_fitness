@@ -34,7 +34,7 @@ export async function submitLead(data: LeadFormData): Promise<LeadSubmissionResu
         createdAt: result.lead?.createdAt || new Date().toISOString(),
       };
 
-      sessionStorage.setItem('roar_last_lead', JSON.stringify(lead));
+      sessionStorage.setItem('gary_last_lead', JSON.stringify(lead));
 
       return {
         success: true,
@@ -60,7 +60,7 @@ export async function submitLead(data: LeadFormData): Promise<LeadSubmissionResu
     createdAt: new Date().toISOString(),
   };
 
-  sessionStorage.setItem('roar_last_lead', JSON.stringify(lead));
+  sessionStorage.setItem('gary_last_lead', JSON.stringify(lead));
 
   return {
     success: true,
@@ -72,7 +72,7 @@ export async function submitLead(data: LeadFormData): Promise<LeadSubmissionResu
 
 export function getLastLead(): ReturnType<typeof JSON.parse> | null {
   try {
-    const stored = sessionStorage.getItem('roar_last_lead');
+    const stored = sessionStorage.getItem('gary_last_lead');
     return stored ? JSON.parse(stored) : null;
   } catch {
     return null;

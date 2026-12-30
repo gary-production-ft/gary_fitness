@@ -1,5 +1,5 @@
 /**
- * Configurable Operating Hours for ROAR EXTREME (Asia/Kolkata Timezone)
+ * Configurable Operating Hours for GARY FITNESS (Asia/Kolkata Timezone)
  * Can be overridden via environment variables or modified here.
  */
 export const businessHoursConfig = {

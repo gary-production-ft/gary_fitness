@@ -9,7 +9,7 @@ import { escapeRegex } from '../middleware/sanitize.js';
 
 export function generateMemberId() {
   const rand = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `ROAR-M-${rand}`;
+  return `GARY-M-${rand}`;
 }
 
 export function generateReceiptNo() {

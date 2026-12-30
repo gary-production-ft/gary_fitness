@@ -10,7 +10,7 @@ async function bootstrap() {
   }
 
   const server = app.listen(env.port, '0.0.0.0', () => {
-    logger.info(`ROAR EXTREME Backend running on port ${env.port} [${env.nodeEnv}]`);
+    logger.info(`GARY FITNESS Backend running on port ${env.port} [${env.nodeEnv}]`);
   });
 
   try {

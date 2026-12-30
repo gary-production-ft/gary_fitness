@@ -26,8 +26,8 @@ export interface UserPreferenceItem {
   confidence: number;
 }
 
-const SESSION_STORAGE_KEY = 'roar_ai_session_id';
-const VISITOR_STORAGE_KEY = 'roar_ai_visitor_id';
+const SESSION_STORAGE_KEY = 'gary_ai_session_id';
+const VISITOR_STORAGE_KEY = 'gary_ai_visitor_id';
 
 function getOrCreateVisitorId(): string {
   let vid = localStorage.getItem(VISITOR_STORAGE_KEY);

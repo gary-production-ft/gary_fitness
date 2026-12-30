@@ -81,7 +81,7 @@ export async function exportLeads(req, res, next) {
   try {
     const csv = await exportLeadsToCsv();
     res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename="roar_leads_${Date.now()}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="gary_leads_${Date.now()}.csv"`);
     res.send(csv);
   } catch (err) {
     next(err);

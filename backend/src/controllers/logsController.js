@@ -60,7 +60,7 @@ export async function exportAccessLogsCsv(req, res, next) {
 
     const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename="roar_access_logs_${Date.now()}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="gary_access_logs_${Date.now()}.csv"`);
     res.send(csv);
   } catch (err) {
     next(err);
@@ -118,7 +118,7 @@ export async function exportAttendanceCsv(req, res, next) {
 
     const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename="roar_attendance_${Date.now()}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="gary_attendance_${Date.now()}.csv"`);
     res.send(csv);
   } catch (err) {
     next(err);

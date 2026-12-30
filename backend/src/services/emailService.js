@@ -7,9 +7,9 @@ import { renderAdminNotificationEmail } from '../templates/adminNotification.js'
 let transporter = null;
 
 async function sendViaResend({ to, subject, html, from }) {
-  const fromAddress = from || (env.fromEmail && !env.fromEmail.includes('roarextreme.com')
+  const fromAddress = from || (env.fromEmail && !env.fromEmail.includes('garyfitness.com')
     ? env.fromEmail
-    : 'Roar Extreme Nashik <onboarding@resend.dev>');
+    : 'Gary Fitness <onboarding@resend.dev>');
 
   const payload = {
     from: fromAddress,
@@ -73,7 +73,7 @@ export async function sendConfirmationEmail(lead) {
     try {
       const result = await sendViaResend({
         to: lead.email,
-        subject: 'Your Free Session Pass to Roar Fitness is Confirmed!',
+        subject: 'Your Free Session Pass to Gary Fitness is Confirmed!',
         html,
       });
       logger.info(`Confirmation email sent via Resend to ${lead.email} (${lead.bookingReference}, ID: ${result.id})`);
@@ -89,9 +89,9 @@ export async function sendConfirmationEmail(lead) {
   if (mailer) {
     try {
       const sendPromise = mailer.sendMail({
-        from: `Roar Extreme Nashik <${env.fromEmail}>`,
+        from: `Gary Fitness <${env.fromEmail}>`,
         to: lead.email,
-        subject: 'Your Free Session Pass to Roar Fitness is Confirmed!',
+        subject: 'Your Free Session Pass to Gary Fitness is Confirmed!',
         html,
       });
 
@@ -136,7 +136,7 @@ export async function sendAdminNotification(lead) {
     if (mailer) {
       try {
         await mailer.sendMail({
-          from: `Roar Web Leads <${env.fromEmail}>`,
+          from: `Gary Fitness Leads <${env.fromEmail}>`,
           to: env.gymNotificationEmail,
           subject: `[NEW LEAD] ${lead.fullName} applied for Free Pass (${lead.bookingReference})`,
           html,

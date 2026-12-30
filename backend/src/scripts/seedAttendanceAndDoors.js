@@ -19,19 +19,19 @@ export async function seedAttendanceAndDoors() {
   }
 
   // 0. Ensure Admin Account
-  const existingAdmin = await Admin.findOne({ email: 'admin@roarextreme.com' });
+  const existingAdmin = await Admin.findOne({ email: 'admin@garyfitness.com' });
   if (!existingAdmin) {
     const defaultPassword = process.env.INITIAL_ADMIN_PASSWORD || crypto.randomBytes(16).toString('hex');
     const passwordHash = await Admin.hashPassword(defaultPassword);
     await Admin.create({
-      name: 'Roar Operations Admin',
-      email: 'admin@roarextreme.com',
+      name: 'Gary Fitness Operations Admin',
+      email: 'admin@garyfitness.com',
       passwordHash,
       role: 'owner',
       isActive: true,
       mustChangePassword: true,
     });
-    logger.info('Provisioned admin account: admin@roarextreme.com (Password set via INITIAL_ADMIN_PASSWORD or secure random generator)');
+    logger.info('Provisioned admin account: admin@garyfitness.com (Password set via INITIAL_ADMIN_PASSWORD or secure random generator)');
   }
 
   // 1. Ensure Membership Plans

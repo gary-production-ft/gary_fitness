@@ -402,7 +402,7 @@ export async function generateFitnessPlan({ intake, sessionId, visitorId, member
     try {
       logger.info(`[PLAN] Requesting Gemini to arrange personalized workout & diet for ${intake.fitnessGoal}...`);
       const prompt = `
-You are the elite head coach at ROAR EXTREME Nashik.
+You are the elite head coach at GARY FITNESS.
 Assemble a personalized, structured workout and diet plan using ONLY the provided verified library and targets below.
 
 MEMBER TARGETS (COMPUTED BY CODE - DO NOT ALTER):
@@ -416,7 +416,7 @@ MEMBER TARGETS (COMPUTED BY CODE - DO NOT ALTER):
 - Diet Preference: ${intake.dietPreference}
 - Language: ${intake.language || 'en'}
 
-CANDIDATE EXERCISES AVAILABLE AT ROAR EXTREME:
+CANDIDATE EXERCISES AVAILABLE AT GARY FITNESS:
 ${JSON.stringify(candidateExercises.map((e) => ({ id: e.exerciseId, name: e.name, pattern: e.movementPattern, cues: e.coachingCues })))}
 
 MEAL BLUEPRINT (MUST HIT ${targets.targetCalories} kcal ±5%):

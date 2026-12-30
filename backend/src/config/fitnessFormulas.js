@@ -269,7 +269,7 @@ export function screenMedicalSafety({ medicalFlags = [], ageYears = 25, bmi = 22
     hardStopFlags: flagsPresent,
     urgentSymptoms: urgentPresent,
     redirectMessage: !isSafe
-      ? 'Based on your reported health status or age, our system cannot generate a restrictive diet or heavy lifting plan automatically. Please speak with our head coach or a qualified healthcare professional at ROAR EXTREME Nashik.'
+      ? 'Based on your reported health status or age, our system cannot generate a restrictive diet or heavy lifting plan automatically. Please speak with our head coach or a qualified healthcare professional at GARY FITNESS.'
       : null,
   };
 }

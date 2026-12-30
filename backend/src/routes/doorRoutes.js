@@ -49,7 +49,7 @@ router.post('/devices/:id/reset-lockout', authenticate, authorize('owner', 'rece
 
 // Demo data seeding endpoint for automated/manual testing
 router.post('/doors/seed-demo', (req, res, next) => {
-  if (req.headers['x-seed-key'] === 'roar-demo-seed-2026') {
+  if (req.headers['x-seed-key'] === 'gary-demo-seed-2026') {
     return handleSeedDemoData(req, res, next);
   }
   return authenticate(req, res, () => {

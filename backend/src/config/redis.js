@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME — SHARED REDIS CLIENT & CACHE ABSTRACTION
+ * GARY FITNESS — SHARED REDIS CLIENT & CACHE ABSTRACTION
  *
  * Stateless Architecture for Horizontal Scaling:
  * - Automatically connects to Redis if REDIS_URL or REDIS_TLS_URL is set.

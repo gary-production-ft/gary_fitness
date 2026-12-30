@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME — SRE METRICS COLLECTOR
+ * GARY FITNESS — SRE METRICS COLLECTOR
  *
  * Collects production runtime telemetry:
  * - Request counts by route and HTTP status code

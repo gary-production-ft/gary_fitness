@@ -8,7 +8,7 @@ async function createAdmin() {
   await mongoose.connect(env.mongoUri);
   logger.info('Connected to MongoDB for admin provisioning...');
 
-  const email = (process.argv[2] || process.env.ADMIN_EMAIL || 'admin@roarextreme.com').toLowerCase();
+  const email = (process.argv[2] || process.env.ADMIN_EMAIL || 'admin@garyfitness.com').toLowerCase();
   let password = process.env.ADMIN_PASSWORD || process.argv[3];
   let forcePasswordChange = false;
 
@@ -19,7 +19,7 @@ async function createAdmin() {
 
   if (!password) {
     // Generate secure 12-char random temp password and enforce password change on first login
-    password = `Roar#${crypto.randomBytes(6).toString('hex')}`;
+    password = `Gary#${crypto.randomBytes(6).toString('hex')}`;
     forcePasswordChange = true;
     logger.warn('No ADMIN_PASSWORD supplied in environment or argument.');
     logger.warn(`Generated temporary password: ${password}`);
@@ -27,7 +27,7 @@ async function createAdmin() {
   }
 
   const role = process.argv[4] || process.env.ADMIN_ROLE || 'owner';
-  const name = process.argv[5] || process.env.ADMIN_NAME || 'Roar Gym Owner';
+  const name = process.argv[5] || process.env.ADMIN_NAME || 'Gary Fitness Owner';
 
   const existing = await Admin.findOne({ email });
   if (existing) {

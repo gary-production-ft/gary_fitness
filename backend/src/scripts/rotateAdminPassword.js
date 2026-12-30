@@ -8,12 +8,12 @@ import { logger } from '../utils/logger.js';
  * SECURE ADMIN PASSWORD ROTATION
  *
  * Usage:
- *   NEW_ADMIN_PASSWORD="YourStrongNewPassword#123" node src/scripts/rotateAdminPassword.js admin@roarextreme.com
+ *   NEW_ADMIN_PASSWORD="YourStrongNewPassword#123" node src/scripts/rotateAdminPassword.js admin@garyfitness.com
  *   OR:
- *   node src/scripts/rotateAdminPassword.js admin@roarextreme.com "YourStrongNewPassword#123"
+ *   node src/scripts/rotateAdminPassword.js admin@garyfitness.com "YourStrongNewPassword#123"
  */
 async function rotatePassword() {
-  const email = (process.argv[2] || process.env.ADMIN_EMAIL || 'admin@roarextreme.com').toLowerCase();
+  const email = (process.argv[2] || process.env.ADMIN_EMAIL || 'admin@garyfitness.com').toLowerCase();
   const newPassword = process.env.NEW_ADMIN_PASSWORD || process.argv[3];
 
   if (!newPassword || newPassword.length < 8) {

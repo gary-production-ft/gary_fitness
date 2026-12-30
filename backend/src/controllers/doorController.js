@@ -132,7 +132,7 @@ export async function exportDoorEventsCsv(req, res, next) {
 
     const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename="roar_door_events_${Date.now()}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="gary_door_events_${Date.now()}.csv"`);
     res.send(csv);
   } catch (err) {
     next(err);

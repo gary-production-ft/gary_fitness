@@ -87,7 +87,7 @@ export const AdminDoors: React.FC = () => {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
-          'x-seed-key': 'roar-demo-seed-2026',
+          'x-seed-key': 'gary-demo-seed-2026',
         },
       });
       const data = await res.json();

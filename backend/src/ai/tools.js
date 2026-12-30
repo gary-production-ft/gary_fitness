@@ -3,7 +3,7 @@ export const AI_TOOLS = [
     type: 'function',
     function: {
       name: 'getGymInformation',
-      description: 'Retrieve verified facility details, rooftop location, and brand overview for Roar Fitness Nashik.',
+      description: 'Retrieve verified facility details and brand overview for Gary Fitness.',
       parameters: {
         type: 'object',
         properties: {},
@@ -14,7 +14,7 @@ export const AI_TOOLS = [
     type: 'function',
     function: {
       name: 'getTrainingOptions',
-      description: 'Get verified details on the 8 training programs (Strength, CrossFit, Cardio, Zumba, Kickboxing, Personal Training, etc.).',
+      description: 'Get verified details on the 8 Gary Fitness training programs (Strength, CrossFit, Cardio, Personal Training, Yoga & Mobility, etc.).',
       parameters: {
         type: 'object',
         properties: {
@@ -30,7 +30,7 @@ export const AI_TOOLS = [
     type: 'function',
     function: {
       name: 'getGymHours',
-      description: 'Get verified daily operational timings and arrival instructions for Roar Fitness.',
+      description: 'Get verified daily operational timings and arrival instructions for Gary Fitness.',
       parameters: {
         type: 'object',
         properties: {},

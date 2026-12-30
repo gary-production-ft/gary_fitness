@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME — SRE METRICS ROUTE
+ * GARY FITNESS — SRE METRICS ROUTE
  *
  * Exposes live performance percentiles (p50, p95, p99), error rates,
  * AI token consumption, and door hardware status.
@@ -36,7 +36,7 @@ router.get(['/', '/metrics'], async (req, res) => {
   const responsePayload = {
     ...snapshot,
     hardware: hardwareState,
-    service: 'roar-extreme-api',
+    service: 'gary-fitness-api',
     environment: process.env.NODE_ENV || 'development',
     timestamp: new Date().toISOString(),
   };

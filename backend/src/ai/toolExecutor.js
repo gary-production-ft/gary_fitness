@@ -10,10 +10,8 @@ export async function executeTool(name, args, { sessionId, visitorId }) {
     case 'getGymInformation': {
       const docs = await getApprovedKnowledge('location');
       return {
-        brand: 'ROAR FITNESS (ROAR EXTREME)',
-        address: '601/602 Rushiraj Regency, Vidya Vikas Circle, above Axis Bank, Patil Colony, Canada Corner, Nashik, Maharashtra 422005',
-        altitude: '6th Floor Rooftop Terrace with open-air views',
-        city: 'Nashik',
+        brand: 'GARY FITNESS',
+        tagline: 'Built Different. Train With Gary.',
         docs: docs.map((d) => d.content),
       };
     }
@@ -22,14 +20,14 @@ export async function executeTool(name, args, { sessionId, visitorId }) {
       const docs = await getApprovedKnowledge('services');
       return {
         disciplines: [
-          'General Gym Training',
-          'Weight Management',
           'Strength Training',
-          'Cardio Fitness',
-          'Zumba Aerobic Dance',
-          'CrossFit Functional Conditioning',
-          'Combat Kickboxing',
-          '1-on-1 Personal Coaching',
+          'Cardio Conditioning',
+          'CrossFit & Functional',
+          'Personal Training',
+          'Weight Loss',
+          'Muscle Gain',
+          'Yoga & Mobility',
+          'Diet & Nutrition',
         ],
         details: docs.map((d) => ({ title: d.title, content: d.content })),
       };

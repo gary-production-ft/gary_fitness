@@ -247,7 +247,7 @@ export async function exportMembersCsv(req, res, next) {
   try {
     const csv = await exportMembersToCsv();
     res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename="roar_members_${Date.now()}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="gary_members_${Date.now()}.csv"`);
     res.send(csv);
   } catch (err) {
     next(err);

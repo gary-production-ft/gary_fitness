@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME — KNOWLEDGE BASE SEED DATA
+ * GARY FITNESS — KNOWLEDGE BASE SEED DATA
  *
  * Exercises from the verified gym floor equipment.
  * Foods with authoritative ICMR-NIN IFCT 2017 nutrient profiles per 100g.

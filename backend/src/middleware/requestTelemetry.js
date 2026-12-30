@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME — REQUEST TELEMETRY & ID CORRELATION MIDDLEWARE
+ * GARY FITNESS — REQUEST TELEMETRY & ID CORRELATION MIDDLEWARE
  *
  * Injects X-Request-Id header on all requests, computes request latency,
  * records operational percentiles, and emits structured logs without PII.

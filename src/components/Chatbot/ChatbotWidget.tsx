@@ -12,7 +12,7 @@ export const ChatbotWidget: React.FC = () => {
   // Tooltip dismissal state with persistent localStorage memory (D7)
   const [tooltipDismissed, setTooltipDismissed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('roar_coach_tooltip_dismissed') === 'true';
+      return localStorage.getItem('gary_coach_tooltip_dismissed') === 'true';
     } catch {
       return false;
     }
@@ -21,7 +21,7 @@ export const ChatbotWidget: React.FC = () => {
   const dismissTooltip = () => {
     setTooltipDismissed(true);
     try {
-      localStorage.setItem('roar_coach_tooltip_dismissed', 'true');
+      localStorage.setItem('gary_coach_tooltip_dismissed', 'true');
     } catch {
       // Safe fallback if localStorage is disabled in private browsing
     }
@@ -115,7 +115,7 @@ export const ChatbotWidget: React.FC = () => {
           >
             <div className="flex-1 pr-1">
               <p className="text-[11px] text-white/90 leading-snug">
-                ⚡ <strong className="text-[#D4D4D8]">Got questions?</strong> Ask the Gary coach via live voice or text about rooftop facilities & free passes!
+                ⚡ <strong className="text-[#D4D4D8]">Got questions?</strong> Ask the Gary coach via live voice or text about club facilities &amp; free passes!
               </p>
             </div>
             <button

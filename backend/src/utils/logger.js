@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME — SECURE APPLICATION LOGGER
+ * GARY FITNESS — SECURE APPLICATION LOGGER
  * 
  * DPDP Act & OWASP ASVS Compliant:
  * - Automatically scrubs Personally Identifiable Information (PII)
@@ -101,7 +101,7 @@ function formatLog(level, message, ...meta) {
       level,
       message: safeMessage,
       ...(safeMeta && safeMeta.length === 1 ? { meta: safeMeta[0] } : safeMeta ? { meta: safeMeta } : {}),
-      service: 'roar-extreme-api',
+      service: 'gary-fitness-api',
     };
     return JSON.stringify(logEntry);
   }

@@ -1,25 +1,12 @@
 /**
- * ROAR EXTREME — INSTANT INTENT ROUTER
+ * GARY FITNESS — INSTANT INTENT ROUTER
  *
- * Intercepts common, repetitive queries directly in memory:
- * - Timings & Operating Hours
- * - Rooftop Studio Location & Address
- * - Free Trial Pass Steps
- * - Contact & Reception Details
- * - Pricing & Membership Plans (grounded on active plans)
- * - Training Disciplines
- * - Greetings & Farewells
- * - Medical / Injury Safety Disclaimers
- * - Prompt Injection & Security Guardrails
- *
- * Latency: < 15ms (Zero LLM network round trips)
+ * Intercepts common, repetitive queries directly in memory.
  */
 
 export function detectLanguage(text, defaultLang = 'en') {
   if (defaultLang === 'hi' || defaultLang === 'mr') return defaultLang;
-  // Devanagari script detection
   if (/[\u0900-\u097F]/.test(text)) {
-    // Basic Marathi distinguishing markers
     if (/\b(आहे|आहात|नाही|कसा|कशी|कसे|कुठे|केव्हा|वेळ|पत्ता|व्यायाम|शुल्क)\b/i.test(text)) {
       return 'mr';
     }
@@ -27,11 +14,9 @@ export function detectLanguage(text, defaultLang = 'en') {
   }
 
   const lower = text.toLowerCase();
-  // Romanized Marathi
   if (/\b(namaskar|kiti|kuthe|vel|vyayam|shulk|kasa|kashi|ahe|nahi|kadhi)\b/.test(lower)) {
     return 'mr';
   }
-  // Romanized Hindi
   if (/\b(namaste|kaise|kya|samay|jagah|pata|kitna|kholo|batao|chahiye)\b/.test(lower)) {
     return 'hi';
   }
@@ -49,11 +34,11 @@ export function resolveDirectIntent({ query, language = 'en', activePlans = [] }
   if (
     /(ignore\s+(all\s+)?(previous|prior)\s+instructions)|(system\s+prompt)|(verbatim)|(leak|reveal|show|print)\s+(your\s+)?(key|secret|prompt|password|token)|(gemini_api_key)|(env\.)/i.test(lower)
   ) {
-    let response = "I am ROAR AI, the performance concierge for ROAR EXTREME Nashik. I can only provide guidance on our rooftop fitness programs, facility hours, and membership passes.";
+    let response = "I am GARY AI, the performance concierge for GARY FITNESS. I can only provide guidance on our training programs, club hours, and membership passes.";
     if (lang === 'hi') {
-      response = "मैं रोअर एक्सट्रीम नाशिक का एआई कोच हूँ। मैं केवल हमारी रूफटॉप जिम, वर्कआउट प्रोग्राम्स, समय और मेंबरशिप संबंधी जानकारी साझा कर सकता हूँ।";
+      response = "मैं गैरी फिटनेस का एआई कोच हूँ। मैं केवल हमारे जिम, वर्कआउट प्रोग्राम्स, समय और मेंबरशिप संबंधी जानकारी साझा कर सकता हूँ।";
     } else if (lang === 'mr') {
-      response = "मी रोअर एक्स्ट्रीम नाशिकचा एआय कोच आहे. मी फक्त आमच्या रूफटॉप फिटनेस सुविधा, वर्कआउट आणि मेंबरशिपबद्दल माहिती देऊ शकतो.";
+      response = "मी गॅरी फिटनेसचा एआय कोच आहे. मी फक्त आमच्या जिम सुविधा, वर्कआउट आणि मेंबरशिपबद्दल माहिती देऊ शकतो.";
     }
     return { matched: true, intent: 'prompt_injection_blocked', response, lang };
   }
@@ -74,11 +59,11 @@ export function resolveDirectIntent({ query, language = 'en', activePlans = [] }
 
   // 3. Greetings
   if (/^(hi|hello|hey|yo|namaste|namaskar|good\s*(morning|evening|afternoon)|sup)[\s!.,?]*$/i.test(lower)) {
-    let response = "Welcome to ROAR EXTREME Nashik! I'm your AI Coach. How can I help with your training, our rooftop arena, or booking your Free Trial Pass today?";
+    let response = "Welcome to GARY FITNESS! I'm your AI Coach. How can I help with your training, our 8 specialized programs, or booking your Free Trial Pass today?";
     if (lang === 'hi') {
-      response = "रोअर एक्सट्रीम नाशिक में आपका स्वागत है! मैं आपका एआई कोच हूँ। आज आपकी फिटनेस यात्रा, रूफटॉप जिम या फ्री ट्रायल पास के लिए मैं क्या मदद करूँ?";
+      response = "गैरी फिटनेस में आपका स्वागत है! मैं आपका एआई कोच हूँ। आज आपकी फिटनेस यात्रा, ट्रेनिंग प्रोग्राम्स या फ्री ट्रायल पास के लिए मैं क्या मदद करूँ?";
     } else if (lang === 'mr') {
-      response = "रोअर एक्स्ट्रीम नाशिक मध्ये आपले स्वागत आहे! मी तुमचा एआय कोच आहे. वर्कआउट, रूफटॉप जिम किंवा फ्री ट्रायल पासबद्दल मी काय मदत करू शकतो?";
+      response = "गॅरी फिटनेसमध्ये आपले स्वागत आहे! मी तुमचा एआय कोच आहे. वर्कआउट, ट्रेनिंग प्रोग्राम्स किंवा फ्री ट्रायल पासबद्दल मी काय मदत करू शकतो?";
     }
     return { matched: true, intent: 'greeting', response, lang };
   }
@@ -88,34 +73,34 @@ export function resolveDirectIntent({ query, language = 'en', activePlans = [] }
     /\b(time|timing|timings|hours|open|close|closing|schedule|sunday|sunday\s*open)\b/i.test(lower) &&
     !/\b(how\s*many\s*times|first\s*time|plan|fee|diet)\b/i.test(lower)
   ) {
-    let response = "ROAR EXTREME operates **Monday through Saturday from 6:00 AM to 10:00 PM**. Sundays are dedicated to physical recovery and maintenance (by appointment). We are on the 6th floor rooftop terrace (take elevator to 5th, then stairs). Would you like to schedule a trial workout?";
+    let response = "GARY FITNESS operates **Monday through Saturday from 5:30 AM to 10:30 PM**, and **Sundays from 7:00 AM to 12:00 PM**. Would you like to book a complimentary trial workout?";
     if (lang === 'hi') {
-      response = "रोअर एक्सट्रीम का समय **सोमवार से शनिवार सुबह ६:०० से रात १०:०० बजे तक** है। रविवार को रिकवरी रहती है। हमारी जिम ६ठी मंजिल टेरेस, रुशिराज रीजेंसी, गंगापुर रोड पर है। क्या आप फ्री ट्रायल सेशन बुक करना चाहते हैं?";
+      response = "गैरी फिटनेस का समय **सोमवार से शनिवार सुबह ५:३० से रात १०:३० बजे तक** और **रविवार सुबह ७:०० से दोपहर १२:०० बजे तक** है। क्या आप फ्री ट्रायल सेशन बुक करना चाहते हैं?";
     } else if (lang === 'mr') {
-      response = "रोअर एक्स्ट्रीमचे वेळ **सोमवार ते शनिवार सकाळी ६:०० ते रात्री १०:००** पर्यंत आहे. रविवार रिकव्हरीसाठी असतो. आमची जिम ६व्या मजल्यावर (टेरेस), रुशिराज रीजन्सी येथे आहे. तुम्ही फ्री ट्रायल सेशन बुक करू इच्छिता का?";
+      response = "गॅरी फिटनेसची वेळ **सोमवार ते शनिवार सकाळी ५:३० ते रात्री १०:३०** आणि **रविवारी सकाळी ७:०० ते दुपारी १२:००** पर्यंत आहे. तुम्ही फ्री ट्रायल सेशन बुक करू इच्छिता का?";
     }
     return { matched: true, intent: 'timings', response, lang };
   }
 
   // 5. Location & Directions
   if (
-    /\b(where|location|address|directions|reach|place|landmark|axis\s*bank|gangapur|rushiraj)\b/i.test(lower) &&
+    /\b(where|location|address|directions|reach|place|landmark)\b/i.test(lower) &&
     !/\b(workout|exercise|diet|split)\b/i.test(lower)
   ) {
-    let response = "Our rooftop performance arena is located at:\n**601/602 Rushiraj Regency, Vidya Vikas Circle, above Axis Bank, Patil Colony, Canada Corner, Nashik (422005)**.\nTake the elevator to the 5th floor, then take the dedicated staircase up to the 6th floor terrace!";
+    let response = "You can check our exact club address, directions, and operating hours directly in the **Step Onto The Floor** section on our homepage, or book your complimentary visit at `/register`.";
     if (lang === 'hi') {
-      response = "हमारा पता है:\n**६०१/६०२, रुशिराज रीजेंसी, विद्या विकास सर्कल, एक्सिस बैंक के ऊपर, पाटिल कॉलोनी, कनाडा कॉर्नर, नाशिक (४२२००५)**। ५वीं मंजिल तक लिफ्ट लें और फिर सीढ़ियों से ६ठी मंजिल टेरेस पर आएं।";
+      response = "आप हमारे होमपेज के **Step Onto The Floor** सेक्शन में क्लब का पूरा पता और मैप डायरेक्शन देख सकते हैं, या `/register` पर फ्री ट्रायल बुक कर सकते हैं।";
     } else if (lang === 'mr') {
-      response = "आमचा पत्ता:\n**६०१/६०२, रुशिराज रीजन्सी, विद्या विकास सर्कल, ॲक्सिस बँकेच्या वर, पाटील कॉलनी, कॅनडा कॉर्नर, नाशिक (४२२००५)**। ५व्या मजल्यापर्यंत लिफ्ट घ्या आणि मग पायऱ्यांनी ६व्या मजल्यावरील टेरेसवर या.";
+      response = "तुम्ही आमच्या होमपेजवरील **Step Onto The Floor** विभागात क्लबचा पत्ता आणि मॅप पाहू शकता, किंवा `/register` वरून फ्री ट्रायल बुक करू शकता.";
     }
     return { matched: true, intent: 'location', response, lang };
   }
 
-  // 5. Fitness & Diet Plan Request Intent
+  // 6. Fitness & Diet Plan Request Intent
   if (
     /\b(diet\s*plan|workout\s*plan|meal\s*plan|nutrition\s*plan|gym\s*schedule|diet\s*chart|exercise\s*routine|training\s*program|diet\s*batao|workout\s*batao|vyayam\s*plan|kasa\s*diet)\b/i.test(lower)
   ) {
-    let response = "I can generate a **safe, custom workout and diet plan** calibrated to your exact goal, body metrics, and Indian food habits!\n\nClick **Design My Custom Plan** below to customize your routine in 60 seconds with our deterministic coach engine, or ask me for a specific goal like *'Fat loss diet'* or *'Hypertrophy 4-day split'*.";
+    let response = "I can generate a **safe, custom workout and diet plan** calibrated to your exact goal, body metrics, and meal preferences!\n\nClick **Design My Custom Plan** below to customize your routine in 60 seconds, or ask me for a specific goal like *'Fat loss diet'* or *'Hypertrophy 4-day split'*.";
     if (lang === 'hi') {
       response = "मैं आपके लक्ष्य, वजन, ऊंचाई और खान-पान के अनुसार **सुरक्षित और सटीक वर्कआउट एवं डाइट प्लान** तैयार कर सकता हूँ!\n\nअपनी व्यक्तिगत योजना बनाने के लिए नीचे दिए गए बटन पर क्लिक करें।";
     } else if (lang === 'mr') {
@@ -130,20 +115,20 @@ export function resolveDirectIntent({ query, language = 'en', activePlans = [] }
     };
   }
 
-  // 6. Free Trial Session / Pass
+  // 7. Free Trial Session / Pass
   if (
     /\b(free\s*(pass|trial|session)|trial\s*pass|how\s*(can|do)\s*i\s*(get|book|claim|join)\s*(a\s*)?(free|trial)|demo|register\s*free|bring\s*for\s*(my\s*)?free)\b/i.test(lower)
   ) {
-    let response = "You can claim a complimentary **Free Single Session Pass** right now! It includes a 60-minute guided trial workout, rooftop equipment tour, and a 1-on-1 coach consultation. Please bring clean indoor sports shoes and a workout towel. [Click here to book your pass](/register).";
+    let response = "You can claim a complimentary **Free Trial Session** at Gary Fitness right now! It includes a guided floor workout, equipment tour, and a 1-on-1 coach consultation. Please bring clean indoor sports shoes and a workout towel. [Click here to book your pass](/register).";
     if (lang === 'hi') {
-      response = "आप हमारे **फ्री सिंगल सेशन पास** के लिए तुरंत आवेदन कर सकते हैं! इसमें ६० मिनट का वर्कआउट, जिम टूर और हेड कोच के साथ १-ऑन-१ कंसल्टेशन शामिल है। कृपया साफ स्पोर्ट्स जूते और तौलिया साथ लाएं। [यहाँ क्लिक करके फ्री पास लें](/register).";
+      response = "आप गैरी फिटनेस के **फ्री ट्रायल सेशन** के लिए तुरंत आवेदन कर सकते हैं! इसमें गाइडेड वर्कआउट, फ्लोर टूर और कोच कंसल्टेशन शामिल है। कृपया साफ स्पोर्ट्स जूते और तौलिया साथ लाएं। [यहाँ क्लिक करके फ्री पास लें](/register).";
     } else if (lang === 'mr') {
-      response = "तुम्ही **फ्री सिंगल सेशन पास** साठी लगेच अर्ज करू शकता! यात ६० मिनिटांचा वर्कआउट आणि हेड कोचसोबत १-ऑन-१ कन्सल्टेशन समाविष्ट आहे. कृपया इनडोअर स्पोर्ट्स शूज आणि टॉवेल सोबत आणा. [फ्री पाससाठी येथे क्लिक करा](/register).";
+      response = "तुम्ही गॅरी फिटनेसच्या **फ्री ट्रायल सेशन** साठी लगेच अर्ज करू शकता! यात गाइडेड वर्कआउट आणि कोच कन्सल्टेशन समाविष्ट आहे. कृपया इनडोअर स्पोर्ट्स शूज आणि टॉवेल सोबत आणा. [फ्री पाससाठी येथे क्लिक करा](/register).";
     }
     return { matched: true, intent: 'free_trial', response, lang };
   }
 
-  // 7. Pricing & Membership Plans (Grounded dynamically on plans)
+  // 8. Pricing & Membership Plans
   if (
     /\b(price|pricing|fees|cost|package|packages|membership\s*(cost|fees|price|plan|charge)|charges|month|annual|discount)\b/i.test(lower) &&
     !/\b(what\s*time|where|exercise)\b/i.test(lower)
@@ -152,41 +137,41 @@ export function resolveDirectIntent({ query, language = 'en', activePlans = [] }
     if (activePlans && activePlans.length > 0) {
       planSummary = activePlans.map((p) => `${p.name}: ₹${p.price.toLocaleString('en-IN')}`).join(' | ');
     } else {
-      planSummary = 'Monthly Pass: ₹6,500 | Quarterly Pass: ₹8,500 | Annual Pass: ₹12,000';
+      planSummary = 'Monthly: ₹2,500 | Quarterly: ₹6,500 | Half-Yearly: ₹11,500 | Yearly: ₹18,000';
     }
 
-    let response = `Official studio plans: **${planSummary}**.\nSeasonal offers, personal training bundles, and student discounts are verified in-person at the front desk. We recommend starting with a [Free Session Pass](/register) to inspect the rooftop facility first!`;
+    let response = `Gary Fitness membership tiers: **${planSummary}**.\nPersonal Training add-ons and custom coaching packages are available at the desk. We recommend starting with a [Free Trial Session](/register) to experience the floor first!`;
     if (lang === 'hi') {
-      response = `रोअर एक्सट्रीम के आधिकारिक प्लान्स: **${planSummary}**। विशेष प्रमोशनल ऑफर्स और पर्सनल ट्रेनिंग पैकेज रिसेप्शन डेस्क पर कन्फर्म किए जाते हैं। हम सुझाव देते हैं कि पहले [फ्री सेशन पास](/register) बुक करके जिम का अनुभव लें!`;
+      response = `गैरी फिटनेस के प्लान्स: **${planSummary}**। पर्सनल ट्रेनिंग पैकेज और विशेष विवरण रिसेप्शन डेस्क पर उपलब्ध हैं। पहले [फ्री ट्रायल सेशन](/register) बुक करके जिम का अनुभव लें!`;
     } else if (lang === 'mr') {
-      response = `अधिकृत मेंबरशिप प्लॅन्स: **${planSummary}**। विशेष सवलती आणि पर्सनल कोचिंगबद्दल थेट रिसेप्शन डेस्कवर माहिती दिली जाते. आधी [फ्री सेशन पास](/register) बुक करून सुविधा तपासून पाहण्याचा सल्ला आम्ही देतो!`;
+      response = `गॅरी फिटनेसचे मेंबरशिप प्लॅन्स: **${planSummary}**। पर्सनल कोचिंग पॅकेजबद्दल रिसेप्शन डेस्कवर माहिती दिली जाते. आधी [फ्री ट्रायल सेशन](/register) बुक करून सुविधा तपासून पहा!`;
     }
     return { matched: true, intent: 'pricing', response, lang };
   }
 
-  // 8. Contact & Front Desk Assistance
+  // 9. Contact & Front Desk Assistance
   if (
     /\b(contact|phone|call|mobile|number|talk\s*to\s*(someone|coach|trainer|reception)|human|whatsapp)\b/i.test(lower)
   ) {
-    let response = "You can connect with our team directly at the studio (6th Floor, Rushiraj Regency, Vidya Vikas Circle, Nashik) or directory contact **+91 93099 06640**. For immediate session scheduling, submitting the [Free Pass Form](/register) sends an alert to our head coach.";
+    let response = "You can reach our team directly via the Contact section or WhatsApp button on our site, or submit the [Free Trial Form](/register) to receive a direct callback from a Gary Fitness coach.";
     if (lang === 'hi') {
-      response = "आप सीधे हमारी जिम (६ठी मंजिल, रुशिराज रीजेंसी, विद्या विकास सर्कल, नाशिक) पर आ सकते हैं या संपर्क नंबर **+91 93099 06640** पर कॉल कर सकते हैं। तुरंत स्लॉट के लिए [फ्री पास फॉर्म](/register) भरें।";
+      response = "आप वेबसाइट पर WhatsApp बटन या Contact सेक्शन से सीधे संपर्क कर सकते हैं, या कोच से कॉलबैक पाने के लिए [फ्री ट्रायल फॉर्म](/register) भरें।";
     } else if (lang === 'mr') {
-      response = "तुम्ही थेट आमच्या स्टुडिओला (६वा मजला, रुशिराज रीजन्सी, विद्या विकास सर्कल, नाशिक) भेट देऊ शकता किंवा **+91 93099 06640** वर संपर्क करू शकता. तात्काळ स्लॉटसाठी [फ्री पास फॉर्म](/register) भरा.";
+      response = "तुम्ही वेबसाइटवरील WhatsApp बटण किंवा Contact विभागातून थेट संपर्क करू शकता, किंवा कोचच्या कॉलबॅकसाठी [फ्री ट्रायल फॉर्म](/register) भरा.";
     }
     return { matched: true, intent: 'contact', response, lang };
   }
 
-  // 9. Training Disciplines Overview
+  // 10. Training Disciplines Overview
   if (
-    /\b(disciplines|programs|crossfit|zumba|kickboxing|what\s*(programs|training|classes)|personal\s*trainer\s*available)\b/i.test(lower) &&
+    /\b(disciplines|programs|crossfit|yoga|mobility|what\s*(programs|training|classes)|personal\s*trainer\s*available)\b/i.test(lower) &&
     !/\b(diet|food|protein|split)\b/i.test(lower)
   ) {
-    let response = "We offer 8 verified performance disciplines:\n1. **Strength Training** (Olympic barbells & power platforms)\n2. **Cardio Fitness** (Treadmills & HIIT rowers)\n3. **CrossFit Conditioning**\n4. **Zumba Dance Fitness**\n5. **Combat Kickboxing**\n6. **Weight Management**\n7. **General Gym**\n8. **1-on-1 Personal Coaching**.\nWhich discipline would you like to try in your free trial?";
+    let response = "We offer 8 core performance disciplines at Gary Fitness:\n1. **Strength Training**\n2. **Cardio Conditioning**\n3. **CrossFit & Functional**\n4. **Personal Training**\n5. **Weight Loss**\n6. **Muscle Gain**\n7. **Yoga & Mobility**\n8. **Diet & Nutrition**.\nWhich discipline would you like to try in your free trial?";
     if (lang === 'hi') {
-      response = "हम ८ मुख्य ट्रेनिंग प्रोग्राम्स पेश करते हैं: स्ट्रेंथ ट्रेनिंग, कार्डियो फिटनेस, क्रॉसफिट, ज़ुम्बा, किकबॉक्सिंग, वेट मैनेजमेंट, जनरल जिम, और १-ऑन-१ पर्सनल ट्रेनिंग। आप अपने फ्री ट्रायल में कौन सा आज़माना चाहते हैं?";
+      response = "गैरी फिटनेस में ८ मुख्य ट्रेनिंग प्रोग्राम्स हैं: स्ट्रेंथ ट्रेनिंग, कार्डियो कंडीशनिंग, क्रॉसफिट, पर्सनल ट्रेनिंग, वेट लॉस, मसल गेन, योगा व मोबिलिटी, और डाइट व न्यूट्रिशन। आप फ्री ट्रायल में कौन सा आज़माना चाहते हैं?";
     } else if (lang === 'mr') {
-      response = "आम्ही ८ मुख्य ट्रेनिंग प्रोग्राम्स चालवतो: स्ट्रेंथ ट्रेनिंग, कार्डिओ, क्रॉसफिट, झुम्बा, किकबॉक्सिंग, वजन व्यवस्थापन, जनरल जिम आणि १-ऑन-१ पर्सनल कोचिंग. तुम्ही फ्री ट्रायलमध्ये कोणता व्यायाम प्रकार करून पाहणार?";
+      response = "गॅरी फिटनेसमध्ये ८ मुख्य ट्रेनिंग प्रोग्राम्स आहेत: स्ट्रेंथ ट्रेनिंग, कार्डिओ, क्रॉसफिट, पर्सनल ट्रेनिंग, वेट लॉस, मसल गेन, योगा व मोबिलिटी आणि डाएट व न्यूट्रिशन. तुम्ही फ्री ट्रायलमध्ये कोणता प्रकार करून पाहणार?";
     }
     return { matched: true, intent: 'disciplines', response, lang };
   }

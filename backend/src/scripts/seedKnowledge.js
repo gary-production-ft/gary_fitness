@@ -5,51 +5,27 @@ import { logger } from '../utils/logger.js';
 
 const KNOWLEDGE_SEEDS = [
   {
-    title: 'Roar Fitness Official Identity & Brand',
+    title: 'Gary Fitness Official Identity & Brand',
     category: 'general',
     content:
-      'Roar Fitness (Roar Extreme) is Nashik premier athletic training studio and gym. Tagline: "TRAIN HARD. LIVE STRONG. ROAR LOUD." Slogan: "UNLEASH YOUR INNER BEAST."',
-    sourceUrl: 'https://www.facebook.com/roarfitnessnsk/',
-    verificationStatus: 'verified',
-  },
-  {
-    title: 'Official Rooftop Location & Address',
-    category: 'location',
-    content:
-      'Roar Fitness is located at 601/602 Rushiraj Regency, Vidya Vikas Circle, above Axis Bank, Patil Colony, Canada Corner, Nashik, Maharashtra 422005. Visitors take the elevator to the 5th floor and then use the dedicated staircase flight up to the rooftop terrace arena.',
-    sourceUrl: 'Google Maps Verified Listing',
-    verificationStatus: 'verified',
-  },
-  {
-    title: 'Directory Address Discrepancy Note',
-    category: 'location',
-    content:
-      'The address is verified via official Google Maps listing: 601/602 Rushiraj Regency, above Axis Bank, Patil Colony, Canada Corner, Nashik 422005.',
-    sourceUrl: 'https://www.google.com/maps/dir//Roar+Fitness,+601%2F602+Rushiraj+Regency,+Vidya+Vikas+Cir,+above+Axis+Bank,+Patil+Colony,+Canada+Corner,+Nashik,+Maharashtra+422005',
+      'GARY FITNESS is a performance athletic club built for lifters, athletes, and anyone serious about measurable strength and conditioning. Tagline: "Built Different. Train With Gary."',
+    sourceUrl: 'Gary Fitness Brand Profile',
     verificationStatus: 'verified',
   },
   {
     title: 'Official Operating Hours',
     category: 'hours',
     content:
-      'Monday through Saturday: 6:00 AM to 10:00 PM continuously. Sunday: Dedicated physical recovery and maintenance (by appointment).',
-    sourceUrl: 'Owner Supplied Information',
+      'Monday through Saturday: 5:30 AM to 10:30 PM continuously. Sunday: 7:00 AM to 12:00 PM (Mobility & Open Recovery).',
+    sourceUrl: 'Gary Fitness Club Schedule',
     verificationStatus: 'verified',
   },
   {
-    title: 'Directory Phone Number',
-    category: 'general',
-    content:
-      'Helpline phone number: +91 93099 06640 (sourced from public directory Magicpin). Contact buttons remain pending final owner confirmation; visitors are advised to apply online for free session passes.',
-    sourceUrl: 'https://magicpin.in/Nashik/College-Road/Fitness/Roar-Fitness/store/23c022',
-    verificationStatus: 'pending',
-  },
-  {
-    title: 'Free Single Session Pass Offer',
+    title: 'Free Single Session Trial Offer',
     category: 'free_session',
     content:
-      'First session is 100% free. Includes equipment and rooftop arena tour, 60-minute guided trial workout, body composition evaluation, and 1-on-1 coach consultation. Applying online generates an instant booking reference. A performance coach calls to confirm the exact time slot.',
-    sourceUrl: 'Owner Business Information',
+      'First session is complimentary. Includes training floor tour, guided trial workout, movement assessment, and 1-on-1 coach consultation. Applying online generates an instant booking reference.',
+    sourceUrl: 'Gary Fitness Trial Policy',
     verificationStatus: 'verified',
   },
   {
@@ -57,88 +33,88 @@ const KNOWLEDGE_SEEDS = [
     category: 'free_session',
     content:
       'Visitors must bring: (1) Clean change of athletic sports shoes (mandatory for platform and turf hygiene), (2) Personal workout towel, (3) Digital pass reference ID.',
-    sourceUrl: 'Gym Protocol Rules',
+    sourceUrl: 'Gary Fitness Floor Protocol',
     verificationStatus: 'verified',
   },
   {
-    title: '01. General Gym Training',
+    title: '01. Strength Training',
     category: 'services',
     content:
-      'Comprehensive access to full-body resistance machines, selectorized weight stacks, and guided floor spaces for lifters of all skill levels.',
-    sourceUrl: 'Magicpin Verified Category',
+      'Progressive overload built on squats, deadlifts, presses, and precision isolation work for dense muscle and raw strength.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: '02. Weight Management',
+    title: '02. Cardio Conditioning',
     category: 'services',
     content:
-      'Calorie-burning workout protocols combining cardiovascular intervals, HIIT, and metabolic circuits for sustainable fat loss.',
-    sourceUrl: 'Magicpin Verified Category',
+      'Threshold intervals, assault bikes, rowers, and incline treadmills engineered to expand VO2 max and work capacity.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: '03. Strength Training',
+    title: '03. CrossFit & Functional',
     category: 'services',
     content:
-      'Heavy-duty progressive overload utilizing calibrated Olympic barbells, flat and incline benches, squat cages, and heavy dumbbell racks.',
-    sourceUrl: 'Magicpin Verified Category',
+      'Sled pushes, kettlebell complexes, rigs, and multi-planar metabolic circuits that build real-world athletic power.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: '04. Cardio Fitness',
+    title: '04. Personal Training',
     category: 'services',
     content:
-      'Commercial motorized treadmills, elliptical cross-trainers, and endurance conditioning equipment.',
-    sourceUrl: 'Magicpin Verified Category',
+      'Dedicated 1-on-1 coach accountability, custom periodization, weekly check-ins, and biomechanical cues tailored to your goals.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: '05. Zumba Group Fitness',
+    title: '05. Weight Loss',
     category: 'services',
     content:
-      'High-energy aerobic dance workouts set to music in the dedicated mirrored studio. Batch timings confirmed with gym staff.',
-    sourceUrl: 'Magicpin Verified Category',
+      'High-expenditure resistance circuits paired with sustainable calorie targets to strip fat while preserving lean muscle.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: '06. CrossFit Functional Training',
+    title: '06. Muscle Gain',
     category: 'services',
     content:
-      'Dynamic multi-joint functional rig calisthenics, kettlebells, battle ropes, and high-intensity interval conditioning.',
-    sourceUrl: 'Magicpin Verified Category',
+      'High-volume hypertrophy splits, mechanical tension tracking, and surplus nutrition guidance for measurable lean mass.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: '07. Combat Kickboxing',
+    title: '07. Yoga & Mobility',
     category: 'services',
     content:
-      'Striking, footwork, and heavy bag pad drills developing hand-eye reflexes, core power, and functional self-defense stamina.',
-    sourceUrl: 'Magicpin Verified Category',
+      'End-range joint strength, thoracic mobility, breathwork, and active decompression so heavy lifting stays pain-free.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: '08. Personal Coaching',
+    title: '08. Diet & Nutrition',
     category: 'services',
     content:
-      '1-on-1 direct coaching covering biomechanics, form auditing, progressive periodization plans, and continuous accountability.',
-    sourceUrl: 'Magicpin Verified Category',
+      'Practical macro blueprints, regional meal options, and supplement clarity built around your schedule and preferences.',
+    sourceUrl: 'Gary Fitness Programs',
     verificationStatus: 'verified',
   },
   {
-    title: 'Verified Amenities',
+    title: 'Club Infrastructure & Amenities',
     category: 'amenities',
     content:
-      'Air-conditioned interior facility, secure personal lockers, clean changing rooms, mobile device charging docks, flexible 6 AM - 10 PM timings, parking available, and elevator/wheelchair-accessible entrance.',
-    sourceUrl: 'Magicpin Verified Amenities',
+      'Competition racks and calibrated plates, climate-controlled training arena, biometric smart access, extended hours, dedicated turf and conditioning lane, and dedicated parking.',
+    sourceUrl: 'Gary Fitness Facilities',
     verificationStatus: 'verified',
   },
   {
-    title: 'Catalogue Membership Rates',
+    title: 'Membership Plans & Personal Training Add-On',
     category: 'pricing',
     content:
-      'Directory catalogue listed rates: 1 Month: ₹6,500 onwards; 3 Months: ₹8,500 onwards; 1 Year: ₹12,000 onwards. Active seasonal promotional packages are confirmed in person by management.',
-    sourceUrl: 'Magicpin Store Catalogue',
-    verificationStatus: 'pending',
+      'Membership plans include Monthly (₹2,500), Quarterly (₹6,500), Half-Yearly (₹11,500), and Yearly (₹18,000), plus an optional 1-on-1 Personal Training Add-On (+ ₹6,000 / month).',
+    sourceUrl: 'Gary Fitness Membership Tiers',
+    verificationStatus: 'verified',
   },
 ];
 
@@ -157,4 +133,3 @@ seed().catch((err) => {
   logger.error('Failed to seed knowledge:', err);
   process.exit(1);
 });
-

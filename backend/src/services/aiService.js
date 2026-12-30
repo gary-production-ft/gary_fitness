@@ -410,12 +410,12 @@ export async function generateChatStream({
   // ──────────────────────────────────────────────────────────
   logger.info(`[CHAT] Using Deterministic Grounded Fallback for "${userQuery.slice(0, 30)}"`);
   const firstDoc = relevantDocs[0]?.content || '';
-  let fallbackAnswer = `At ROAR EXTREME Nashik, we offer 8 disciplines including Strength, CrossFit, and Boxing. ${firstDoc ? firstDoc.slice(0, 180) + '.' : ''} Please check with our front-desk reception or book your Free Trial Pass at /register!`;
+  let fallbackAnswer = `At GARY FITNESS, we offer 8 specialized disciplines including Strength Training, CrossFit & Functional, Personal Coaching, and Mobility. ${firstDoc ? firstDoc.slice(0, 180) + '.' : ''} Please check with our front-desk reception or book your Free Trial Pass at /register!`;
 
   if (preferredLanguage === 'hi') {
-    fallbackAnswer = `रोअर एक्सट्रीम नाशिक में आपका स्वागत है! हमारे यहाँ स्ट्रेंथ ट्रेनिंग, कार्डियो और क्रॉसफिट सहित ८ ट्रेनिंग प्रोग्राम्स हैं। अधिक जानकारी के लिए रिसेप्शन पर आएं या /register पर फ्री ट्रायल पास बुक करें।`;
+    fallbackAnswer = `गैरी फिटनेस में आपका स्वागत है! हमारे यहाँ स्ट्रेंथ ट्रेनिंग, कार्डियो और क्रॉसफिट सहित ८ ट्रेनिंग प्रोग्राम्स हैं। अधिक जानकारी के लिए रिसेप्शन पर आएं या /register पर फ्री ट्रायल पास बुक करें।`;
   } else if (preferredLanguage === 'mr') {
-    fallbackAnswer = `रोअर एक्स्ट्रीम नाशिक मध्ये आपले स्वागत आहे! आमच्याकडे स्ट्रेंथ, कार्डिओ आणि झुम्बासह ८ वर्कआउट प्रकार आहेत. रिसेप्शनला भेट द्या किंवा /register वरून फ्री ट्रायल पास मिळवा.`;
+    fallbackAnswer = `गॅरी फिटनेसमध्ये आपले स्वागत आहे! आमच्याकडे स्ट्रेंथ, कार्डिओ आणि क्रॉसफिटसह ८ वर्कआउट प्रकार आहेत. रिसेप्शनला भेट द्या किंवा /register वरून फ्री ट्रायल पास मिळवा.`;
   }
 
   metricsCollector.recordAiTurn({ provider: 'grounded_knowledge_fallback' });

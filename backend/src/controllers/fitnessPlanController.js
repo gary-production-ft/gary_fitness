@@ -185,7 +185,7 @@ export async function requestTrainerReview(req, res, next) {
 
     res.json({
       success: true,
-      message: 'Trainer review requested. A ROAR coach will review your workout & nutrition draft.',
+      message: 'Trainer review requested. A Gary Fitness coach will review your workout & nutrition draft.',
       planId,
     });
   } catch (err) {

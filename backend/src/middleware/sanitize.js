@@ -1,5 +1,5 @@
 /**
- * ROAR EXTREME — INPUT SANITIZATION & INJECTION DEFENSE MIDDLEWARE
+ * GARY FITNESS — INPUT SANITIZATION & INJECTION DEFENSE MIDDLEWARE
  *
  * OWASP ASVS 5.0 (Input Validation & Cryptographic Sanitization):
  * 1. NoSQL Injection Defense: Recursively strips or rejects MongoDB query operator keys ('$' / '.')

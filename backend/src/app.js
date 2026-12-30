@@ -80,8 +80,7 @@ app.use(['/api/admin', '/api/auth'], (_req, res, next) => {
 
 // Hardened Production CORS Configuration
 const explicitAllowedOrigins = new Set([
-  'https://roarextreme.vercel.app',
-  'https://roar-extreme.vercel.app',
+  'https://garyfitness.vercel.app',
   ...(env.clientUrl ? [env.clientUrl.replace(/\/$/, '')] : []),
   ...(env.nodeEnv !== 'production'
     ? ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173']
@@ -135,7 +134,7 @@ app.get(['/health/live', '/api/health/live'], (_req, res) => {
     status: 'alive',
     uptime: Math.round(process.uptime()),
     timestamp: new Date().toISOString(),
-    service: 'roar-extreme-api',
+    service: 'gary-fitness-api',
   });
 });
 
@@ -158,7 +157,7 @@ app.get(['/health/ready', '/api/health/ready'], (_req, res) => {
     },
     uptime: Math.round(process.uptime()),
     timestamp: new Date().toISOString(),
-    service: 'roar-extreme-api',
+    service: 'gary-fitness-api',
   });
 });
 
@@ -171,7 +170,7 @@ app.get(['/health', '/api/health'], (_req, res) => {
     database: state,
     ...(state !== 'connected' && lastDbError ? { dbError: lastDbError } : {}),
     timestamp: new Date().toISOString(),
-    service: 'roar-extreme-api',
+    service: 'gary-fitness-api',
   });
 });
 
