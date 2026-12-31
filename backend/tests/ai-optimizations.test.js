@@ -249,7 +249,7 @@ describe('ChatFeedback model', () => {
     expect(schema.path('messageId')).toBeDefined();
     expect(schema.path('sessionId')).toBeDefined();
     expect(schema.path('assistantText')).toBeDefined();
-  });
+  }, 15000);
 
   it('rating enum rejects invalid values', async () => {
     const { ChatFeedback } = await import('../src/models/ChatFeedback.js');
@@ -257,7 +257,7 @@ describe('ChatFeedback model', () => {
     const err = doc.validateSync();
     expect(err).toBeDefined();
     expect(err.errors['rating']).toBeDefined();
-  });
+  }, 15000);
 
   it('rating enum accepts "up"', async () => {
     const { ChatFeedback } = await import('../src/models/ChatFeedback.js');

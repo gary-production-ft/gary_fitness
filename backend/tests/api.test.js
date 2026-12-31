@@ -60,7 +60,7 @@ describe('ROAR EXTREME Backend API Tests', () => {
 
       expect(res.status).toBe(201);
       expect(res.body.success).toBe(true);
-      expect(res.body.bookingReference).toMatch(/^ROAR-[A-Z0-9]+-[A-Z0-9]+$/);
+      expect(res.body.bookingReference).toMatch(/^GARY-[A-Z0-9]+-[A-Z0-9]+$/);
       expect(res.body.lead.status).toBe('New');
     });
 

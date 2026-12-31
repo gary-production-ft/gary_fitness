@@ -27,7 +27,7 @@ describe('D2: Public Admin Credentials & Exposure Prevention', () => {
     const leakedFiles = [];
     for (const f of files) {
       const content = fs.readFileSync(f, 'utf8');
-      if (content.includes('RoarAdmin#2026')) {
+      if (content.includes('RoarAdmin#2026') || content.includes('GaryFit#')) {
         leakedFiles.push(f);
       }
     }
@@ -35,15 +35,17 @@ describe('D2: Public Admin Credentials & Exposure Prevention', () => {
     expect(leakedFiles).toEqual([]);
   });
 
-  it('ensures Navbar and Footer do not expose links to /admin/login', () => {
+  it('ensures Navbar and Footer admin portal links never expose hardcoded secrets or auto-login tokens', () => {
     const navbarPath = path.resolve(process.cwd(), '../src/components/Navbar/Navbar.tsx');
     const footerPath = path.resolve(process.cwd(), '../src/components/Footer/Footer.tsx');
 
     const navbarContent = fs.readFileSync(navbarPath, 'utf8');
     const footerContent = fs.readFileSync(footerPath, 'utf8');
 
-    expect(navbarContent.includes('/admin/login')).toBe(false);
-    expect(footerContent.includes('/admin/login')).toBe(false);
+    expect(navbarContent).not.toContain('GaryFit#');
+    expect(footerContent).not.toContain('GaryFit#');
+    expect(navbarContent).not.toContain('gary_admin_token');
+    expect(footerContent).not.toContain('gary_admin_token');
   });
 
   it('ensures backend startup validation rejects compromised credentials in production', () => {

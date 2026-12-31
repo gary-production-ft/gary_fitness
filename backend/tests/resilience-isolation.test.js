@@ -60,7 +60,7 @@ describe('Phase D: Resilience, Bulkhead Isolation & Idempotency', () => {
       expect(res.status).toBe(200);
       expect(res.body.status).toBe('alive');
       expect(typeof res.body.uptime).toBe('number');
-      expect(res.body.service).toBe('roar-extreme-api');
+      expect(res.body.service).toBe('gary-fitness-api');
     });
 
     it('GET /health/ready returns 200 when database is connected', async () => {

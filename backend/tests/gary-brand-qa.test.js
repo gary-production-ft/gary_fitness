@@ -13,14 +13,14 @@ describe('GARY FITNESS — Brand, Data Centralization & Asset QA', () => {
     expect(pkgJson.name).toBe('gary-fitness');
     expect(indexHtml).toContain('GARY FITNESS | Built Different. Train With Gary.');
     expect(indexHtml).toContain('"@type": "HealthClub"');
-    expect(indexHtml).toContain('content="#0A0A0A"');
+    expect(indexHtml).toContain('content="#060608"');
   });
 
-  it('defines the Electric Lime (#C6FF00) + Obsidian (#0A0A0A) design system', () => {
-    expect(globalsCss).toContain('--background: #0A0A0A');
-    expect(globalsCss).toContain('--accent: #C6FF00');
+  it('defines the Monochrome Platinum (#D4D4D8) + Obsidian (#060608) design system', () => {
+    expect(globalsCss).toContain('--background: #060608');
+    expect(globalsCss).toContain('--accent: #D4D4D8');
     expect(globalsCss).toContain('Bebas Neue');
-    expect(globalsCss).toContain('DM Sans');
+    expect(globalsCss).toContain('Plus Jakarta Sans');
   });
 
   it('centralizes all Gary Fitness content in src/data/site.ts with zero old brand leakage', () => {

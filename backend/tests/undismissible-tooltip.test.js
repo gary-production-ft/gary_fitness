@@ -12,8 +12,8 @@ describe('D7: Dismissible Tooltip, LocalStorage & Safe Areas', () => {
   });
 
   it('persists dismissal in localStorage inside try/catch block', () => {
-    expect(widgetContent).toContain('localStorage.getItem(\'roar_coach_tooltip_dismissed\')');
-    expect(widgetContent).toContain('localStorage.setItem(\'roar_coach_tooltip_dismissed\', \'true\')');
+    expect(widgetContent).toContain('localStorage.getItem(\'gary_coach_tooltip_dismissed\')');
+    expect(widgetContent).toContain('localStorage.setItem(\'gary_coach_tooltip_dismissed\', \'true\')');
     expect(widgetContent).toContain('try {');
   });
 
